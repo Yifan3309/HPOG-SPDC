@@ -1,0 +1,49 @@
+{
+ "schema_version": 1,
+ "architecture": "x64",
+ "format": "joblib",
+ "library": "lightgbm",
+ "serialization_environment": {
+  "scikit_learn": "1.9.0"
+ },
+ "test_size": 0.2,
+ "random_state": 42,
+ "models": {
+  "warm_mean_model": {
+   "file": "warm_mean_model.joblib",
+   "rows": 15,
+   "mae": 294.8549360106488,
+   "rmse": 324.36252155765754
+  },
+  "warm_p95_model": {
+   "file": "warm_p95_model.joblib",
+   "rows": 15,
+   "mae": 1192.3026756797253,
+   "rmse": 1222.404586123194
+  },
+  "cold_overhead_mean_model": {
+   "file": "cold_overhead_mean_model.joblib",
+   "rows": 30,
+   "mae": 531.1536100637926,
+   "rmse": 617.3688557243405
+  },
+  "cold_overhead_p95_model": {
+   "file": "cold_overhead_p95_model.joblib",
+   "rows": 30,
+   "mae": 613.3449386273402,
+   "rmse": 740.2247422358574
+  },
+  "burst_slowdown_mean_model": {
+   "file": "burst_slowdown_mean_model.joblib",
+   "rows": 45,
+   "mae": 0.68916653659446,
+   "rmse": 0.8313408589217931
+  },
+  "burst_slowdown_p95_model": {
+   "file": "burst_slowdown_p95_model.joblib",
+   "rows": 45,
+   "mae": 1.0940500318813025,
+   "rmse": 1.3318668276737757
+  }
+ }
+}

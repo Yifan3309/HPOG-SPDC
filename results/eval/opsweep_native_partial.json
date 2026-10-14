@@ -1,0 +1,50 @@
+{
+ "threshold": 1.3,
+ "per_function": [
+  {
+   "name": "fb_matmul",
+   "corpus": "functionbench",
+   "n_ops": 5,
+   "ops": [
+    {
+     "op": 188,
+     "multi": 1.154,
+     "label": false
+    },
+    {
+     "op": 375,
+     "multi": 1.128,
+     "label": false
+    },
+    {
+     "op": 750,
+     "multi": 1.697,
+     "label": true
+    },
+    {
+     "op": 1500,
+     "multi": 2.432,
+     "label": true
+    },
+    {
+     "op": 3000,
+     "multi": 2.569,
+     "label": true
+    }
+   ],
+   "flip": true
+  }
+ ],
+ "by_corpus": {
+  "functionbench": {
+   "functions_ge2_ops": 1,
+   "functions_flipping": 1,
+   "flip_rate": 1.0
+  },
+  "ALL": {
+   "functions_ge2_ops": 1,
+   "functions_flipping": 1,
+   "flip_rate": 1.0
+  }
+ }
+}

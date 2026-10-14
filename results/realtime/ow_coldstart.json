@@ -1,0 +1,86 @@
+[
+  {
+    "name": "py_loop",
+    "n": 100,
+    "init_ms": 101.0,
+    "n_meas": 3,
+    "init_all": [
+      166.0,
+      95.0,
+      101.0
+    ],
+    "wait_ms": 589.0,
+    "offline_import_ms": 0.09,
+    "ratio": 1122.22
+  },
+  {
+    "name": "py_sort",
+    "n": 1000,
+    "init_ms": 102.0,
+    "n_meas": 3,
+    "init_all": [
+      106.0,
+      97.0,
+      102.0
+    ],
+    "wait_ms": 540.0,
+    "offline_import_ms": 0.97,
+    "ratio": 105.15
+  },
+  {
+    "name": "th_multiproc",
+    "n": 1000,
+    "init_ms": 107.0,
+    "n_meas": 3,
+    "init_all": [
+      107.0,
+      106.0,
+      108.0
+    ],
+    "wait_ms": 568.0,
+    "offline_import_ms": 10.38,
+    "ratio": 10.31
+  },
+  {
+    "name": "np_sort",
+    "n": 100,
+    "init_ms": 289.0,
+    "n_meas": 3,
+    "init_all": [
+      315.0,
+      289.0,
+      275.0
+    ],
+    "wait_ms": 539.0,
+    "offline_import_ms": 53.01,
+    "ratio": 5.45
+  },
+  {
+    "name": "np_dot",
+    "n": 100,
+    "init_ms": 305.0,
+    "n_meas": 3,
+    "init_all": [
+      354.0,
+      301.0,
+      305.0
+    ],
+    "wait_ms": 1031.0,
+    "offline_import_ms": 102.99,
+    "ratio": 2.96
+  },
+  {
+    "name": "np_argsort",
+    "n": 100,
+    "init_ms": 344.0,
+    "n_meas": 3,
+    "init_all": [
+      344.0,
+      346.0,
+      335.0
+    ],
+    "wait_ms": 1064.0,
+    "offline_import_ms": 108.44,
+    "ratio": 3.17
+  }
+]

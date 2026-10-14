@@ -1,0 +1,130 @@
+[
+ {
+  "method": "StepConf",
+  "kind": "在线 profiling",
+  "slo_sat_pct": 100.0,
+  "cost_over_oracle": 1.0,
+  "probes_per_workflow": 9.818181818181818,
+  "oracle_hits": "33/33"
+ },
+ {
+  "method": "Orion（StepConf 组件）",
+  "kind": "在线 profiling",
+  "slo_sat_pct": 6.0606060606060606,
+  "cost_over_oracle": 1.0,
+  "probes_per_workflow": 9.818181818181818,
+  "oracle_hits": "2/2"
+ },
+ {
+  "method": "COSE",
+  "kind": "在线 profiling",
+  "slo_sat_pct": 96.96969696969697,
+  "cost_over_oracle": 1.4166666666666665,
+  "probes_per_workflow": 9.818181818181818,
+  "oracle_hits": "2/32"
+ },
+ {
+  "method": "Vanilla profiling",
+  "kind": "在线 profiling",
+  "slo_sat_pct": 75.75757575757575,
+  "cost_over_oracle": 1.0,
+  "probes_per_workflow": 3.272727272727273,
+  "oracle_hits": "25/25"
+ },
+ {
+  "method": "Ours（静态, 0 探测）",
+  "kind": "静态",
+  "slo_sat_pct": 93.93939393939394,
+  "cost_over_oracle": 1.0,
+  "probes_per_workflow": 0.0,
+  "oracle_hits": "30/31"
+ },
+ {
+  "method": "Ours + 有界探测兜底",
+  "kind": "静态+稀有探测",
+  "slo_sat_pct": 100.0,
+  "cost_over_oracle": 1.0,
+  "probes_per_workflow": 0.12121212121212122,
+  "oracle_hits": "33/33"
+ },
+ {
+  "method": "BayesOpt (budget=3)",
+  "kind": "在线搜索",
+  "slo_sat_pct": 93.93939393939394,
+  "cost_over_oracle": 1.5,
+  "probes_per_workflow": 3.0,
+  "oracle_hits": "4/31"
+ },
+ {
+  "method": "BayesOpt (budget=5)",
+  "kind": "在线搜索",
+  "slo_sat_pct": 93.93939393939394,
+  "cost_over_oracle": 1.0,
+  "probes_per_workflow": 5.0,
+  "oracle_hits": "28/31"
+ },
+ {
+  "method": "BayesOpt (budget=10)",
+  "kind": "在线搜索",
+  "slo_sat_pct": 93.93939393939394,
+  "cost_over_oracle": 1.0,
+  "probes_per_workflow": 10.0,
+  "oracle_hits": "30/31"
+ },
+ {
+  "method": "BayesOpt (budget=20)",
+  "kind": "在线搜索",
+  "slo_sat_pct": 93.93939393939394,
+  "cost_over_oracle": 1.0,
+  "probes_per_workflow": 20.0,
+  "oracle_hits": "30/31"
+ },
+ {
+  "method": "Uniform（最优单一档）",
+  "kind": "—",
+  "slo_sat_pct": 100.0,
+  "cost_over_oracle": 1.0,
+  "probes_per_workflow": 0.0,
+  "oracle_hits": "26/33"
+ },
+ {
+  "method": "Provider default",
+  "kind": "—",
+  "slo_sat_pct": 81.81818181818181,
+  "cost_over_oracle": 1.0,
+  "probes_per_workflow": 0.0,
+  "oracle_hits": "26/27"
+ },
+ {
+  "method": "ALPT-balanced（工业基线）",
+  "kind": "在线/工业",
+  "slo_sat_pct": 81.8,
+  "cost_over_oracle": 1.0,
+  "probes_per_workflow": 3.0,
+  "oracle_hits": "15/27"
+ },
+ {
+  "method": "ALPT-speed",
+  "kind": "在线/工业",
+  "slo_sat_pct": 100.0,
+  "cost_over_oracle": 1.5,
+  "probes_per_workflow": 3.0,
+  "oracle_hits": "3/33"
+ },
+ {
+  "method": "ALPT-cost",
+  "kind": "在线/工业",
+  "slo_sat_pct": 75.8,
+  "cost_over_oracle": 1.0,
+  "probes_per_workflow": 3.0,
+  "oracle_hits": "25/25"
+ },
+ {
+  "method": "Oracle（上界）",
+  "kind": "—",
+  "slo_sat_pct": 100.0,
+  "cost_over_oracle": 1.0,
+  "probes_per_workflow": 0.0,
+  "oracle_hits": "33/33"
+ }
+]

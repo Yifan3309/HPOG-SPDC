@@ -1,0 +1,9 @@
+# 宿主侧依赖 —— **只有跑分类评估（code/eval/）才需要**。
+#
+# 测量 · 数据集构建 · 验证 全部是纯标准库，装不装都能跑：
+#   code/targets.py   code/measure/run_all.py   dataset/build.py   dataset/validate.py
+#   code/features.py  code/hpog/build_hpog.py
+#
+# 安装：pip install -r requirements.txt
+numpy>=1.26,<3
+scikit-learn>=1.5,<2

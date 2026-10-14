@@ -1,0 +1,6983 @@
+{
+  "version": "v1.0",
+  "content_hash": "9c2158f90fb5ff43",
+  "root": "/home/fan/serverless_exp",
+  "protocol": {
+    "core": "cpuset 1 vs 4（钉线程），multi = t1/t4 ≥ 1.3",
+    "mem": "maxrss ≥ 128 MB（与核数无关）",
+    "deprecated": "--cpus（CFS 配额）会虚高 core 标签，本数据集不使用"
+  },
+  "backend": [
+    "docker"
+  ],
+  "counts": {
+    "total": 179,
+    "public": 53,
+    "synthetic": 126,
+    "by_corpus": {
+      "probe": 126,
+      "functionbench": 9,
+      "sebs": 7,
+      "xfbench": 37
+    }
+  },
+  "class_balance": {
+    "core": 49,
+    "mem": 49,
+    "core_known": 159,
+    "core_public": 6,
+    "mem_public": 8,
+    "core_public_known": 33
+  },
+  "borderline": [
+    "cv2_canny",
+    "cv2_cvtcolor",
+    "cv2_filter2d",
+    "cv2_matchtemplate",
+    "cv2_remap",
+    "cv2_resize",
+    "cv2_sobel",
+    "cv2_threshold",
+    "mp_pool_imap",
+    "mp_shared_arr",
+    "mp_starmap",
+    "np_bincount2",
+    "np_convolve2",
+    "np_correlate2",
+    "np_einsum_path2",
+    "np_kron_v2",
+    "np_linalg_cholesky",
+    "np_linalg_inv",
+    "np_linalg_lstsq",
+    "np_max2",
+    "np_mean2",
+    "np_outer_v2",
+    "np_prod2",
+    "np_qr",
+    "np_repeat2",
+    "np_rfft",
+    "np_stack2",
+    "np_sum2",
+    "np_tanh2",
+    "np_transpose2",
+    "np_unique2",
+    "np_where2",
+    "pd_pivot",
+    "pd_rolling",
+    "pil_convert",
+    "pil_point",
+    "pil_resize",
+    "sebs_pagerank",
+    "sk_dbscan",
+    "sk_kmeans",
+    "sk_knn",
+    "sk_linear",
+    "sk_pca",
+    "sk_rf_fit",
+    "sk_scaler",
+    "sp_blas_gemm",
+    "sp_fftconvolve",
+    "sp_linalg_solve2",
+    "xfb_microbenchmarks_iostress",
+    "xfb_microbenchmarks_memstress",
+    "xfb_multimedia_mobilenet",
+    "xfb_multimedia_resize",
+    "xfb_text_aggregate_lines"
+  ],
+  "low_signal": [
+    "sebs_210_thumbnailer",
+    "sebs_311_compression",
+    "xfb_graph_aggregate",
+    "xfb_math_aggregator",
+    "xfb_math_factors",
+    "xfb_math_gen_int",
+    "xfb_math_gen_list",
+    "xfb_math_gen_matrix_a",
+    "xfb_math_gen_matrix_b",
+    "xfb_math_source",
+    "xfb_microbenchmarks_comm_stress",
+    "xfb_multimedia_aggregator",
+    "xfb_multimedia_fetch_data",
+    "xfb_multimedia_resize",
+    "xfb_text_TextSort1",
+    "xfb_text_aggregate_lines",
+    "xfb_text_single_string",
+    "xfb_text_text_data_gen",
+    "xfb_text_text_sort",
+    "xfb_text_trigger"
+  ],
+  "reliability": {
+    "backends": [
+      "docker"
+    ],
+    "functions_with_multiple_sessions": 166,
+    "core_flip_rate": 0.084,
+    "mem_flip_rate": 0.012
+  },
+  "functions": [
+    {
+      "name": "cv2_canny",
+      "corpus": "probe",
+      "path": "probes/cv2_canny.py",
+      "entry": "main",
+      "n": 800,
+      "multi": 1.33,
+      "t1": 37.42,
+      "t4": 28.14,
+      "rss_mb": 69.2,
+      "core": 1,
+      "mem": 0,
+      "sessions": 1,
+      "borderline": true,
+      "low_signal": false,
+      "core_observed": 1,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#cv2_canny",
+      "per_session": [
+        {
+          "session": 2,
+          "t1": 37.41510100007872,
+          "t4": 28.135216000009677,
+          "multi": 1.329831660082718,
+          "rss_mb": 69.25,
+          "core": 1,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "cv2_cvtcolor",
+      "corpus": "probe",
+      "path": "probes/cv2_cvtcolor.py",
+      "entry": "main",
+      "n": 2400,
+      "multi": 1.345,
+      "t1": 108.3,
+      "t4": 80.55,
+      "rss_mb": 197.8,
+      "core": 1,
+      "mem": 1,
+      "sessions": 2,
+      "borderline": true,
+      "low_signal": false,
+      "core_observed": 1,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#cv2_cvtcolor",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 105.8583579997503,
+          "t4": 80.46486700004607,
+          "multi": 1.315584825358497,
+          "rss_mb": 197.671875,
+          "core": 1,
+          "mem": 1
+        },
+        {
+          "session": 2,
+          "t1": 110.74151399952825,
+          "t4": 80.63270000093326,
+          "multi": 1.3734069924267265,
+          "rss_mb": 197.765625,
+          "core": 1,
+          "mem": 1
+        }
+      ]
+    },
+    {
+      "name": "cv2_dnn_blob",
+      "corpus": "probe",
+      "path": "probes/cv2_dnn_blob.py",
+      "entry": "main",
+      "n": 2400,
+      "multi": 1.033,
+      "t1": 94.44,
+      "t4": 91.45,
+      "rss_mb": 197.6,
+      "core": 0,
+      "mem": 1,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#cv2_dnn_blob",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 73.56952900045144,
+          "t4": 102.45200700046553,
+          "multi": 0.7180877286290462,
+          "rss_mb": 197.64453125,
+          "core": 0,
+          "mem": 1
+        },
+        {
+          "session": 2,
+          "t1": 115.30810000112979,
+          "t4": 80.45723400027782,
+          "multi": 1.4331601307687463,
+          "rss_mb": 197.55078125,
+          "core": 1,
+          "mem": 1
+        }
+      ]
+    },
+    {
+      "name": "cv2_filter2d",
+      "corpus": "probe",
+      "path": "probes/cv2_filter2d.py",
+      "entry": "main",
+      "n": 800,
+      "multi": 1.151,
+      "t1": 27.95,
+      "t4": 24.29,
+      "rss_mb": 65.6,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": true,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#cv2_filter2d",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 29.616559999340097,
+          "t4": 23.766600999806542,
+          "multi": 1.2461420124645157,
+          "rss_mb": 65.5546875,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 26.28903199911292,
+          "t4": 24.819346001095255,
+          "multi": 1.0592153394353263,
+          "rss_mb": 65.57421875,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "cv2_gaussian_blur",
+      "corpus": "probe",
+      "path": "probes/cv2_gaussian_blur.py",
+      "entry": "main",
+      "n": 800,
+      "multi": 1.468,
+      "t1": 32.13,
+      "t4": 21.89,
+      "rss_mb": 65.9,
+      "core": 1,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 1,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#cv2_gaussian_blur",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 29.972641999847838,
+          "t4": 23.73696500035294,
+          "multi": 1.2626990013003845,
+          "rss_mb": 65.69140625,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 34.280906000276445,
+          "t4": 20.043161001012777,
+          "multi": 1.710354269895065,
+          "rss_mb": 65.90234375,
+          "core": 1,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "cv2_matchtemplate",
+      "corpus": "probe",
+      "path": "probes/cv2_matchtemplate.py",
+      "entry": "main",
+      "n": 2400,
+      "multi": 1.271,
+      "t1": 101.83,
+      "t4": 80.09,
+      "rss_mb": 122.3,
+      "core": 0,
+      "mem": 0,
+      "sessions": 1,
+      "borderline": true,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#cv2_matchtemplate",
+      "per_session": [
+        {
+          "session": 2,
+          "t1": 101.83244099971489,
+          "t4": 80.09253199998057,
+          "multi": 1.2714349073112035,
+          "rss_mb": 122.3359375,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "cv2_median_blur",
+      "corpus": "probe",
+      "path": "probes/cv2_median_blur.py",
+      "entry": "main",
+      "n": 800,
+      "multi": 1.075,
+      "t1": 64.97,
+      "t4": 60.42,
+      "rss_mb": 65.9,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#cv2_median_blur",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 62.88308200055326,
+          "t4": 59.457880999616464,
+          "multi": 1.0576071824853444,
+          "rss_mb": 65.66015625,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 67.05590499950631,
+          "t4": 61.38428099984594,
+          "multi": 1.0923953804993596,
+          "rss_mb": 65.890625,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "cv2_remap",
+      "corpus": "probe",
+      "path": "probes/cv2_remap.py",
+      "entry": "main",
+      "n": 2400,
+      "multi": 1.407,
+      "t1": 131.57,
+      "t4": 93.5,
+      "rss_mb": 197.8,
+      "core": 1,
+      "mem": 1,
+      "sessions": 2,
+      "borderline": true,
+      "low_signal": false,
+      "core_observed": 1,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#cv2_remap",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 110.13615299998492,
+          "t4": 91.66735100006917,
+          "multi": 1.2014763358865013,
+          "rss_mb": 197.765625,
+          "core": 0,
+          "mem": 1
+        },
+        {
+          "session": 2,
+          "t1": 153.00353199927486,
+          "t4": 95.33268399900408,
+          "multi": 1.6049430854256999,
+          "rss_mb": 197.453125,
+          "core": 1,
+          "mem": 1
+        }
+      ]
+    },
+    {
+      "name": "cv2_resize",
+      "corpus": "probe",
+      "path": "probes/cv2_resize.py",
+      "entry": "main",
+      "n": 800,
+      "multi": 1.32,
+      "t1": 67.49,
+      "t4": 51.12,
+      "rss_mb": 197.2,
+      "core": 1,
+      "mem": 1,
+      "sessions": 2,
+      "borderline": true,
+      "low_signal": false,
+      "core_observed": 1,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#cv2_resize",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 26.70794699952239,
+          "t4": 11.034974000722286,
+          "multi": 2.420299947944983,
+          "rss_mb": 65.6953125,
+          "core": 1,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 108.26901300060854,
+          "t4": 91.20986299967626,
+          "multi": 1.187031856423168,
+          "rss_mb": 197.21484375,
+          "core": 0,
+          "mem": 1
+        }
+      ]
+    },
+    {
+      "name": "cv2_sobel",
+      "corpus": "probe",
+      "path": "probes/cv2_sobel.py",
+      "entry": "main",
+      "n": 2400,
+      "multi": 1.411,
+      "t1": 132.67,
+      "t4": 94.05,
+      "rss_mb": 197.8,
+      "core": 1,
+      "mem": 1,
+      "sessions": 2,
+      "borderline": true,
+      "low_signal": false,
+      "core_observed": 1,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#cv2_sobel",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 129.65137799983495,
+          "t4": 93.85870400001295,
+          "multi": 1.3813463480149595,
+          "rss_mb": 197.765625,
+          "core": 1,
+          "mem": 1
+        },
+        {
+          "session": 2,
+          "t1": 135.6893440006388,
+          "t4": 94.23721699931775,
+          "multi": 1.4398700250413927,
+          "rss_mb": 197.4453125,
+          "core": 1,
+          "mem": 1
+        }
+      ]
+    },
+    {
+      "name": "cv2_threshold",
+      "corpus": "probe",
+      "path": "probes/cv2_threshold.py",
+      "entry": "main",
+      "n": 2400,
+      "multi": 1.226,
+      "t1": 98.75,
+      "t4": 80.57,
+      "rss_mb": 197.5,
+      "core": 0,
+      "mem": 1,
+      "sessions": 2,
+      "borderline": true,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#cv2_threshold",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 112.32443300104933,
+          "t4": 80.9808800004248,
+          "multi": 1.3870488070821174,
+          "rss_mb": 197.546875,
+          "core": 1,
+          "mem": 1
+        },
+        {
+          "session": 2,
+          "t1": 85.1831330001005,
+          "t4": 80.16267699895252,
+          "multi": 1.0626283476188498,
+          "rss_mb": 197.54296875,
+          "core": 0,
+          "mem": 1
+        }
+      ]
+    },
+    {
+      "name": "cv2_warpaffine",
+      "corpus": "probe",
+      "path": "probes/cv2_warpaffine.py",
+      "entry": "main",
+      "n": 2400,
+      "multi": 1.524,
+      "t1": 133.21,
+      "t4": 87.4,
+      "rss_mb": 197.8,
+      "core": 1,
+      "mem": 1,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 1,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#cv2_warpaffine",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 137.8964960003941,
+          "t4": 88.19121800115681,
+          "multi": 1.5636080227238194,
+          "rss_mb": 197.76171875,
+          "core": 1,
+          "mem": 1
+        },
+        {
+          "session": 2,
+          "t1": 128.5202950002713,
+          "t4": 86.61425900027098,
+          "multi": 1.4838237546992026,
+          "rss_mb": 197.43359375,
+          "core": 1,
+          "mem": 1
+        }
+      ]
+    },
+    {
+      "name": "fb_chameleon",
+      "corpus": "functionbench",
+      "path": "corpora/functionbench/openwhisk/cpu-memory/chameleon/function.py",
+      "entry": "main",
+      "n": 400,
+      "multi": 1.074,
+      "t1": 381.73,
+      "t4": 355.27,
+      "rss_mb": 63.4,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#fb_chameleon",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 394.0899970002647,
+          "t4": 350.0063699993916,
+          "multi": 1.1259509276958295,
+          "rss_mb": 63.37890625,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 369.3618030010839,
+          "t4": 360.5428369992296,
+          "multi": 1.0244602446556805,
+          "rss_mb": 63.37109375,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "fb_face_detection",
+      "corpus": "functionbench",
+      "path": "corpora/functionbench/openwhisk/cpu-memory/model_serving/ml_video_face_detection/function.py",
+      "entry": "main",
+      "n": 2,
+      "multi": 3.402,
+      "t1": 5508.88,
+      "t4": 1619.26,
+      "rss_mb": 217.9,
+      "core": 1,
+      "mem": 1,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 1,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#fb_face_detection",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 5509.3092509996495,
+          "t4": 1610.0094890007313,
+          "multi": 3.421911043778418,
+          "rss_mb": 217.57421875,
+          "core": 1,
+          "mem": 1
+        },
+        {
+          "session": 2,
+          "t1": 5508.457706000627,
+          "t4": 1628.5048230001848,
+          "multi": 3.3825246497289627,
+          "rss_mb": 217.90234375,
+          "core": 1,
+          "mem": 1
+        }
+      ]
+    },
+    {
+      "name": "fb_float_operation",
+      "corpus": "functionbench",
+      "path": "corpora/functionbench/openwhisk/cpu-memory/float_operation/function.py",
+      "entry": "main",
+      "n": 10000000,
+      "multi": 1.015,
+      "t1": 747.66,
+      "t4": 736.49,
+      "rss_mb": 11.5,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#fb_float_operation",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 751.7115110003942,
+          "t4": 734.3091840011766,
+          "multi": 1.0236989096396618,
+          "rss_mb": 11.54296875,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 743.6068810002325,
+          "t4": 738.6656329999823,
+          "multi": 1.0066894245237619,
+          "rss_mb": 11.54296875,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "fb_image_processing",
+      "corpus": "functionbench",
+      "path": "corpora/functionbench/openwhisk/cpu-memory/image_processing/function.py",
+      "entry": "main",
+      "n": 2,
+      "multi": 1.032,
+      "t1": 1088.15,
+      "t4": 1054.26,
+      "rss_mb": 276.4,
+      "core": 0,
+      "mem": 1,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#fb_image_processing",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 1110.6456340003206,
+          "t4": 1060.478740999315,
+          "multi": 1.0473058921989629,
+          "rss_mb": 276.3515625,
+          "core": 0,
+          "mem": 1
+        },
+        {
+          "session": 2,
+          "t1": 1065.6528510007774,
+          "t4": 1048.0436040015775,
+          "multi": 1.016802017522902,
+          "rss_mb": 276.328125,
+          "core": 0,
+          "mem": 1
+        }
+      ]
+    },
+    {
+      "name": "fb_linpack",
+      "corpus": "functionbench",
+      "path": "corpora/functionbench/openwhisk/cpu-memory/linpack/function.py",
+      "entry": "main",
+      "n": 1000,
+      "multi": 1.901,
+      "t1": 38.96,
+      "t4": 20.49,
+      "rss_mb": 51.7,
+      "core": 1,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 1,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#fb_linpack",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 39.28824499962502,
+          "t4": 21.642824000082328,
+          "multi": 1.8153012286878816,
+          "rss_mb": 51.58203125,
+          "core": 1,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 38.62574999948265,
+          "t4": 19.33311700122431,
+          "multi": 1.9979059764153186,
+          "rss_mb": 51.69140625,
+          "core": 1,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "fb_matmul",
+      "corpus": "functionbench",
+      "path": "corpora/functionbench/openwhisk/cpu-memory/matmul/function.py",
+      "entry": "main",
+      "n": 1500,
+      "multi": 3.161,
+      "t1": 304.57,
+      "t4": 96.34,
+      "rss_mb": 87.7,
+      "core": 1,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 1,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#fb_matmul",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 303.6506569987978,
+          "t4": 92.16622599888069,
+          "multi": 3.2945979257356752,
+          "rss_mb": 87.7109375,
+          "core": 1,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 305.4874480003491,
+          "t4": 100.52007299964316,
+          "multi": 3.0390691021626455,
+          "rss_mb": 87.4765625,
+          "core": 1,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "fb_model_training",
+      "corpus": "functionbench",
+      "path": "corpora/functionbench/openwhisk/cpu-memory/model_training/function.py",
+      "entry": "main",
+      "n": 10,
+      "multi": 0.987,
+      "t1": 1661.3,
+      "t4": 1682.76,
+      "rss_mb": 207.7,
+      "core": 0,
+      "mem": 1,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#fb_model_training",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 1682.6883520006959,
+          "t4": 1692.8279759995348,
+          "multi": 0.9940102454929881,
+          "rss_mb": 207.53515625,
+          "core": 0,
+          "mem": 1
+        },
+        {
+          "session": 2,
+          "t1": 1639.9050380005065,
+          "t4": 1672.6935239985323,
+          "multi": 0.9803977922269671,
+          "rss_mb": 207.73828125,
+          "core": 0,
+          "mem": 1
+        }
+      ]
+    },
+    {
+      "name": "fb_pyaes",
+      "corpus": "functionbench",
+      "path": "corpora/functionbench/openwhisk/cpu-memory/pyaes/function.py",
+      "entry": "main",
+      "n": 500,
+      "multi": 0.983,
+      "t1": 1105.5,
+      "t4": 1124.51,
+      "rss_mb": 11.4,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#fb_pyaes",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 1101.721823999469,
+          "t4": 1125.4965660009475,
+          "multi": 0.9788762198662644,
+          "rss_mb": 11.32421875,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 1109.2845830007718,
+          "t4": 1123.525030001474,
+          "multi": 0.9873252071645582,
+          "rss_mb": 11.40625,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "fb_video_processing",
+      "corpus": "functionbench",
+      "path": "corpora/functionbench/openwhisk/cpu-memory/video_processing/function.py",
+      "entry": "main",
+      "n": 10,
+      "multi": 1.108,
+      "t1": 771.6,
+      "t4": 696.33,
+      "rss_mb": 205.0,
+      "core": 0,
+      "mem": 1,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#fb_video_processing",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 774.089066999295,
+          "t4": 698.7648150006862,
+          "multi": 1.1077962862204715,
+          "rss_mb": 205.01953125,
+          "core": 0,
+          "mem": 1
+        },
+        {
+          "session": 2,
+          "t1": 769.1044559996953,
+          "t4": 693.888825000613,
+          "multi": 1.1083972364002488,
+          "rss_mb": 204.80078125,
+          "core": 0,
+          "mem": 1
+        }
+      ]
+    },
+    {
+      "name": "ig_betweenness",
+      "corpus": "probe",
+      "path": "probes/ig_betweenness.py",
+      "entry": "main",
+      "n": 8000,
+      "multi": 0.988,
+      "t1": 3241.03,
+      "t4": 3281.75,
+      "rss_mb": 75.3,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#ig_betweenness",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 3265.5749059995287,
+          "t4": 3306.6379570009303,
+          "multi": 0.9875816307877124,
+          "rss_mb": 75.08203125,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 3216.4785800014215,
+          "t4": 3256.854363999082,
+          "multi": 0.9876028279176465,
+          "rss_mb": 75.328125,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "ig_mst2",
+      "corpus": "probe",
+      "path": "probes/ig_mst2.py",
+      "entry": "main",
+      "n": 72000,
+      "multi": 0.95,
+      "t1": 58.5,
+      "t4": 61.56,
+      "rss_mb": 96.1,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#ig_mst2",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 55.84307099888974,
+          "t4": 59.646728999723564,
+          "multi": 0.9362302331641447,
+          "rss_mb": 96.14453125,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 61.162908999904175,
+          "t4": 63.47645200003171,
+          "multi": 0.9635527360583043,
+          "rss_mb": 96.140625,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "ig_pagerank2",
+      "corpus": "probe",
+      "path": "probes/ig_pagerank2.py",
+      "entry": "main",
+      "n": 24000,
+      "multi": 0.851,
+      "t1": 33.27,
+      "t4": 39.09,
+      "rss_mb": 81.5,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#ig_pagerank2",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 33.900095000717556,
+          "t4": 54.890722001800896,
+          "multi": 0.6175924412071923,
+          "rss_mb": 81.22265625,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 32.64552399923559,
+          "t4": 23.29678500063892,
+          "multi": 1.4012888043710874,
+          "rss_mb": 81.453125,
+          "core": 1,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "json_dumps_big",
+      "corpus": "probe",
+      "path": "probes/json_dumps_big.py",
+      "entry": "main",
+      "n": 800000,
+      "multi": 0.993,
+      "t1": 55.56,
+      "t4": 55.93,
+      "rss_mb": 54.3,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#json_dumps_big",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 57.534773000952555,
+          "t4": 54.1695809988596,
+          "multi": 1.0621232791548416,
+          "rss_mb": 54.2734375,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 53.590572000757675,
+          "t4": 57.69305399917357,
+          "multi": 0.9288912318894634,
+          "rss_mb": 54.05859375,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "mp_pool_imap",
+      "corpus": "probe",
+      "path": "probes/mp_pool_imap.py",
+      "entry": "main",
+      "n": 4000000,
+      "multi": 1.289,
+      "t1": 33.27,
+      "t4": 25.81,
+      "rss_mb": 15.6,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": true,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#mp_pool_imap",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 33.676787999866065,
+          "t4": 25.39000000069791,
+          "multi": 1.326379992081149,
+          "rss_mb": 15.6484375,
+          "core": 1,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 32.864503999007866,
+          "t4": 26.23117400071351,
+          "multi": 1.2528796461078686,
+          "rss_mb": 15.6328125,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "mp_reduce",
+      "corpus": "probe",
+      "path": "probes/mp_reduce.py",
+      "entry": "main",
+      "n": 3000000,
+      "multi": 2.396,
+      "t1": 110.12,
+      "t4": 45.97,
+      "rss_mb": 15.8,
+      "core": 1,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 1,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#mp_reduce",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 112.36071500024991,
+          "t4": 44.095384000684135,
+          "multi": 2.548128733803671,
+          "rss_mb": 15.75,
+          "core": 1,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 107.87444400011736,
+          "t4": 47.83470000074885,
+          "multi": 2.255150424240741,
+          "rss_mb": 15.62109375,
+          "core": 1,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "mp_shared_arr",
+      "corpus": "probe",
+      "path": "probes/mp_shared_arr.py",
+      "entry": "main",
+      "n": 4000000,
+      "multi": 1.253,
+      "t1": 34.89,
+      "t4": 27.84,
+      "rss_mb": 39.0,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": true,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#mp_shared_arr",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 35.29718900063017,
+          "t4": 28.25739100080682,
+          "multi": 1.2491312095876914,
+          "rss_mb": 38.88671875,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 34.47291799966479,
+          "t4": 27.42612200017902,
+          "multi": 1.2569373825231205,
+          "rss_mb": 38.96484375,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "mp_starmap",
+      "corpus": "probe",
+      "path": "probes/mp_starmap.py",
+      "entry": "main",
+      "n": 4000000,
+      "multi": 1.309,
+      "t1": 32.07,
+      "t4": 24.5,
+      "rss_mb": 15.8,
+      "core": 1,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": true,
+      "low_signal": false,
+      "core_observed": 1,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#mp_starmap",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 34.422461001668125,
+          "t4": 24.480043999574264,
+          "multi": 1.4061437553897687,
+          "rss_mb": 15.75,
+          "core": 1,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 29.722043000219855,
+          "t4": 24.523439000404323,
+          "multi": 1.2119851134961055,
+          "rss_mb": 15.6328125,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "np_argsort",
+      "corpus": "probe",
+      "path": "probes/np_argsort.py",
+      "entry": "main",
+      "n": 4000,
+      "multi": 1.018,
+      "t1": 941.33,
+      "t4": 924.52,
+      "rss_mb": 277.8,
+      "core": 0,
+      "mem": 1,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_argsort",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 946.2025400007406,
+          "t4": 894.5718559989473,
+          "multi": 1.0577155246451817,
+          "rss_mb": 277.76953125,
+          "core": 0,
+          "mem": 1
+        },
+        {
+          "session": 2,
+          "t1": 936.4667070003634,
+          "t4": 954.4648290011537,
+          "multi": 0.9811432318363943,
+          "rss_mb": 277.4375,
+          "core": 0,
+          "mem": 1
+        }
+      ]
+    },
+    {
+      "name": "np_bincount2",
+      "corpus": "probe",
+      "path": "probes/np_bincount2.py",
+      "entry": "main",
+      "n": 4000000,
+      "multi": 1.001,
+      "t1": 36.2,
+      "t4": 36.15,
+      "rss_mb": 140.4,
+      "core": 0,
+      "mem": 1,
+      "sessions": 2,
+      "borderline": true,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_bincount2",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 35.679434999110526,
+          "t4": 35.89663600178028,
+          "multi": 0.9939492658125686,
+          "rss_mb": 140.44140625,
+          "core": 0,
+          "mem": 1
+        },
+        {
+          "session": 2,
+          "t1": 36.718015999213094,
+          "t4": 36.40046100008476,
+          "multi": 1.0087239279504618,
+          "rss_mb": 140.25390625,
+          "core": 0,
+          "mem": 1
+        }
+      ]
+    },
+    {
+      "name": "np_clip2",
+      "corpus": "probe",
+      "path": "probes/np_clip2.py",
+      "entry": "main",
+      "n": 4000000,
+      "multi": 1.496,
+      "t1": 31.71,
+      "t4": 21.2,
+      "rss_mb": 94.5,
+      "core": 1,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 1,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_clip2",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 29.622431999086984,
+          "t4": 20.656237000366673,
+          "multi": 1.4340672020059195,
+          "rss_mb": 94.453125,
+          "core": 1,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 33.79384000072605,
+          "t4": 21.73443799983943,
+          "multi": 1.55485225801448,
+          "rss_mb": 94.3828125,
+          "core": 1,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "np_convolve2",
+      "corpus": "probe",
+      "path": "probes/np_convolve2.py",
+      "entry": "main",
+      "n": 12000000,
+      "multi": 1.217,
+      "t1": 63.1,
+      "t4": 51.83,
+      "rss_mb": 134.3,
+      "core": 0,
+      "mem": 1,
+      "sessions": 1,
+      "borderline": true,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_convolve2",
+      "per_session": [
+        {
+          "session": 2,
+          "t1": 63.096390000282554,
+          "t4": 51.833269999406184,
+          "multi": 1.2172951851389158,
+          "rss_mb": 134.32421875,
+          "core": 0,
+          "mem": 1
+        }
+      ]
+    },
+    {
+      "name": "np_correlate2",
+      "corpus": "probe",
+      "path": "probes/np_correlate2.py",
+      "entry": "main",
+      "n": 4000000,
+      "multi": 1.423,
+      "t1": 26.7,
+      "t4": 18.76,
+      "rss_mb": 66.9,
+      "core": 1,
+      "mem": 0,
+      "sessions": 1,
+      "borderline": true,
+      "low_signal": false,
+      "core_observed": 1,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_correlate2",
+      "per_session": [
+        {
+          "session": 2,
+          "t1": 26.695963000747724,
+          "t4": 18.76299499963352,
+          "multi": 1.4227985991185923,
+          "rss_mb": 66.9375,
+          "core": 1,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "np_cumsum2",
+      "corpus": "probe",
+      "path": "probes/np_cumsum2.py",
+      "entry": "main",
+      "n": 4000000,
+      "multi": 0.976,
+      "t1": 30.57,
+      "t4": 31.32,
+      "rss_mb": 94.3,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_cumsum2",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 28.741389998685918,
+          "t4": 38.2445760005794,
+          "multi": 0.751515456682027,
+          "rss_mb": 94.3203125,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 32.39305500028422,
+          "t4": 24.397334000241244,
+          "multi": 1.3277292920596944,
+          "rss_mb": 94.3203125,
+          "core": 1,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "np_dot",
+      "corpus": "probe",
+      "path": "probes/np_dot.py",
+      "entry": "main",
+      "n": 1500,
+      "multi": 3.2,
+      "t1": 292.86,
+      "t4": 91.51,
+      "rss_mb": 87.8,
+      "core": 1,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 1,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_dot",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 291.4638249985728,
+          "t4": 92.84446099991328,
+          "multi": 3.1392699344643193,
+          "rss_mb": 87.7890625,
+          "core": 1,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 294.2627469983563,
+          "t4": 90.18006400037848,
+          "multi": 3.2630576420651165,
+          "rss_mb": 87.6953125,
+          "core": 1,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "np_dot_v2",
+      "corpus": "probe",
+      "path": "probes/np_dot_v2.py",
+      "entry": "main",
+      "n": 600,
+      "multi": 1.961,
+      "t1": 22.09,
+      "t4": 11.26,
+      "rss_mb": 42.7,
+      "core": 1,
+      "mem": 0,
+      "sessions": 1,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 1,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_dot_v2",
+      "per_session": [
+        {
+          "session": 2,
+          "t1": 22.085917998992954,
+          "t4": 11.261740000918508,
+          "multi": 1.9611461459056616,
+          "rss_mb": 42.65234375,
+          "core": 1,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "np_eig",
+      "corpus": "probe",
+      "path": "probes/np_eig.py",
+      "entry": "main",
+      "n": 600,
+      "multi": 1.456,
+      "t1": 278.23,
+      "t4": 191.05,
+      "rss_mb": 55.7,
+      "core": 1,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 1,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_eig",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 277.1779169997899,
+          "t4": 200.41615599984652,
+          "multi": 1.3830118416202042,
+          "rss_mb": 55.69921875,
+          "core": 1,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 279.27304200056824,
+          "t4": 181.69063399909646,
+          "multi": 1.537080012621658,
+          "rss_mb": 55.328125,
+          "core": 1,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "np_einsum",
+      "corpus": "probe",
+      "path": "probes/np_einsum.py",
+      "entry": "main",
+      "n": 1500,
+      "multi": 1.005,
+      "t1": 688.33,
+      "t4": 684.67,
+      "rss_mb": 85.1,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_einsum",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 699.7987570011901,
+          "t4": 693.9055439997901,
+          "multi": 1.0084928172895558,
+          "rss_mb": 85.07421875,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 676.8673889982892,
+          "t4": 675.4336419999163,
+          "multi": 1.0021227059317444,
+          "rss_mb": 84.98046875,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "np_einsum3",
+      "corpus": "probe",
+      "path": "probes/np_einsum3.py",
+      "entry": "main",
+      "n": 150,
+      "multi": 1.0,
+      "t1": 289.43,
+      "t4": 289.35,
+      "rss_mb": 33.9,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_einsum3",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 287.3577900008968,
+          "t4": 287.51816599833546,
+          "multi": 0.9994422056885282,
+          "rss_mb": 33.90625,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 291.4989210003114,
+          "t4": 291.17842900086544,
+          "multi": 1.001100672191088,
+          "rss_mb": 33.90625,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "np_einsum_opt",
+      "corpus": "probe",
+      "path": "probes/np_einsum_opt.py",
+      "entry": "main",
+      "n": 750,
+      "multi": 3.044,
+      "t1": 42.49,
+      "t4": 13.96,
+      "rss_mb": 47.6,
+      "core": 1,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 1,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_einsum_opt",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 41.82952100018156,
+          "t4": 14.028428000528947,
+          "multi": 2.9817682350869505,
+          "rss_mb": 47.609375,
+          "core": 1,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 43.1459259998519,
+          "t4": 13.889750000089407,
+          "multi": 3.1063140804963494,
+          "rss_mb": 47.5078125,
+          "core": 1,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "np_einsum_path2",
+      "corpus": "probe",
+      "path": "probes/np_einsum_path2.py",
+      "entry": "main",
+      "n": 2250,
+      "multi": 1.498,
+      "t1": 47.49,
+      "t4": 31.7,
+      "rss_mb": 110.8,
+      "core": 1,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": true,
+      "low_signal": false,
+      "core_observed": 1,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_einsum_path2",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 47.91854600080114,
+          "t4": 31.195284998830175,
+          "multi": 1.5360829690319575,
+          "rss_mb": 110.671875,
+          "core": 1,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 47.07135799981188,
+          "t4": 32.20116299962683,
+          "multi": 1.4617906191884242,
+          "rss_mb": 110.81640625,
+          "core": 1,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "np_einsum_v2",
+      "corpus": "probe",
+      "path": "probes/np_einsum_v2.py",
+      "entry": "main",
+      "n": 600,
+      "multi": 0.981,
+      "t1": 39.75,
+      "t4": 40.54,
+      "rss_mb": 41.8,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_einsum_v2",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 40.61108300084015,
+          "t4": 40.62012900067202,
+          "multi": 0.9997773025331427,
+          "rss_mb": 41.5625,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 38.897300999451545,
+          "t4": 40.466361000653706,
+          "multi": 0.9612255719960385,
+          "rss_mb": 41.75,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "np_exp2",
+      "corpus": "probe",
+      "path": "probes/np_exp2.py",
+      "entry": "main",
+      "n": 4000000,
+      "multi": 0.932,
+      "t1": 31.01,
+      "t4": 33.29,
+      "rss_mb": 94.7,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_exp2",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 35.587749000114854,
+          "t4": 25.806714000282227,
+          "multi": 1.379011252642458,
+          "rss_mb": 94.4765625,
+          "core": 1,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 26.436764001118718,
+          "t4": 40.771469999526744,
+          "multi": 0.648413314541408,
+          "rss_mb": 94.66796875,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "np_fft",
+      "corpus": "probe",
+      "path": "probes/np_fft.py",
+      "entry": "main",
+      "n": 4000,
+      "multi": 1.143,
+      "t1": 524.13,
+      "t4": 458.67,
+      "rss_mb": 643.9,
+      "core": 0,
+      "mem": 1,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_fft",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 512.0714940003381,
+          "t4": 443.5365940007614,
+          "multi": 1.1545191556380556,
+          "rss_mb": 643.91015625,
+          "core": 0,
+          "mem": 1
+        },
+        {
+          "session": 2,
+          "t1": 536.1893399986002,
+          "t4": 473.7999230001151,
+          "multi": 1.1316788246891927,
+          "rss_mb": 643.86328125,
+          "core": 0,
+          "mem": 1
+        }
+      ]
+    },
+    {
+      "name": "np_fft1d",
+      "corpus": "probe",
+      "path": "probes/np_fft1d.py",
+      "entry": "main",
+      "n": 4000,
+      "multi": 1.114,
+      "t1": 197.14,
+      "t4": 176.9,
+      "rss_mb": 399.6,
+      "core": 0,
+      "mem": 1,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_fft1d",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 179.8702249998314,
+          "t4": 173.5522730014054,
+          "multi": 1.0364037410122242,
+          "rss_mb": 399.59375,
+          "core": 0,
+          "mem": 1
+        },
+        {
+          "session": 2,
+          "t1": 214.41035099996952,
+          "t4": 180.24102799972752,
+          "multi": 1.189575721906633,
+          "rss_mb": 399.48828125,
+          "core": 0,
+          "mem": 1
+        }
+      ]
+    },
+    {
+      "name": "np_fft2d",
+      "corpus": "probe",
+      "path": "probes/np_fft2d.py",
+      "entry": "main",
+      "n": 800000,
+      "multi": 0.815,
+      "t1": 37.54,
+      "t4": 46.08,
+      "rss_mb": 64.0,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_fft2d",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 39.23136699995666,
+          "t4": 40.57776400077273,
+          "multi": 0.9668193397548858,
+          "rss_mb": 63.95703125,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 35.839221000060206,
+          "t4": 51.576722999016056,
+          "multi": 0.694872006520149,
+          "rss_mb": 63.8671875,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "np_fftn",
+      "corpus": "probe",
+      "path": "probes/np_fftn.py",
+      "entry": "main",
+      "n": 800000,
+      "multi": 1.134,
+      "t1": 30.32,
+      "t4": 26.73,
+      "rss_mb": 76.3,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_fftn",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 30.4715859983844,
+          "t4": 30.16859099989233,
+          "multi": 1.0100433924306624,
+          "rss_mb": 76.296875,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 30.169331999786664,
+          "t4": 23.301334000279894,
+          "multi": 1.2947469874224484,
+          "rss_mb": 75.98046875,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "np_hfft",
+      "corpus": "probe",
+      "path": "probes/np_hfft.py",
+      "entry": "main",
+      "n": 800000,
+      "multi": 1.013,
+      "t1": 377.58,
+      "t4": 372.79,
+      "rss_mb": 332.5,
+      "core": 0,
+      "mem": 1,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_hfft",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 358.3517209990532,
+          "t4": 342.90823499941325,
+          "multi": 1.045036789506284,
+          "rss_mb": 332.4921875,
+          "core": 0,
+          "mem": 1
+        },
+        {
+          "session": 2,
+          "t1": 396.810567999637,
+          "t4": 402.6774630001455,
+          "multi": 0.9854302871663161,
+          "rss_mb": 332.4921875,
+          "core": 0,
+          "mem": 1
+        }
+      ]
+    },
+    {
+      "name": "np_histogram2",
+      "corpus": "probe",
+      "path": "probes/np_histogram2.py",
+      "entry": "main",
+      "n": 4000000,
+      "multi": 0.998,
+      "t1": 56.1,
+      "t4": 56.19,
+      "rss_mb": 83.1,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_histogram2",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 58.1245069988654,
+          "t4": 56.53724700096063,
+          "multi": 1.0280745894450396,
+          "rss_mb": 82.64453125,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 54.078488999948604,
+          "t4": 55.847757999799796,
+          "multi": 0.9683197846571113,
+          "rss_mb": 83.0859375,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "np_ifft",
+      "corpus": "probe",
+      "path": "probes/np_ifft.py",
+      "entry": "main",
+      "n": 800000,
+      "multi": 0.761,
+      "t1": 23.74,
+      "t4": 31.18,
+      "rss_mb": 76.1,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_ifft",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 25.651850000940613,
+          "t4": 23.906659000203945,
+          "multi": 1.0730002047011997,
+          "rss_mb": 76.14453125,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 21.825362000527093,
+          "t4": 38.45156100032909,
+          "multi": 0.5676066571221985,
+          "rss_mb": 76.12890625,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "np_inner_v2",
+      "corpus": "probe",
+      "path": "probes/np_inner_v2.py",
+      "entry": "main",
+      "n": 600,
+      "multi": 2.516,
+      "t1": 22.38,
+      "t4": 8.89,
+      "rss_mb": 42.9,
+      "core": 1,
+      "mem": 0,
+      "sessions": 1,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 1,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_inner_v2",
+      "per_session": [
+        {
+          "session": 2,
+          "t1": 22.376543000063975,
+          "t4": 8.894117998352158,
+          "multi": 2.515881058044176,
+          "rss_mb": 42.859375,
+          "core": 1,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "np_isin2",
+      "corpus": "probe",
+      "path": "probes/np_isin2.py",
+      "entry": "main",
+      "n": 4000000,
+      "multi": 1.104,
+      "t1": 848.39,
+      "t4": 768.79,
+      "rss_mb": 316.8,
+      "core": 0,
+      "mem": 1,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_isin2",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 861.0097439996025,
+          "t4": 790.2390549988922,
+          "multi": 1.0895560508595838,
+          "rss_mb": 316.453125,
+          "core": 0,
+          "mem": 1
+        },
+        {
+          "session": 2,
+          "t1": 835.7796159998543,
+          "t4": 747.3358409988577,
+          "multi": 1.1183454213607449,
+          "rss_mb": 316.81640625,
+          "core": 0,
+          "mem": 1
+        }
+      ]
+    },
+    {
+      "name": "np_kron_v2",
+      "corpus": "probe",
+      "path": "probes/np_kron_v2.py",
+      "entry": "main",
+      "n": 4000,
+      "multi": 1.031,
+      "t1": 27.84,
+      "t4": 27.01,
+      "rss_mb": 155.8,
+      "core": 0,
+      "mem": 1,
+      "sessions": 2,
+      "borderline": true,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_kron_v2",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 25.89718000126595,
+          "t4": 28.255712999452953,
+          "multi": 0.916528986607676,
+          "rss_mb": 155.82421875,
+          "core": 0,
+          "mem": 1
+        },
+        {
+          "session": 2,
+          "t1": 29.78952999910689,
+          "t4": 25.757530000191764,
+          "multi": 1.1565367486278813,
+          "rss_mb": 155.58984375,
+          "core": 0,
+          "mem": 1
+        }
+      ]
+    },
+    {
+      "name": "np_linalg_cholesky",
+      "corpus": "probe",
+      "path": "probes/np_linalg_cholesky.py",
+      "entry": "main",
+      "n": 1500,
+      "multi": 2.707,
+      "t1": 220.21,
+      "t4": 81.36,
+      "rss_mb": 105.6,
+      "core": 1,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": true,
+      "low_signal": false,
+      "core_observed": 1,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_linalg_cholesky",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 212.65555500031041,
+          "t4": 81.61784999902011,
+          "multi": 2.6055030241897272,
+          "rss_mb": 105.37109375,
+          "core": 1,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 227.7557480010728,
+          "t4": 81.10260099965672,
+          "multi": 2.8082422165725216,
+          "rss_mb": 105.59765625,
+          "core": 1,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "np_linalg_det",
+      "corpus": "probe",
+      "path": "probes/np_linalg_det.py",
+      "entry": "main",
+      "n": 1800,
+      "multi": 2.86,
+      "t1": 199.58,
+      "t4": 69.79,
+      "rss_mb": 86.6,
+      "core": 1,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 1,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_linalg_det",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 196.4613649997773,
+          "t4": 68.61859600030584,
+          "multi": 2.863092171091662,
+          "rss_mb": 86.44921875,
+          "core": 1,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 202.70750599956955,
+          "t4": 70.96768799965503,
+          "multi": 2.8563352099134875,
+          "rss_mb": 86.5703125,
+          "core": 1,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "np_linalg_eigh",
+      "corpus": "probe",
+      "path": "probes/np_linalg_eigh.py",
+      "entry": "main",
+      "n": 500,
+      "multi": 1.956,
+      "t1": 45.91,
+      "t4": 23.48,
+      "rss_mb": 45.7,
+      "core": 1,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 1,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_linalg_eigh",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 46.4632929997606,
+          "t4": 23.784007998983725,
+          "multi": 1.9535518572708999,
+          "rss_mb": 45.67578125,
+          "core": 1,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 45.359910998740816,
+          "t4": 23.168574000010267,
+          "multi": 1.9578205805295015,
+          "rss_mb": 45.46484375,
+          "core": 1,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "np_linalg_inv",
+      "corpus": "probe",
+      "path": "probes/np_linalg_inv.py",
+      "entry": "main",
+      "n": 1500,
+      "multi": 3.169,
+      "t1": 411.99,
+      "t4": 129.99,
+      "rss_mb": 105.5,
+      "core": 1,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": true,
+      "low_signal": false,
+      "core_observed": 1,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_linalg_inv",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 402.2355939996487,
+          "t4": 132.54154700007348,
+          "multi": 3.034788736843593,
+          "rss_mb": 105.51953125,
+          "core": 1,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 421.7359670001315,
+          "t4": 127.42888800130459,
+          "multi": 3.3095789629413845,
+          "rss_mb": 105.046875,
+          "core": 1,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "np_linalg_lstsq",
+      "corpus": "probe",
+      "path": "probes/np_linalg_lstsq.py",
+      "entry": "main",
+      "n": 500,
+      "multi": 1.317,
+      "t1": 29.01,
+      "t4": 22.03,
+      "rss_mb": 39.2,
+      "core": 1,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": true,
+      "low_signal": false,
+      "core_observed": 1,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_linalg_lstsq",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 29.326562998903682,
+          "t4": 22.468660999948042,
+          "multi": 1.3052207694517932,
+          "rss_mb": 39.13671875,
+          "core": 1,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 28.686679999736953,
+          "t4": 21.581402999800048,
+          "multi": 1.329231468408367,
+          "rss_mb": 39.15625,
+          "core": 1,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "np_linalg_norm",
+      "corpus": "probe",
+      "path": "probes/np_linalg_norm.py",
+      "entry": "main",
+      "n": 1800,
+      "multi": 1.483,
+      "t1": 25.55,
+      "t4": 17.23,
+      "rss_mb": 83.1,
+      "core": 1,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 1,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_linalg_norm",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 21.612444999846048,
+          "t4": 16.525330998774734,
+          "multi": 1.3078373438600712,
+          "rss_mb": 82.87109375,
+          "core": 1,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 29.489943999578827,
+          "t4": 17.9365020012483,
+          "multi": 1.644130165264468,
+          "rss_mb": 83.07421875,
+          "core": 1,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "np_linalg_pinv",
+      "corpus": "probe",
+      "path": "probes/np_linalg_pinv.py",
+      "entry": "main",
+      "n": 500,
+      "multi": 1.911,
+      "t1": 85.16,
+      "t4": 44.57,
+      "rss_mb": 52.7,
+      "core": 1,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 1,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_linalg_pinv",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 84.45500900052139,
+          "t4": 41.26509799971245,
+          "multi": 2.046645060702628,
+          "rss_mb": 52.71875,
+          "core": 1,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 85.86846400066861,
+          "t4": 47.868648000076064,
+          "multi": 1.7938351632687048,
+          "rss_mb": 52.2421875,
+          "core": 1,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "np_linalg_qr2",
+      "corpus": "probe",
+      "path": "probes/np_linalg_qr2.py",
+      "entry": "main",
+      "n": 500,
+      "multi": 1.809,
+      "t1": 30.53,
+      "t4": 16.87,
+      "rss_mb": 45.5,
+      "core": 1,
+      "mem": 0,
+      "sessions": 1,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 1,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_linalg_qr2",
+      "per_session": [
+        {
+          "session": 2,
+          "t1": 30.531415999575984,
+          "t4": 16.87403500000073,
+          "multi": 1.8093725655763224,
+          "rss_mb": 45.5234375,
+          "core": 1,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "np_linalg_slogdet",
+      "corpus": "probe",
+      "path": "probes/np_linalg_slogdet.py",
+      "entry": "main",
+      "n": 1800,
+      "multi": 2.791,
+      "t1": 198.97,
+      "t4": 71.3,
+      "rss_mb": 86.3,
+      "core": 1,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 1,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_linalg_slogdet",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 197.0988290013338,
+          "t4": 70.41741899956833,
+          "multi": 2.7990067202341233,
+          "rss_mb": 86.2890625,
+          "core": 1,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 200.84748299996136,
+          "t4": 72.18769599967345,
+          "multi": 2.7822952404641077,
+          "rss_mb": 86.12890625,
+          "core": 1,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "np_linalg_solve",
+      "corpus": "probe",
+      "path": "probes/np_linalg_solve.py",
+      "entry": "main",
+      "n": 1500,
+      "multi": 2.716,
+      "t1": 117.28,
+      "t4": 43.17,
+      "rss_mb": 71.2,
+      "core": 1,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 1,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_linalg_solve",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 116.55300199890917,
+          "t4": 43.99902099976316,
+          "multi": 2.648990803671212,
+          "rss_mb": 71.23828125,
+          "core": 1,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 118.0151640000986,
+          "t4": 42.350665000412846,
+          "multi": 2.7866189113901316,
+          "rss_mb": 70.81640625,
+          "core": 1,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "np_linalg_svd2",
+      "corpus": "probe",
+      "path": "probes/np_linalg_svd2.py",
+      "entry": "main",
+      "n": 500,
+      "multi": 1.763,
+      "t1": 70.38,
+      "t4": 39.91,
+      "rss_mb": 52.8,
+      "core": 1,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 1,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_linalg_svd2",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 70.75793700096256,
+          "t4": 40.90610099956393,
+          "multi": 1.7297648827913676,
+          "rss_mb": 52.5234375,
+          "core": 1,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 69.99982799970894,
+          "t4": 38.91549299987673,
+          "multi": 1.798765031704228,
+          "rss_mb": 52.75,
+          "core": 1,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "np_matmul",
+      "corpus": "probe",
+      "path": "probes/np_matmul.py",
+      "entry": "main",
+      "n": 1500,
+      "multi": 3.361,
+      "t1": 303.94,
+      "t4": 90.43,
+      "rss_mb": 87.8,
+      "core": 1,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 1,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_matmul",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 303.98251400038134,
+          "t4": 87.41556200038758,
+          "multi": 3.477441625314192,
+          "rss_mb": 87.5625,
+          "core": 1,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 303.89017800007423,
+          "t4": 93.44267900087289,
+          "multi": 3.2521560945104695,
+          "rss_mb": 87.81640625,
+          "core": 1,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "np_matmul_v2",
+      "corpus": "probe",
+      "path": "probes/np_matmul_v2.py",
+      "entry": "main",
+      "n": 600,
+      "multi": 2.606,
+      "t1": 22.71,
+      "t4": 8.72,
+      "rss_mb": 42.6,
+      "core": 1,
+      "mem": 0,
+      "sessions": 1,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 1,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_matmul_v2",
+      "per_session": [
+        {
+          "session": 2,
+          "t1": 22.713316000590567,
+          "t4": 8.716816999367438,
+          "multi": 2.605689209976397,
+          "rss_mb": 42.62109375,
+          "core": 1,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "np_max2",
+      "corpus": "probe",
+      "path": "probes/np_max2.py",
+      "entry": "main",
+      "n": 12000000,
+      "multi": 0.807,
+      "t1": 48.87,
+      "t4": 60.59,
+      "rss_mb": 125.2,
+      "core": 0,
+      "mem": 0,
+      "sessions": 1,
+      "borderline": true,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_max2",
+      "per_session": [
+        {
+          "session": 2,
+          "t1": 48.868955000216374,
+          "t4": 60.590668001168524,
+          "multi": 0.8065426015648798,
+          "rss_mb": 125.171875,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "np_mean2",
+      "corpus": "probe",
+      "path": "probes/np_mean2.py",
+      "entry": "main",
+      "n": 12000000,
+      "multi": 0.983,
+      "t1": 41.77,
+      "t4": 42.5,
+      "rss_mb": 124.9,
+      "core": 0,
+      "mem": 0,
+      "sessions": 1,
+      "borderline": true,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_mean2",
+      "per_session": [
+        {
+          "session": 2,
+          "t1": 41.77312100000563,
+          "t4": 42.49844700098038,
+          "multi": 0.9829328822072483,
+          "rss_mb": 124.88671875,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "np_median2",
+      "corpus": "probe",
+      "path": "probes/np_median2.py",
+      "entry": "main",
+      "n": 4000000,
+      "multi": 0.869,
+      "t1": 52.54,
+      "t4": 60.46,
+      "rss_mb": 94.5,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_median2",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 56.68347000028007,
+          "t4": 58.83968099988124,
+          "multi": 0.9633544750250171,
+          "rss_mb": 94.42578125,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 48.40499200145132,
+          "t4": 62.07256299967412,
+          "multi": 0.779813006943268,
+          "rss_mb": 94.5390625,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "np_outer_v2",
+      "corpus": "probe",
+      "path": "probes/np_outer_v2.py",
+      "entry": "main",
+      "n": 4000,
+      "multi": 1.531,
+      "t1": 40.01,
+      "t4": 26.12,
+      "rss_mb": 155.7,
+      "core": 1,
+      "mem": 1,
+      "sessions": 2,
+      "borderline": true,
+      "low_signal": false,
+      "core_observed": 1,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_outer_v2",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 36.61591700074496,
+          "t4": 26.48862900059612,
+          "multi": 1.382325865182412,
+          "rss_mb": 155.6640625,
+          "core": 1,
+          "mem": 1
+        },
+        {
+          "session": 2,
+          "t1": 43.400058999395696,
+          "t4": 25.759493000805378,
+          "multi": 1.6848180590370618,
+          "rss_mb": 155.73828125,
+          "core": 1,
+          "mem": 1
+        }
+      ]
+    },
+    {
+      "name": "np_partition",
+      "corpus": "probe",
+      "path": "probes/np_partition.py",
+      "entry": "main",
+      "n": 4000,
+      "multi": 0.987,
+      "t1": 353.25,
+      "t4": 357.91,
+      "rss_mb": 277.7,
+      "core": 0,
+      "mem": 1,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_partition",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 357.71988300075463,
+          "t4": 330.486861999816,
+          "multi": 1.0824027340637636,
+          "rss_mb": 277.73046875,
+          "core": 0,
+          "mem": 1
+        },
+        {
+          "session": 2,
+          "t1": 348.77400000004855,
+          "t4": 385.343013000238,
+          "multi": 0.9051001010360428,
+          "rss_mb": 277.4375,
+          "core": 0,
+          "mem": 1
+        }
+      ]
+    },
+    {
+      "name": "np_percentile2",
+      "corpus": "probe",
+      "path": "probes/np_percentile2.py",
+      "entry": "main",
+      "n": 4000000,
+      "multi": 1.005,
+      "t1": 53.96,
+      "t4": 53.67,
+      "rss_mb": 94.8,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_percentile2",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 53.54441700001189,
+          "t4": 54.47774099957314,
+          "multi": 0.9828677918277015,
+          "rss_mb": 94.80859375,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 54.36812399966584,
+          "t4": 52.869704999466194,
+          "multi": 1.0283417318143684,
+          "rss_mb": 94.6015625,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "np_prod2",
+      "corpus": "probe",
+      "path": "probes/np_prod2.py",
+      "entry": "main",
+      "n": 12000000,
+      "multi": 1.083,
+      "t1": 51.24,
+      "t4": 47.3,
+      "rss_mb": 125.0,
+      "core": 0,
+      "mem": 0,
+      "sessions": 1,
+      "borderline": true,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_prod2",
+      "per_session": [
+        {
+          "session": 2,
+          "t1": 51.23932199967385,
+          "t4": 47.29888799920445,
+          "multi": 1.0833092312981158,
+          "rss_mb": 124.984375,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "np_qr",
+      "corpus": "probe",
+      "path": "probes/np_qr.py",
+      "entry": "main",
+      "n": 1500,
+      "multi": 2.73,
+      "t1": 485.18,
+      "t4": 177.71,
+      "rss_mb": 122.1,
+      "core": 1,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": true,
+      "low_signal": false,
+      "core_observed": 1,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_qr",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 475.25713200047903,
+          "t4": 170.656168998903,
+          "multi": 2.784881055214207,
+          "rss_mb": 122.05078125,
+          "core": 1,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 495.1073410011304,
+          "t4": 184.7660920011549,
+          "multi": 2.67964395219246,
+          "rss_mb": 122.125,
+          "core": 1,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "np_repeat2",
+      "corpus": "probe",
+      "path": "probes/np_repeat2.py",
+      "entry": "main",
+      "n": 4000000,
+      "multi": 1.582,
+      "t1": 51.56,
+      "t4": 32.58,
+      "rss_mb": 155.5,
+      "core": 1,
+      "mem": 1,
+      "sessions": 2,
+      "borderline": true,
+      "low_signal": false,
+      "core_observed": 1,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_repeat2",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 43.4190359992499,
+          "t4": 30.121214000246255,
+          "multi": 1.4414769603540856,
+          "rss_mb": 155.39453125,
+          "core": 1,
+          "mem": 1
+        },
+        {
+          "session": 2,
+          "t1": 59.70668800000567,
+          "t4": 35.04842899928917,
+          "multi": 1.7035481961607066,
+          "rss_mb": 155.4765625,
+          "core": 1,
+          "mem": 1
+        }
+      ]
+    },
+    {
+      "name": "np_rfft",
+      "corpus": "probe",
+      "path": "probes/np_rfft.py",
+      "entry": "main",
+      "n": 4000,
+      "multi": 1.19,
+      "t1": 157.87,
+      "t4": 132.68,
+      "rss_mb": 277.7,
+      "core": 0,
+      "mem": 1,
+      "sessions": 2,
+      "borderline": true,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_rfft",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 171.3690479991783,
+          "t4": 116.613772999699,
+          "multi": 1.4695438076565848,
+          "rss_mb": 277.65625,
+          "core": 1,
+          "mem": 1
+        },
+        {
+          "session": 2,
+          "t1": 144.36802999989595,
+          "t4": 148.74845299891604,
+          "multi": 0.9705514718929412,
+          "rss_mb": 277.66015625,
+          "core": 0,
+          "mem": 1
+        }
+      ]
+    },
+    {
+      "name": "np_searchsorted2",
+      "corpus": "probe",
+      "path": "probes/np_searchsorted2.py",
+      "entry": "main",
+      "n": 4000000,
+      "multi": 0.973,
+      "t1": 447.87,
+      "t4": 460.09,
+      "rss_mb": 94.7,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_searchsorted2",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 439.7927139998501,
+          "t4": 466.11689000019396,
+          "multi": 0.9435245180659879,
+          "rss_mb": 94.24609375,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 455.9448590007378,
+          "t4": 454.06154500051343,
+          "multi": 1.0041477064529263,
+          "rss_mb": 94.69140625,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "np_sort",
+      "corpus": "probe",
+      "path": "probes/np_sort.py",
+      "entry": "main",
+      "n": 4000,
+      "multi": 1.069,
+      "t1": 870.13,
+      "t4": 814.22,
+      "rss_mb": 277.8,
+      "core": 0,
+      "mem": 1,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_sort",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 865.3600340003322,
+          "t4": 821.6749019993586,
+          "multi": 1.0531659563833287,
+          "rss_mb": 277.4375,
+          "core": 0,
+          "mem": 1
+        },
+        {
+          "session": 2,
+          "t1": 874.8958640007913,
+          "t4": 806.7562899996119,
+          "multi": 1.0844611623681448,
+          "rss_mb": 277.765625,
+          "core": 0,
+          "mem": 1
+        }
+      ]
+    },
+    {
+      "name": "np_sqrt2",
+      "corpus": "probe",
+      "path": "probes/np_sqrt2.py",
+      "entry": "main",
+      "n": 4000000,
+      "multi": 0.878,
+      "t1": 43.74,
+      "t4": 49.85,
+      "rss_mb": 216.5,
+      "core": 0,
+      "mem": 1,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_sqrt2",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 23.426124000252457,
+          "t4": 45.01417700157617,
+          "multi": 0.5204165789687145,
+          "rss_mb": 94.36328125,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 64.06320499991125,
+          "t4": 54.68492699947092,
+          "multi": 1.1714965807768394,
+          "rss_mb": 216.47265625,
+          "core": 0,
+          "mem": 1
+        }
+      ]
+    },
+    {
+      "name": "np_stack2",
+      "corpus": "probe",
+      "path": "probes/np_stack2.py",
+      "entry": "main",
+      "n": 4000000,
+      "multi": 0.693,
+      "t1": 26.33,
+      "t4": 37.99,
+      "rss_mb": 125.0,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": true,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_stack2",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 30.584214999180404,
+          "t4": 32.68047199890134,
+          "multi": 0.9358559754035557,
+          "rss_mb": 125.015625,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 22.067394998884993,
+          "t4": 43.29399900052522,
+          "multi": 0.5097102487256324,
+          "rss_mb": 124.83984375,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "np_std2",
+      "corpus": "probe",
+      "path": "probes/np_std2.py",
+      "entry": "main",
+      "n": 4000000,
+      "multi": 0.971,
+      "t1": 23.01,
+      "t4": 23.7,
+      "rss_mb": 94.7,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_std2",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 22.799138001573738,
+          "t4": 23.233792999235447,
+          "multi": 0.9812921205902104,
+          "rss_mb": 94.6875,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 23.215657000037027,
+          "t4": 24.167757999748574,
+          "multi": 0.9606044962995139,
+          "rss_mb": 94.62109375,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "np_sum2",
+      "corpus": "probe",
+      "path": "probes/np_sum2.py",
+      "entry": "main",
+      "n": 12000000,
+      "multi": 0.997,
+      "t1": 41.84,
+      "t4": 41.96,
+      "rss_mb": 125.0,
+      "core": 0,
+      "mem": 0,
+      "sessions": 1,
+      "borderline": true,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_sum2",
+      "per_session": [
+        {
+          "session": 2,
+          "t1": 41.8387839999923,
+          "t4": 41.95783299837785,
+          "multi": 0.9971626514078992,
+          "rss_mb": 125.0078125,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "np_svd",
+      "corpus": "probe",
+      "path": "probes/np_svd.py",
+      "entry": "main",
+      "n": 800,
+      "multi": 2.263,
+      "t1": 270.48,
+      "t4": 119.55,
+      "rss_mb": 78.5,
+      "core": 1,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 1,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_svd",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 268.934318999527,
+          "t4": 120.45550600123534,
+          "multi": 2.2326444670513355,
+          "rss_mb": 78.453125,
+          "core": 1,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 272.02958300040336,
+          "t4": 118.64042800152674,
+          "multi": 2.2928911129425686,
+          "rss_mb": 78.40625,
+          "core": 1,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "np_tanh2",
+      "corpus": "probe",
+      "path": "probes/np_tanh2.py",
+      "entry": "main",
+      "n": 4000000,
+      "multi": 1.372,
+      "t1": 48.74,
+      "t4": 35.51,
+      "rss_mb": 94.6,
+      "core": 1,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": true,
+      "low_signal": false,
+      "core_observed": 1,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_tanh2",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 50.008079000690486,
+          "t4": 37.65681100048823,
+          "multi": 1.3279955915555917,
+          "rss_mb": 94.60546875,
+          "core": 1,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 47.463913999308716,
+          "t4": 33.363451999321114,
+          "multi": 1.4226319866503778,
+          "rss_mb": 94.6015625,
+          "core": 1,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "np_tensordot",
+      "corpus": "probe",
+      "path": "probes/np_tensordot.py",
+      "entry": "main",
+      "n": 1500,
+      "multi": 3.235,
+      "t1": 304.34,
+      "t4": 94.09,
+      "rss_mb": 88.0,
+      "core": 1,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 1,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_tensordot",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 300.912299000629,
+          "t4": 96.47649900034594,
+          "multi": 3.1190217526399877,
+          "rss_mb": 88.046875,
+          "core": 1,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 307.76192400117,
+          "t4": 91.69654099969193,
+          "multi": 3.3563089800977766,
+          "rss_mb": 88.04296875,
+          "core": 1,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "np_tile2",
+      "corpus": "probe",
+      "path": "probes/np_tile2.py",
+      "entry": "main",
+      "n": 4000000,
+      "multi": 1.857,
+      "t1": 60.27,
+      "t4": 32.45,
+      "rss_mb": 186.0,
+      "core": 1,
+      "mem": 1,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 1,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_tile2",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 70.4893889997038,
+          "t4": 35.21053700023913,
+          "multi": 2.001940186235305,
+          "rss_mb": 185.7578125,
+          "core": 1,
+          "mem": 1
+        },
+        {
+          "session": 2,
+          "t1": 50.049736000801204,
+          "t4": 29.68684299958113,
+          "multi": 1.6859231546280413,
+          "rss_mb": 186.02734375,
+          "core": 1,
+          "mem": 1
+        }
+      ]
+    },
+    {
+      "name": "np_transpose2",
+      "corpus": "probe",
+      "path": "probes/np_transpose2.py",
+      "entry": "main",
+      "n": 4000000,
+      "multi": 1.187,
+      "t1": 41.4,
+      "t4": 34.88,
+      "rss_mb": 94.6,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": true,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_transpose2",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 34.793929999068496,
+          "t4": 33.876663001137786,
+          "multi": 1.0270766633035817,
+          "rss_mb": 94.484375,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 48.00669900032517,
+          "t4": 35.88695299913525,
+          "multi": 1.337720117990568,
+          "rss_mb": 94.62109375,
+          "core": 1,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "np_unique2",
+      "corpus": "probe",
+      "path": "probes/np_unique2.py",
+      "entry": "main",
+      "n": 4000000,
+      "multi": 1.039,
+      "t1": 338.94,
+      "t4": 326.32,
+      "rss_mb": 144.0,
+      "core": 0,
+      "mem": 1,
+      "sessions": 2,
+      "borderline": true,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_unique2",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 351.3646150004206,
+          "t4": 325.09505199959676,
+          "multi": 1.0808057915346445,
+          "rss_mb": 144.015625,
+          "core": 0,
+          "mem": 1
+        },
+        {
+          "session": 2,
+          "t1": 326.51113599968085,
+          "t4": 327.53818099990895,
+          "multi": 0.9968643502962228,
+          "rss_mb": 143.98046875,
+          "core": 0,
+          "mem": 1
+        }
+      ]
+    },
+    {
+      "name": "np_where2",
+      "corpus": "probe",
+      "path": "probes/np_where2.py",
+      "entry": "main",
+      "n": 4000000,
+      "multi": 1.032,
+      "t1": 39.05,
+      "t4": 37.85,
+      "rss_mb": 128.9,
+      "core": 0,
+      "mem": 1,
+      "sessions": 2,
+      "borderline": true,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#np_where2",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 39.341208001133054,
+          "t4": 37.8536959997291,
+          "multi": 1.0392963477440778,
+          "rss_mb": 128.9140625,
+          "core": 0,
+          "mem": 1
+        },
+        {
+          "session": 2,
+          "t1": 38.76562400000694,
+          "t4": 37.84445599922037,
+          "multi": 1.024340896875504,
+          "rss_mb": 128.80078125,
+          "core": 0,
+          "mem": 1
+        }
+      ]
+    },
+    {
+      "name": "nx_pagerank2",
+      "corpus": "probe",
+      "path": "probes/nx_pagerank2.py",
+      "entry": "main",
+      "n": 8000,
+      "multi": 1.016,
+      "t1": 154.73,
+      "t4": 152.26,
+      "rss_mb": 73.2,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#nx_pagerank2",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 154.33908199884172,
+          "t4": 146.695589999581,
+          "multi": 1.0521044429439397,
+          "rss_mb": 73.1640625,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 155.11853600037284,
+          "t4": 157.83403599925805,
+          "multi": 0.9827952191573054,
+          "rss_mb": 73.1875,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "nx_shortest",
+      "corpus": "probe",
+      "path": "probes/nx_shortest.py",
+      "entry": "main",
+      "n": 8000,
+      "multi": 1.041,
+      "t1": 33.55,
+      "t4": 32.24,
+      "rss_mb": 39.7,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#nx_shortest",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 32.098158000735566,
+          "t4": 33.57783799947356,
+          "multi": 0.9559328388337215,
+          "rss_mb": 39.45703125,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 34.995197000171174,
+          "t4": 30.892331998984446,
+          "multi": 1.132811760579344,
+          "rss_mb": 39.66796875,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "pd_apply",
+      "corpus": "probe",
+      "path": "probes/pd_apply.py",
+      "entry": "main",
+      "n": 2400000,
+      "multi": 1.109,
+      "t1": 41.3,
+      "t4": 37.26,
+      "rss_mb": 97.1,
+      "core": 0,
+      "mem": 0,
+      "sessions": 1,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#pd_apply",
+      "per_session": [
+        {
+          "session": 2,
+          "t1": 41.302292000182206,
+          "t4": 37.25942399978521,
+          "multi": 1.1085059178698065,
+          "rss_mb": 97.1171875,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "pd_groupby",
+      "corpus": "probe",
+      "path": "probes/pd_groupby.py",
+      "entry": "main",
+      "n": 7200000,
+      "multi": 1.073,
+      "t1": 27.64,
+      "t4": 25.76,
+      "rss_mb": 99.8,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#pd_groupby",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 27.233049000642495,
+          "t4": 22.83950799937884,
+          "multi": 1.192365833860482,
+          "rss_mb": 99.7265625,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 28.047552001225995,
+          "t4": 28.677835000053165,
+          "multi": 0.9780219462582862,
+          "rss_mb": 99.7734375,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "pd_merge",
+      "corpus": "probe",
+      "path": "probes/pd_merge.py",
+      "entry": "main",
+      "n": 7200000,
+      "multi": 1.007,
+      "t1": 59.81,
+      "t4": 59.42,
+      "rss_mb": 176.1,
+      "core": 0,
+      "mem": 1,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#pd_merge",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 55.4443259989057,
+          "t4": 50.384637999741244,
+          "multi": 1.1004212434589773,
+          "rss_mb": 176.1328125,
+          "core": 0,
+          "mem": 1
+        },
+        {
+          "session": 2,
+          "t1": 64.1854189998412,
+          "t4": 68.44970900056069,
+          "multi": 0.9377018534777912,
+          "rss_mb": 175.90625,
+          "core": 0,
+          "mem": 1
+        }
+      ]
+    },
+    {
+      "name": "pd_pivot",
+      "corpus": "probe",
+      "path": "probes/pd_pivot.py",
+      "entry": "main",
+      "n": 7200000,
+      "multi": 0.916,
+      "t1": 42.71,
+      "t4": 46.63,
+      "rss_mb": 129.1,
+      "core": 0,
+      "mem": 1,
+      "sessions": 2,
+      "borderline": true,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#pd_pivot",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 44.884164000905,
+          "t4": 37.58343099980266,
+          "multi": 1.194254031813665,
+          "rss_mb": 129.0234375,
+          "core": 0,
+          "mem": 1
+        },
+        {
+          "session": 2,
+          "t1": 40.53824199945666,
+          "t4": 55.67400499967334,
+          "multi": 0.7281359047134207,
+          "rss_mb": 129.09765625,
+          "core": 0,
+          "mem": 1
+        }
+      ]
+    },
+    {
+      "name": "pd_rolling",
+      "corpus": "probe",
+      "path": "probes/pd_rolling.py",
+      "entry": "main",
+      "n": 7200000,
+      "multi": 1.007,
+      "t1": 22.47,
+      "t4": 22.3,
+      "rss_mb": 101.1,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": true,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#pd_rolling",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 24.274560000776546,
+          "t4": 19.14730299904477,
+          "multi": 1.2677795928746503,
+          "rss_mb": 101.11328125,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 20.66670399835857,
+          "t4": 25.46230900043156,
+          "multi": 0.8116586754959376,
+          "rss_mb": 100.94921875,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "pd_sort",
+      "corpus": "probe",
+      "path": "probes/pd_sort.py",
+      "entry": "main",
+      "n": 2400000,
+      "multi": 1.075,
+      "t1": 29.88,
+      "t4": 27.79,
+      "rss_mb": 83.1,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#pd_sort",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 31.86045800066495,
+          "t4": 27.39218900023843,
+          "multi": 1.1631220126433717,
+          "rss_mb": 82.87890625,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 27.905263001230196,
+          "t4": 28.183705999254016,
+          "multi": 0.9901204263899436,
+          "rss_mb": 83.0859375,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "pil_convert",
+      "corpus": "probe",
+      "path": "probes/pil_convert.py",
+      "entry": "main",
+      "n": 2400,
+      "multi": 1.329,
+      "t1": 115.15,
+      "t4": 86.64,
+      "rss_mb": 185.3,
+      "core": 1,
+      "mem": 1,
+      "sessions": 2,
+      "borderline": true,
+      "low_signal": false,
+      "core_observed": 1,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#pil_convert",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 116.22556899965275,
+          "t4": 88.49681500032602,
+          "multi": 1.3133305305871694,
+          "rss_mb": 185.28125,
+          "core": 1,
+          "mem": 1
+        },
+        {
+          "session": 2,
+          "t1": 114.06961200009391,
+          "t4": 84.78588899924944,
+          "multi": 1.3453843952866227,
+          "rss_mb": 185.27734375,
+          "core": 1,
+          "mem": 1
+        }
+      ]
+    },
+    {
+      "name": "pil_filter",
+      "corpus": "probe",
+      "path": "probes/pil_filter.py",
+      "entry": "main",
+      "n": 800,
+      "multi": 0.984,
+      "t1": 21.29,
+      "t4": 21.62,
+      "rss_mb": 53.7,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#pil_filter",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 21.693131000574795,
+          "t4": 21.405468998636934,
+          "multi": 1.0134387152160123,
+          "rss_mb": 53.734375,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 20.879128000160563,
+          "t4": 21.84136399955605,
+          "multi": 0.9559443265807461,
+          "rss_mb": 53.703125,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "pil_point",
+      "corpus": "probe",
+      "path": "probes/pil_point.py",
+      "entry": "main",
+      "n": 2400,
+      "multi": 1.375,
+      "t1": 126.74,
+      "t4": 92.18,
+      "rss_mb": 185.5,
+      "core": 1,
+      "mem": 1,
+      "sessions": 2,
+      "borderline": true,
+      "low_signal": false,
+      "core_observed": 1,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#pil_point",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 127.6913620004052,
+          "t4": 93.50132899999153,
+          "multi": 1.3656636046362163,
+          "rss_mb": 185.46484375,
+          "core": 1,
+          "mem": 1
+        },
+        {
+          "session": 2,
+          "t1": 125.78940799903648,
+          "t4": 90.85919199969794,
+          "multi": 1.3844433923587462,
+          "rss_mb": 185.4921875,
+          "core": 1,
+          "mem": 1
+        }
+      ]
+    },
+    {
+      "name": "pil_resize",
+      "corpus": "probe",
+      "path": "probes/pil_resize.py",
+      "entry": "main",
+      "n": 2400,
+      "multi": 1.203,
+      "t1": 149.94,
+      "t4": 124.61,
+      "rss_mb": 185.3,
+      "core": 0,
+      "mem": 1,
+      "sessions": 2,
+      "borderline": true,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#pil_resize",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 144.23270900078933,
+          "t4": 127.38661000003049,
+          "multi": 1.1322438755592508,
+          "rss_mb": 185.27734375,
+          "core": 0,
+          "mem": 1
+        },
+        {
+          "session": 2,
+          "t1": 155.6426739989547,
+          "t4": 121.82487000063702,
+          "multi": 1.2775935980735367,
+          "rss_mb": 185.265625,
+          "core": 0,
+          "mem": 1
+        }
+      ]
+    },
+    {
+      "name": "pil_rotate",
+      "corpus": "probe",
+      "path": "probes/pil_rotate.py",
+      "entry": "main",
+      "n": 2400,
+      "multi": 1.112,
+      "t1": 124.84,
+      "t4": 112.27,
+      "rss_mb": 185.7,
+      "core": 0,
+      "mem": 1,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#pil_rotate",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 145.2531920003821,
+          "t4": 117.07167799977469,
+          "multi": 1.2407201680380942,
+          "rss_mb": 185.6875,
+          "core": 0,
+          "mem": 1
+        },
+        {
+          "session": 2,
+          "t1": 104.43025499989744,
+          "t4": 107.47293299937155,
+          "multi": 0.9716888902669857,
+          "rss_mb": 185.25,
+          "core": 0,
+          "mem": 1
+        }
+      ]
+    },
+    {
+      "name": "pil_thumbnail",
+      "corpus": "probe",
+      "path": "probes/pil_thumbnail.py",
+      "entry": "main",
+      "n": 2400,
+      "multi": 1.072,
+      "t1": 162.98,
+      "t4": 152.1,
+      "rss_mb": 185.5,
+      "core": 0,
+      "mem": 1,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#pil_thumbnail",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 161.93684599966218,
+          "t4": 176.1852750005346,
+          "multi": 0.9191281507445547,
+          "rss_mb": 185.265625,
+          "core": 0,
+          "mem": 1
+        },
+        {
+          "session": 2,
+          "t1": 164.01830200084078,
+          "t4": 128.01298900012625,
+          "multi": 1.2812629662188344,
+          "rss_mb": 185.49609375,
+          "core": 0,
+          "mem": 1
+        }
+      ]
+    },
+    {
+      "name": "py_bisect",
+      "corpus": "probe",
+      "path": "probes/py_bisect.py",
+      "entry": "main",
+      "n": 800000,
+      "multi": 1.006,
+      "t1": 36.96,
+      "t4": 36.74,
+      "rss_mb": 16.6,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#py_bisect",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 36.83195400117256,
+          "t4": 36.39842000120552,
+          "multi": 1.0119107917308685,
+          "rss_mb": 16.5625,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 37.090980000357376,
+          "t4": 37.09029399942665,
+          "multi": 1.0000184954298486,
+          "rss_mb": 16.5625,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "py_dict_build",
+      "corpus": "probe",
+      "path": "probes/py_dict_build.py",
+      "entry": "main",
+      "n": 4000000,
+      "multi": 0.987,
+      "t1": 126.32,
+      "t4": 128.02,
+      "rss_mb": 11.6,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#py_dict_build",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 127.87763900087157,
+          "t4": 132.66599099915766,
+          "multi": 0.9639067106631986,
+          "rss_mb": 11.64453125,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 124.77164899974014,
+          "t4": 123.37188000128663,
+          "multi": 1.0113459323019063,
+          "rss_mb": 11.54296875,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "py_heap",
+      "corpus": "probe",
+      "path": "probes/py_heap.py",
+      "entry": "main",
+      "n": 7200000,
+      "multi": 0.989,
+      "t1": 48.54,
+      "t4": 49.08,
+      "rss_mb": 37.6,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#py_heap",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 46.483979998811265,
+          "t4": 49.43783300041105,
+          "multi": 0.9402511634849524,
+          "rss_mb": 37.625,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 50.59208400052739,
+          "t4": 48.71319999983825,
+          "multi": 1.0385703259218317,
+          "rss_mb": 37.625,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "py_loop",
+      "corpus": "probe",
+      "path": "probes/py_loop.py",
+      "entry": "main",
+      "n": 4000,
+      "multi": 1.07,
+      "t1": 391.78,
+      "t4": 366.18,
+      "rss_mb": 11.5,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#py_loop",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 388.8499379991117,
+          "t4": 364.7469600000477,
+          "multi": 1.0660813677489207,
+          "rss_mb": 11.54296875,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 394.70426899970334,
+          "t4": 367.60900499939453,
+          "multi": 1.0737067472010198,
+          "rss_mb": 11.32421875,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "py_matmul",
+      "corpus": "probe",
+      "path": "probes/py_matmul.py",
+      "entry": "main",
+      "n": 150,
+      "multi": 1.006,
+      "t1": 58.96,
+      "t4": 58.61,
+      "rss_mb": 11.8,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#py_matmul",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 58.68018299952382,
+          "t4": 59.36461500095902,
+          "multi": 0.9884707076526288,
+          "rss_mb": 11.54296875,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 59.24636300005659,
+          "t4": 57.85876499976439,
+          "multi": 1.0239825029154674,
+          "rss_mb": 11.76171875,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "py_recursion",
+      "corpus": "probe",
+      "path": "probes/py_recursion.py",
+      "entry": "main",
+      "n": 4000000,
+      "multi": 1.009,
+      "t1": 636.46,
+      "t4": 630.64,
+      "rss_mb": 11.5,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#py_recursion",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 638.0113779996464,
+          "t4": 633.2531089992699,
+          "multi": 1.0075140081158005,
+          "rss_mb": 11.54296875,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 634.8998609992123,
+          "t4": 628.0233420002332,
+          "multi": 1.010949464039151,
+          "rss_mb": 11.32421875,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "py_regex",
+      "corpus": "probe",
+      "path": "probes/py_regex.py",
+      "entry": "main",
+      "n": 2400000,
+      "multi": 1.079,
+      "t1": 44.26,
+      "t4": 41.01,
+      "rss_mb": 44.6,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#py_regex",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 42.46303600120882,
+          "t4": 41.40794100021594,
+          "multi": 1.0254804990421373,
+          "rss_mb": 44.625,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 46.065032000115025,
+          "t4": 40.61603499940247,
+          "multi": 1.1341587626855432,
+          "rss_mb": 44.625,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "py_set_ops",
+      "corpus": "probe",
+      "path": "probes/py_set_ops.py",
+      "entry": "main",
+      "n": 2400000,
+      "multi": 1.123,
+      "t1": 25.11,
+      "t4": 22.37,
+      "rss_mb": 47.1,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#py_set_ops",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 27.579964000324253,
+          "t4": 22.97864399952232,
+          "multi": 1.2002433216206136,
+          "rss_mb": 47.05078125,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 22.6497109997581,
+          "t4": 21.758216000307584,
+          "multi": 1.0409727984793382,
+          "rss_mb": 46.8359375,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "py_sort",
+      "corpus": "probe",
+      "path": "probes/py_sort.py",
+      "entry": "main",
+      "n": 2000000,
+      "multi": 1.015,
+      "t1": 446.71,
+      "t4": 440.31,
+      "rss_mb": 97.9,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#py_sort",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 441.69095500001276,
+          "t4": 446.5011009997397,
+          "multi": 0.9892270232056387,
+          "rss_mb": 97.875,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 451.7290650001087,
+          "t4": 434.11706400002004,
+          "multi": 1.0405697044889437,
+          "rss_mb": 97.87890625,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "py_string_join",
+      "corpus": "probe",
+      "path": "probes/py_string_join.py",
+      "entry": "main",
+      "n": 800000,
+      "multi": 0.945,
+      "t1": 63.23,
+      "t4": 66.88,
+      "rss_mb": 70.2,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#py_string_join",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 62.477204999595415,
+          "t4": 72.36385699980019,
+          "multi": 0.8633758286235064,
+          "rss_mb": 70.21875,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 63.98008299947833,
+          "t4": 61.39646699921286,
+          "multi": 1.042080857849664,
+          "rss_mb": 70.0,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "pyaes_big",
+      "corpus": "probe",
+      "path": "probes/pyaes_big.py",
+      "entry": "main",
+      "n": 800000,
+      "multi": 1.022,
+      "t1": 282.13,
+      "t4": 276.18,
+      "rss_mb": 13.6,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#pyaes_big",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 282.2625139997399,
+          "t4": 281.4266019995557,
+          "multi": 1.0029702664717726,
+          "rss_mb": 13.5625,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 281.99482600030024,
+          "t4": 270.9361870001885,
+          "multi": 1.040816397110158,
+          "rss_mb": 13.34375,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "sebs_010_sleep",
+      "corpus": "sebs",
+      "path": "corpora/sebs/benchmarks/000.microbenchmarks/010.sleep/python/function.py",
+      "entry": "handler",
+      "n": 1,
+      "multi": 1.0,
+      "t1": 500.27,
+      "t4": 500.35,
+      "rss_mb": 11.7,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#sebs_010_sleep",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 500.36113600071985,
+          "t4": 500.2743310014921,
+          "multi": 1.000173514797479,
+          "rss_mb": 11.66796875,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 500.1744860001054,
+          "t4": 500.42233999920427,
+          "multi": 0.999504710363052,
+          "rss_mb": 11.54296875,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "sebs_110_dynamic_html",
+      "corpus": "sebs",
+      "path": "corpora/sebs/benchmarks/100.webapps/110.dynamic-html/python/function.py",
+      "entry": "handler",
+      "n": 300000,
+      "multi": 1.145,
+      "t1": 180.17,
+      "t4": 157.32,
+      "rss_mb": 87.6,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#sebs_110_dynamic_html",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 167.463735999263,
+          "t4": 154.72975600096106,
+          "multi": 1.0822981973695018,
+          "rss_mb": 87.3984375,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 192.88567299918213,
+          "t4": 159.91281300011906,
+          "multi": 1.2061927332804692,
+          "rss_mb": 87.62109375,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "sebs_210_thumbnailer",
+      "corpus": "sebs",
+      "path": "corpora/sebs/benchmarks/200.multimedia/210.thumbnailer/python/function.py",
+      "entry": "handler",
+      "n": 729,
+      "multi": 0.729,
+      "t1": 1.92,
+      "t4": 2.63,
+      "rss_mb": 18.6,
+      "core": null,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": true,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#sebs_210_thumbnailer",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 1.904,
+          "t4": 3.279,
+          "multi": 0.5806648368405002,
+          "rss_mb": 18.59375,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 1.928,
+          "t4": 1.975,
+          "multi": 0.9762025316455696,
+          "rss_mb": 18.375,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "sebs_311_compression",
+      "corpus": "sebs",
+      "path": "corpora/sebs/benchmarks/300.utilities/311.compression/python/function.py",
+      "entry": "handler",
+      "n": 729,
+      "multi": 1.115,
+      "t1": 3.33,
+      "t4": 2.98,
+      "rss_mb": 12.5,
+      "core": null,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": true,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#sebs_311_compression",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 3.228,
+          "t4": 2.99,
+          "multi": 1.079598662207358,
+          "rss_mb": 12.46875,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 3.422,
+          "t4": 2.976,
+          "multi": 1.1498655913978495,
+          "rss_mb": 12.46875,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "sebs_bfs",
+      "corpus": "sebs",
+      "path": "corpora/sebs/benchmarks/500.scientific/503.graph-bfs/python/function.py",
+      "entry": "handler",
+      "n": 24000,
+      "multi": 1.022,
+      "t1": 42.27,
+      "t4": 41.37,
+      "rss_mb": 85.9,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#sebs_bfs",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 41.93629899964435,
+          "t4": 39.149677999375854,
+          "multi": 1.0711786441848365,
+          "rss_mb": 85.87109375,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 42.59428399927856,
+          "t4": 43.585089000771404,
+          "multi": 0.9772673401796814,
+          "rss_mb": 85.8671875,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "sebs_mst",
+      "corpus": "sebs",
+      "path": "corpora/sebs/benchmarks/500.scientific/502.graph-mst/python/function.py",
+      "entry": "handler",
+      "n": 18000,
+      "multi": 0.998,
+      "t1": 30.12,
+      "t4": 30.17,
+      "rss_mb": 82.7,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#sebs_mst",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 28.75229799974477,
+          "t4": 29.55368500079203,
+          "multi": 0.9728836860436936,
+          "rss_mb": 82.703125,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 31.490442999711377,
+          "t4": 30.783334999796352,
+          "multi": 1.0229704806162068,
+          "rss_mb": 82.67578125,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "sebs_pagerank",
+      "corpus": "sebs",
+      "path": "corpora/sebs/benchmarks/500.scientific/501.graph-pagerank/python/function.py",
+      "entry": "handler",
+      "n": 18000,
+      "multi": 1.19,
+      "t1": 55.83,
+      "t4": 46.92,
+      "rss_mb": 89.8,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": true,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#sebs_pagerank",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 54.48121399967931,
+          "t4": 44.93451000053028,
+          "multi": 1.2124581752207015,
+          "rss_mb": 89.80078125,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 57.17458199978864,
+          "t4": 48.89800700038904,
+          "multi": 1.1692620110127137,
+          "rss_mb": 89.81640625,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "sk_dbscan",
+      "corpus": "probe",
+      "path": "probes/sk_dbscan.py",
+      "entry": "main",
+      "n": 6000,
+      "multi": 1.131,
+      "t1": 749.98,
+      "t4": 663.06,
+      "rss_mb": 155.3,
+      "core": 0,
+      "mem": 1,
+      "sessions": 2,
+      "borderline": true,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#sk_dbscan",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 756.3454330011155,
+          "t4": 645.2979000005143,
+          "multi": 1.172087237538682,
+          "rss_mb": 154.953125,
+          "core": 0,
+          "mem": 1
+        },
+        {
+          "session": 2,
+          "t1": 743.6053109995555,
+          "t4": 680.8306299990363,
+          "multi": 1.0922030799357663,
+          "rss_mb": 155.27734375,
+          "core": 0,
+          "mem": 1
+        }
+      ]
+    },
+    {
+      "name": "sk_kmeans",
+      "corpus": "probe",
+      "path": "probes/sk_kmeans.py",
+      "entry": "main",
+      "n": 16000,
+      "multi": 0.735,
+      "t1": 827.97,
+      "t4": 1126.7,
+      "rss_mb": 158.8,
+      "core": 0,
+      "mem": 1,
+      "sessions": 2,
+      "borderline": true,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#sk_kmeans",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 844.0955410005699,
+          "t4": 1122.7356859999418,
+          "multi": 0.7518203540923288,
+          "rss_mb": 158.79296875,
+          "core": 0,
+          "mem": 1
+        },
+        {
+          "session": 2,
+          "t1": 811.8400169987581,
+          "t4": 1130.666401999406,
+          "multi": 0.7180190510332195,
+          "rss_mb": 158.48828125,
+          "core": 0,
+          "mem": 1
+        }
+      ]
+    },
+    {
+      "name": "sk_knn",
+      "corpus": "probe",
+      "path": "probes/sk_knn.py",
+      "entry": "main",
+      "n": 16000,
+      "multi": 0.994,
+      "t1": 626.38,
+      "t4": 630.44,
+      "rss_mb": 149.6,
+      "core": 0,
+      "mem": 1,
+      "sessions": 2,
+      "borderline": true,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#sk_knn",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 611.6752439993434,
+          "t4": 643.8894279999658,
+          "multi": 0.949969385115259,
+          "rss_mb": 149.59375,
+          "core": 0,
+          "mem": 1
+        },
+        {
+          "session": 2,
+          "t1": 641.0756400000537,
+          "t4": 616.9965909994062,
+          "multi": 1.0390262269709536,
+          "rss_mb": 149.640625,
+          "core": 0,
+          "mem": 1
+        }
+      ]
+    },
+    {
+      "name": "sk_linear",
+      "corpus": "probe",
+      "path": "probes/sk_linear.py",
+      "entry": "main",
+      "n": 16000,
+      "multi": 0.994,
+      "t1": 619.65,
+      "t4": 623.4,
+      "rss_mb": 152.5,
+      "core": 0,
+      "mem": 1,
+      "sessions": 2,
+      "borderline": true,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#sk_linear",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 602.8378369992424,
+          "t4": 629.9852570009534,
+          "multi": 0.9569078487154662,
+          "rss_mb": 152.359375,
+          "core": 0,
+          "mem": 1
+        },
+        {
+          "session": 2,
+          "t1": 636.4643659999274,
+          "t4": 616.8119159992784,
+          "multi": 1.0318613332377191,
+          "rss_mb": 152.4921875,
+          "core": 0,
+          "mem": 1
+        }
+      ]
+    },
+    {
+      "name": "sk_pca",
+      "corpus": "probe",
+      "path": "probes/sk_pca.py",
+      "entry": "main",
+      "n": 16000,
+      "multi": 0.981,
+      "t1": 615.58,
+      "t4": 627.23,
+      "rss_mb": 152.1,
+      "core": 0,
+      "mem": 1,
+      "sessions": 2,
+      "borderline": true,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#sk_pca",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 618.4127439992153,
+          "t4": 634.0765290005947,
+          "multi": 0.9752966964002467,
+          "rss_mb": 152.078125,
+          "core": 0,
+          "mem": 1
+        },
+        {
+          "session": 2,
+          "t1": 612.7474589993653,
+          "t4": 620.382258999598,
+          "multi": 0.9876933940494298,
+          "rss_mb": 151.9140625,
+          "core": 0,
+          "mem": 1
+        }
+      ]
+    },
+    {
+      "name": "sk_rf_fit",
+      "corpus": "probe",
+      "path": "probes/sk_rf_fit.py",
+      "entry": "main",
+      "n": 10000,
+      "multi": 0.932,
+      "t1": 1582.02,
+      "t4": 1696.95,
+      "rss_mb": 154.8,
+      "core": 0,
+      "mem": 1,
+      "sessions": 2,
+      "borderline": true,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#sk_rf_fit",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 1626.1805860012828,
+          "t4": 1696.0165960008453,
+          "multi": 0.9588235102390898,
+          "rss_mb": 154.77734375,
+          "core": 0,
+          "mem": 1
+        },
+        {
+          "session": 2,
+          "t1": 1537.8653360003227,
+          "t4": 1697.8763500010245,
+          "multi": 0.9057581466397095,
+          "rss_mb": 154.8125,
+          "core": 0,
+          "mem": 1
+        }
+      ]
+    },
+    {
+      "name": "sk_scaler",
+      "corpus": "probe",
+      "path": "probes/sk_scaler.py",
+      "entry": "main",
+      "n": 16000,
+      "multi": 0.984,
+      "t1": 581.95,
+      "t4": 591.26,
+      "rss_mb": 140.9,
+      "core": 0,
+      "mem": 1,
+      "sessions": 2,
+      "borderline": true,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#sk_scaler",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 587.4081629990542,
+          "t4": 603.0201880003005,
+          "multi": 0.9741102780438943,
+          "rss_mb": 140.87890625,
+          "core": 0,
+          "mem": 1
+        },
+        {
+          "session": 2,
+          "t1": 576.4952119989175,
+          "t4": 579.5046719995298,
+          "multi": 0.9948068408314493,
+          "rss_mb": 140.62109375,
+          "core": 0,
+          "mem": 1
+        }
+      ]
+    },
+    {
+      "name": "sk_svm_fit",
+      "corpus": "probe",
+      "path": "probes/sk_svm_fit.py",
+      "entry": "main",
+      "n": 4000,
+      "multi": 0.986,
+      "t1": 685.81,
+      "t4": 695.52,
+      "rss_mb": 161.8,
+      "core": 0,
+      "mem": 1,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#sk_svm_fit",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 696.7565539998759,
+          "t4": 704.0987790005602,
+          "multi": 0.9895721662646451,
+          "rss_mb": 161.7578125,
+          "core": 0,
+          "mem": 1
+        },
+        {
+          "session": 2,
+          "t1": 674.8677719988336,
+          "t4": 686.9458059991302,
+          "multi": 0.9824177775090573,
+          "rss_mb": 161.09375,
+          "core": 0,
+          "mem": 1
+        }
+      ]
+    },
+    {
+      "name": "sp_blas_gemm",
+      "corpus": "probe",
+      "path": "probes/sp_blas_gemm.py",
+      "entry": "main",
+      "n": 1500,
+      "multi": 2.706,
+      "t1": 138.49,
+      "t4": 51.18,
+      "rss_mb": 109.6,
+      "core": 1,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": true,
+      "low_signal": false,
+      "core_observed": 1,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#sp_blas_gemm",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 139.26016299956245,
+          "t4": 51.89078100011102,
+          "multi": 2.6837168436386514,
+          "rss_mb": 109.37109375,
+          "core": 1,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 137.71029399867984,
+          "t4": 50.46592500002589,
+          "multi": 2.7287777643748568,
+          "rss_mb": 109.57421875,
+          "core": 1,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "sp_fftconvolve",
+      "corpus": "probe",
+      "path": "probes/sp_fftconvolve.py",
+      "entry": "main",
+      "n": 800000,
+      "multi": 1.07,
+      "t1": 55.26,
+      "t4": 51.65,
+      "rss_mb": 144.8,
+      "core": 0,
+      "mem": 1,
+      "sessions": 2,
+      "borderline": true,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#sp_fftconvolve",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 53.30742099977215,
+          "t4": 58.971366999685415,
+          "multi": 0.9039543037904568,
+          "rss_mb": 144.80078125,
+          "core": 0,
+          "mem": 1
+        },
+        {
+          "session": 2,
+          "t1": 57.20439800097665,
+          "t4": 44.32379199897696,
+          "multi": 1.2906025279221822,
+          "rss_mb": 144.6484375,
+          "core": 0,
+          "mem": 1
+        }
+      ]
+    },
+    {
+      "name": "sp_linalg_solve2",
+      "corpus": "probe",
+      "path": "probes/sp_linalg_solve2.py",
+      "entry": "main",
+      "n": 1500,
+      "multi": 1.852,
+      "t1": 76.78,
+      "t4": 41.46,
+      "rss_mb": 111.0,
+      "core": 1,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": true,
+      "low_signal": false,
+      "core_observed": 1,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#sp_linalg_solve2",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 80.18985700073245,
+          "t4": 41.30101500049932,
+          "multi": 1.9415953094557838,
+          "rss_mb": 110.98828125,
+          "core": 1,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 73.36364300135756,
+          "t4": 41.61845899943728,
+          "multi": 1.762766925184556,
+          "rss_mb": 110.9921875,
+          "core": 1,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "sp_optimize_minimize",
+      "corpus": "probe",
+      "path": "probes/sp_optimize_minimize.py",
+      "entry": "main",
+      "n": 250,
+      "multi": 2.555,
+      "t1": 363.37,
+      "t4": 142.21,
+      "rss_mb": 74.3,
+      "core": 1,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 1,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#sp_optimize_minimize",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 366.14510099934705,
+          "t4": 136.70090899904608,
+          "multi": 2.6784394023444427,
+          "rss_mb": 74.265625,
+          "core": 1,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 360.59832600039954,
+          "t4": 147.71895599915297,
+          "multi": 2.441110712984373,
+          "rss_mb": 74.046875,
+          "core": 1,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "sp_sparse_csr_matmul",
+      "corpus": "probe",
+      "path": "probes/sp_sparse_csr_matmul.py",
+      "entry": "main",
+      "n": 800000,
+      "multi": 1.082,
+      "t1": 1928.46,
+      "t4": 1782.77,
+      "rss_mb": 534.8,
+      "core": 0,
+      "mem": 1,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#sp_sparse_csr_matmul",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 2005.9876310006075,
+          "t4": 1805.401155999789,
+          "multi": 1.111103548557184,
+          "rss_mb": 534.640625,
+          "core": 0,
+          "mem": 1
+        },
+        {
+          "session": 2,
+          "t1": 1850.9422259994608,
+          "t4": 1760.1357669991557,
+          "multi": 1.0515905992610561,
+          "rss_mb": 534.796875,
+          "core": 0,
+          "mem": 1
+        }
+      ]
+    },
+    {
+      "name": "th_gil_loop",
+      "corpus": "probe",
+      "path": "probes/th_gil_loop.py",
+      "entry": "main",
+      "n": 4000000,
+      "multi": 0.962,
+      "t1": 41.07,
+      "t4": 42.68,
+      "rss_mb": 11.5,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#th_gil_loop",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 41.673317000459065,
+          "t4": 43.25734299891337,
+          "multi": 0.9633813385511426,
+          "rss_mb": 11.54296875,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 40.47076200004085,
+          "t4": 42.106626999157015,
+          "multi": 0.9611494646876152,
+          "rss_mb": 11.32421875,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "th_lock",
+      "corpus": "probe",
+      "path": "probes/th_lock.py",
+      "entry": "main",
+      "n": 800000,
+      "multi": 1.005,
+      "t1": 86.6,
+      "t4": 86.2,
+      "rss_mb": 11.5,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#th_lock",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 86.41690699914761,
+          "t4": 87.62463899984141,
+          "multi": 0.9862169817247866,
+          "rss_mb": 11.32421875,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 86.77746700050193,
+          "t4": 84.76907399926858,
+          "multi": 1.0236925202374,
+          "rss_mb": 11.54296875,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "th_multiproc",
+      "corpus": "probe",
+      "path": "probes/th_multiproc.py",
+      "entry": "main",
+      "n": 3000000,
+      "multi": 3.448,
+      "t1": 367.89,
+      "t4": 106.7,
+      "rss_mb": 15.7,
+      "core": 1,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 1,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#th_multiproc",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 385.2831599997444,
+          "t4": 111.74458900131867,
+          "multi": 3.447890975689192,
+          "rss_mb": 15.734375,
+          "core": 1,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 350.49571899980947,
+          "t4": 101.65251699982036,
+          "multi": 3.4479787549228007,
+          "rss_mb": 15.48046875,
+          "core": 1,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "th_queue",
+      "corpus": "probe",
+      "path": "probes/th_queue.py",
+      "entry": "main",
+      "n": 3000000,
+      "multi": 1.018,
+      "t1": 77.69,
+      "t4": 76.32,
+      "rss_mb": 11.5,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#th_queue",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 77.6581760001136,
+          "t4": 76.47432799967646,
+          "multi": 1.01548033217686,
+          "rss_mb": 11.32421875,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 77.72407300035411,
+          "t4": 76.17195199964044,
+          "multi": 1.0203765422831883,
+          "rss_mb": 11.54296875,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "th_queue2",
+      "corpus": "probe",
+      "path": "probes/th_queue2.py",
+      "entry": "main",
+      "n": 4000000,
+      "multi": 1.002,
+      "t1": 410.78,
+      "t4": 409.93,
+      "rss_mb": 25.4,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#th_queue2",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 408.9065139996819,
+          "t4": 402.671238000039,
+          "multi": 1.0154847811594687,
+          "rss_mb": 25.375,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 412.6472219995776,
+          "t4": 417.1852580002451,
+          "multi": 0.9891222522521043,
+          "rss_mb": 25.15625,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "th_threading",
+      "corpus": "probe",
+      "path": "probes/th_threading.py",
+      "entry": "main",
+      "n": 3000000,
+      "multi": 1.027,
+      "t1": 308.0,
+      "t4": 300.02,
+      "rss_mb": 11.5,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#th_threading",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 304.5191439996415,
+          "t4": 303.76626099860005,
+          "multi": 1.0024784944798228,
+          "rss_mb": 11.54296875,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 311.4879019994987,
+          "t4": 296.2790629990195,
+          "multi": 1.0513328172653547,
+          "rss_mb": 11.32421875,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "xfb_graph_aggregate",
+      "corpus": "xfbench",
+      "path": "corpora/xfbench/functions/graph/aggregate",
+      "entry": "user_function",
+      "n": 1,
+      "multi": 1.0,
+      "t1": 0.0,
+      "t4": 0.0,
+      "rss_mb": 14.0,
+      "core": null,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": true,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#xfb_graph_aggregate",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 0.004,
+          "t4": 0.005,
+          "multi": 0.8,
+          "rss_mb": 14.0,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 0.005,
+          "t4": 0.004,
+          "multi": 1.25,
+          "rss_mb": 14.0,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "xfb_graph_graph_bft",
+      "corpus": "xfbench",
+      "path": "corpora/xfbench/functions/graph/graph_bft",
+      "entry": "user_function",
+      "n": 1,
+      "multi": 1.001,
+      "t1": 57.48,
+      "t4": 57.42,
+      "rss_mb": 58.9,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#xfb_graph_graph_bft",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 57.194,
+          "t4": 56.698,
+          "multi": 1.0087481039895587,
+          "rss_mb": 58.2890625,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 57.761,
+          "t4": 58.133,
+          "multi": 0.9936008807389951,
+          "rss_mb": 58.90625,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "xfb_graph_graph_gen",
+      "corpus": "xfbench",
+      "path": "corpora/xfbench/functions/graph/graph_gen",
+      "entry": "user_function",
+      "n": 1,
+      "multi": 1.04,
+      "t1": 23.61,
+      "t4": 22.71,
+      "rss_mb": 74.9,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#xfb_graph_graph_gen",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 24.914,
+          "t4": 22.427,
+          "multi": 1.1108931199001204,
+          "rss_mb": 74.921875,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 22.305,
+          "t4": 22.99,
+          "multi": 0.9702044367116138,
+          "rss_mb": 74.875,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "xfb_graph_graph_mst",
+      "corpus": "xfbench",
+      "path": "corpora/xfbench/functions/graph/graph_mst",
+      "entry": "user_function",
+      "n": 1,
+      "multi": 1.011,
+      "t1": 95.98,
+      "t4": 94.97,
+      "rss_mb": 66.4,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#xfb_graph_graph_mst",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 93.962,
+          "t4": 94.339,
+          "multi": 0.996003773624906,
+          "rss_mb": 66.296875,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 97.999,
+          "t4": 95.601,
+          "multi": 1.0250834196295018,
+          "rss_mb": 66.40234375,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "xfb_graph_pagerank",
+      "corpus": "xfbench",
+      "path": "corpora/xfbench/functions/graph/pagerank",
+      "entry": "user_function",
+      "n": 1,
+      "multi": 0.985,
+      "t1": 91.29,
+      "t4": 92.63,
+      "rss_mb": 97.7,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#xfb_graph_pagerank",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 90.328,
+          "t4": 93.492,
+          "multi": 0.966157532195268,
+          "rss_mb": 97.3828125,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 92.253,
+          "t4": 91.777,
+          "multi": 1.0051864846312257,
+          "rss_mb": 97.73828125,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "xfb_math_aggregator",
+      "corpus": "xfbench",
+      "path": "corpora/xfbench/functions/math/aggregator",
+      "entry": "user_function",
+      "n": 1,
+      "multi": 1.0,
+      "t1": 0.01,
+      "t4": 0.01,
+      "rss_mb": 12.0,
+      "core": null,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": true,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#xfb_math_aggregator",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 0.006,
+          "t4": 0.006,
+          "multi": 1.0,
+          "rss_mb": 11.76171875,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 0.005,
+          "t4": 0.005,
+          "multi": 1.0,
+          "rss_mb": 11.98046875,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "xfb_math_cosine",
+      "corpus": "xfbench",
+      "path": "corpora/xfbench/functions/math/cosine",
+      "entry": "user_function",
+      "n": 1,
+      "multi": 0.984,
+      "t1": 475.44,
+      "t4": 483.2,
+      "rss_mb": 11.3,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#xfb_math_cosine",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 479.467,
+          "t4": 487.659,
+          "multi": 0.9832013763716039,
+          "rss_mb": 11.32421875,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 471.416,
+          "t4": 478.744,
+          "multi": 0.9846932807512991,
+          "rss_mb": 11.32421875,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "xfb_math_factors",
+      "corpus": "xfbench",
+      "path": "corpora/xfbench/functions/math/factors",
+      "entry": "user_function",
+      "n": 1,
+      "multi": 1.0,
+      "t1": 0.0,
+      "t4": 0.0,
+      "rss_mb": 11.5,
+      "core": null,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": true,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#xfb_math_factors",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 0.004,
+          "t4": 0.004,
+          "multi": 1.0,
+          "rss_mb": 11.54296875,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 0.004,
+          "t4": 0.004,
+          "multi": 1.0,
+          "rss_mb": 11.54296875,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "xfb_math_fast_fourier_transform",
+      "corpus": "xfbench",
+      "path": "corpora/xfbench/functions/math/fast_fourier_transform",
+      "entry": "user_function",
+      "n": 1,
+      "multi": 0.988,
+      "t1": 228.96,
+      "t4": 231.63,
+      "rss_mb": 34.6,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#xfb_math_fast_fourier_transform",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 228.745,
+          "t4": 231.907,
+          "multi": 0.9863652239906514,
+          "rss_mb": 34.5625,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 229.182,
+          "t4": 231.363,
+          "multi": 0.9905732550148467,
+          "rss_mb": 34.57421875,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "xfb_math_gen_int",
+      "corpus": "xfbench",
+      "path": "corpora/xfbench/functions/math/gen_int",
+      "entry": "user_function",
+      "n": 1,
+      "multi": 0.923,
+      "t1": 0.01,
+      "t4": 0.01,
+      "rss_mb": 33.8,
+      "core": null,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": true,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#xfb_math_gen_int",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 0.006,
+          "t4": 0.007,
+          "multi": 0.8571428571428571,
+          "rss_mb": 33.828125,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 0.006,
+          "t4": 0.006,
+          "multi": 1.0,
+          "rss_mb": 33.6328125,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "xfb_math_gen_list",
+      "corpus": "xfbench",
+      "path": "corpora/xfbench/functions/math/gen_list",
+      "entry": "user_function",
+      "n": 1,
+      "multi": 1.025,
+      "t1": 0.08,
+      "t4": 0.08,
+      "rss_mb": 34.3,
+      "core": null,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": true,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#xfb_math_gen_list",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 0.081,
+          "t4": 0.08,
+          "multi": 1.0125,
+          "rss_mb": 34.3203125,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 0.083,
+          "t4": 0.08,
+          "multi": 1.0375,
+          "rss_mb": 34.28125,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "xfb_math_gen_matrix_a",
+      "corpus": "xfbench",
+      "path": "corpora/xfbench/functions/math/gen_matrix_a",
+      "entry": "user_function",
+      "n": 1,
+      "multi": 1.013,
+      "t1": 10.07,
+      "t4": 9.93,
+      "rss_mb": 39.3,
+      "core": null,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": true,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#xfb_math_gen_matrix_a",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 10.285,
+          "t4": 10.031,
+          "multi": 1.025321503339647,
+          "rss_mb": 39.04296875,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 9.845,
+          "t4": 9.832,
+          "multi": 1.0013222131814483,
+          "rss_mb": 39.26171875,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "xfb_math_gen_matrix_b",
+      "corpus": "xfbench",
+      "path": "corpora/xfbench/functions/math/gen_matrix_b",
+      "entry": "user_function",
+      "n": 1,
+      "multi": 0.999,
+      "t1": 10.04,
+      "t4": 10.05,
+      "rss_mb": 39.1,
+      "core": null,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": true,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#xfb_math_gen_matrix_b",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 9.843,
+          "t4": 10.226,
+          "multi": 0.9625464502249168,
+          "rss_mb": 39.06640625,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 10.232,
+          "t4": 9.877,
+          "multi": 1.0359420876784446,
+          "rss_mb": 39.05859375,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "xfb_math_linpack",
+      "corpus": "xfbench",
+      "path": "corpora/xfbench/functions/math/linpack",
+      "entry": "user_function",
+      "n": 1,
+      "multi": 1.002,
+      "t1": 255.32,
+      "t4": 254.68,
+      "rss_mb": 35.2,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#xfb_math_linpack",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 257.417,
+          "t4": 257.675,
+          "multi": 0.9989987387212572,
+          "rss_mb": 35.21875,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 253.217,
+          "t4": 251.694,
+          "multi": 1.006050998434607,
+          "rss_mb": 35.17578125,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "xfb_math_matrix_multiplication",
+      "corpus": "xfbench",
+      "path": "corpora/xfbench/functions/math/matrix_multiplication",
+      "entry": "user_function",
+      "n": 1,
+      "multi": 1.012,
+      "t1": 222.79,
+      "t4": 220.24,
+      "rss_mb": 35.0,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#xfb_math_matrix_multiplication",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 224.922,
+          "t4": 223.866,
+          "multi": 1.0047171075554124,
+          "rss_mb": 35.0,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 220.657,
+          "t4": 216.613,
+          "multi": 1.0186692396116577,
+          "rss_mb": 34.73046875,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "xfb_math_sine",
+      "corpus": "xfbench",
+      "path": "corpora/xfbench/functions/math/sine",
+      "entry": "user_function",
+      "n": 1,
+      "multi": 0.998,
+      "t1": 472.15,
+      "t4": 473.2,
+      "rss_mb": 11.5,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#xfb_math_sine",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 475.949,
+          "t4": 478.125,
+          "multi": 0.9954488888888889,
+          "rss_mb": 11.32421875,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 468.346,
+          "t4": 468.269,
+          "multi": 1.000164435399311,
+          "rss_mb": 11.54296875,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "xfb_math_source",
+      "corpus": "xfbench",
+      "path": "corpora/xfbench/functions/math/source",
+      "entry": "user_function",
+      "n": 1,
+      "multi": 1.0,
+      "t1": 0.0,
+      "t4": 0.0,
+      "rss_mb": 12.0,
+      "core": null,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": true,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#xfb_math_source",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 0.002,
+          "t4": 0.002,
+          "multi": 1.0,
+          "rss_mb": 11.98046875,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 0.002,
+          "t4": 0.002,
+          "multi": 1.0,
+          "rss_mb": 11.32421875,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "xfb_microbenchmarks_comm_stress",
+      "corpus": "xfbench",
+      "path": "corpora/xfbench/functions/microbenchmarks/comm_stress",
+      "entry": "user_function",
+      "n": 1,
+      "multi": 0.5,
+      "t1": 0.0,
+      "t4": 0.0,
+      "rss_mb": 11.5,
+      "core": null,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": true,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#xfb_microbenchmarks_comm_stress",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 0.001,
+          "t4": 0.002,
+          "multi": 0.5,
+          "rss_mb": 11.32421875,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 0.001,
+          "t4": 0.002,
+          "multi": 0.5,
+          "rss_mb": 11.54296875,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "xfb_microbenchmarks_iostress",
+      "corpus": "xfbench",
+      "path": "corpora/xfbench/functions/microbenchmarks/iostress",
+      "entry": "user_function",
+      "n": 1,
+      "multi": 1.032,
+      "t1": 61.21,
+      "t4": 59.33,
+      "rss_mb": 111.2,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": true,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#xfb_microbenchmarks_iostress",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 61.792,
+          "t4": 59.691,
+          "multi": 1.0351979360372585,
+          "rss_mb": 111.17578125,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 60.637,
+          "t4": 58.973,
+          "multi": 1.0282163023756634,
+          "rss_mb": 111.0234375,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "xfb_microbenchmarks_memstress",
+      "corpus": "xfbench",
+      "path": "corpora/xfbench/functions/microbenchmarks/memstress",
+      "entry": "user_function",
+      "n": 1,
+      "multi": 0.993,
+      "t1": 359.05,
+      "t4": 361.45,
+      "rss_mb": 134.1,
+      "core": 0,
+      "mem": 1,
+      "sessions": 2,
+      "borderline": true,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#xfb_microbenchmarks_memstress",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 361.43,
+          "t4": 364.219,
+          "multi": 0.992342519198614,
+          "rss_mb": 134.01171875,
+          "core": 0,
+          "mem": 1
+        },
+        {
+          "session": 2,
+          "t1": 356.663,
+          "t4": 358.69,
+          "multi": 0.9943488806490285,
+          "rss_mb": 134.09375,
+          "core": 0,
+          "mem": 1
+        }
+      ]
+    },
+    {
+      "name": "xfb_multimedia_aggregator",
+      "corpus": "xfbench",
+      "path": "corpora/xfbench/functions/multimedia/aggregator",
+      "entry": "user_function",
+      "n": 1,
+      "multi": 1.625,
+      "t1": 0.01,
+      "t4": 0.0,
+      "rss_mb": 11.5,
+      "core": null,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": true,
+      "core_observed": 1,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#xfb_multimedia_aggregator",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 0.009,
+          "t4": 0.004,
+          "multi": 2.25,
+          "rss_mb": 11.54296875,
+          "core": 1,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 0.004,
+          "t4": 0.004,
+          "multi": 1.0,
+          "rss_mb": 11.54296875,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "xfb_multimedia_alexnet",
+      "corpus": "xfbench",
+      "path": "corpora/xfbench/functions/multimedia/alexnet",
+      "entry": "user_function",
+      "n": 1,
+      "multi": 3.999,
+      "t1": 1455.29,
+      "t4": 363.93,
+      "rss_mb": 197.3,
+      "core": 1,
+      "mem": 1,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 1,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#xfb_multimedia_alexnet",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 1459.685,
+          "t4": 389.012,
+          "multi": 3.752287847161527,
+          "rss_mb": 185.12890625,
+          "core": 1,
+          "mem": 1
+        },
+        {
+          "session": 2,
+          "t1": 1450.904,
+          "t4": 338.855,
+          "multi": 4.28178424399817,
+          "rss_mb": 197.32421875,
+          "core": 1,
+          "mem": 1
+        }
+      ]
+    },
+    {
+      "name": "xfb_multimedia_fetch_data",
+      "corpus": "xfbench",
+      "path": "corpora/xfbench/functions/multimedia/fetch_data",
+      "entry": "user_function",
+      "n": 1,
+      "multi": 1.034,
+      "t1": 0.43,
+      "t4": 0.42,
+      "rss_mb": 28.0,
+      "core": null,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": true,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#xfb_multimedia_fetch_data",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 0.47,
+          "t4": 0.389,
+          "multi": 1.2082262210796915,
+          "rss_mb": 28.0,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 0.389,
+          "t4": 0.442,
+          "multi": 0.8800904977375565,
+          "rss_mb": 28.0,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "xfb_multimedia_flip",
+      "corpus": "xfbench",
+      "path": "corpora/xfbench/functions/multimedia/flip",
+      "entry": "user_function",
+      "n": 1,
+      "multi": 0.978,
+      "t1": 30.94,
+      "t4": 31.65,
+      "rss_mb": 19.5,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#xfb_multimedia_flip",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 30.995,
+          "t4": 32.063,
+          "multi": 0.9666905779247107,
+          "rss_mb": 19.375,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 30.89,
+          "t4": 31.239,
+          "multi": 0.9888280674797528,
+          "rss_mb": 19.5,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "xfb_multimedia_grayscale",
+      "corpus": "xfbench",
+      "path": "corpora/xfbench/functions/multimedia/grayscale",
+      "entry": "user_function",
+      "n": 1,
+      "multi": 1.01,
+      "t1": 30.48,
+      "t4": 30.18,
+      "rss_mb": 21.9,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#xfb_multimedia_grayscale",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 30.48,
+          "t4": 30.223,
+          "multi": 1.0085034576316052,
+          "rss_mb": 21.875,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 30.483,
+          "t4": 30.147,
+          "multi": 1.0111453876007563,
+          "rss_mb": 21.84375,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "xfb_multimedia_mobilenet",
+      "corpus": "xfbench",
+      "path": "corpora/xfbench/functions/multimedia/mobilenet",
+      "entry": "user_function",
+      "n": 1,
+      "multi": 5.871,
+      "t1": 413.56,
+      "t4": 70.44,
+      "rss_mb": 111.5,
+      "core": 1,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": true,
+      "low_signal": false,
+      "core_observed": 1,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#xfb_multimedia_mobilenet",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 396.149,
+          "t4": 85.594,
+          "multi": 4.628233287379957,
+          "rss_mb": 110.39453125,
+          "core": 1,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 430.961,
+          "t4": 55.277,
+          "multi": 7.796389094921938,
+          "rss_mb": 111.49609375,
+          "core": 1,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "xfb_multimedia_resize",
+      "corpus": "xfbench",
+      "path": "corpora/xfbench/functions/multimedia/resize",
+      "entry": "user_function",
+      "n": 1,
+      "multi": 1.008,
+      "t1": 0.36,
+      "t4": 0.35,
+      "rss_mb": 154.1,
+      "core": null,
+      "mem": 1,
+      "sessions": 2,
+      "borderline": true,
+      "low_signal": true,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#xfb_multimedia_resize",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 0.346,
+          "t4": 0.357,
+          "multi": 0.969187675070028,
+          "rss_mb": 153.9765625,
+          "core": 0,
+          "mem": 1
+        },
+        {
+          "session": 2,
+          "t1": 0.366,
+          "t4": 0.349,
+          "multi": 1.0487106017191978,
+          "rss_mb": 154.1015625,
+          "core": 0,
+          "mem": 1
+        }
+      ]
+    },
+    {
+      "name": "xfb_multimedia_resnet",
+      "corpus": "xfbench",
+      "path": "corpora/xfbench/functions/multimedia/resnet",
+      "entry": "user_function",
+      "n": 1,
+      "multi": 4.914,
+      "t1": 3678.02,
+      "t4": 748.44,
+      "rss_mb": 338.1,
+      "core": 1,
+      "mem": 1,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 1,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#xfb_multimedia_resnet",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 3716.715,
+          "t4": 626.231,
+          "multi": 5.935054317017203,
+          "rss_mb": 333.57421875,
+          "core": 1,
+          "mem": 1
+        },
+        {
+          "session": 2,
+          "t1": 3639.327,
+          "t4": 870.657,
+          "multi": 4.179977878774305,
+          "rss_mb": 338.0859375,
+          "core": 1,
+          "mem": 1
+        }
+      ]
+    },
+    {
+      "name": "xfb_multimedia_rotate",
+      "corpus": "xfbench",
+      "path": "corpora/xfbench/functions/multimedia/rotate",
+      "entry": "user_function",
+      "n": 1,
+      "multi": 0.983,
+      "t1": 30.93,
+      "t4": 31.46,
+      "rss_mb": 19.5,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#xfb_multimedia_rotate",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 30.807,
+          "t4": 31.783,
+          "multi": 0.969291759745776,
+          "rss_mb": 19.43359375,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 31.052,
+          "t4": 31.134,
+          "multi": 0.99736622342134,
+          "rss_mb": 19.5078125,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "xfb_text_TextSort1",
+      "corpus": "xfbench",
+      "path": "corpora/xfbench/functions/text/TextSort1",
+      "entry": "user_function",
+      "n": 1,
+      "multi": 1.011,
+      "t1": 0.05,
+      "t4": 0.05,
+      "rss_mb": 11.6,
+      "core": null,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": true,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#xfb_text_TextSort1",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 0.042,
+          "t4": 0.05,
+          "multi": 0.84,
+          "rss_mb": 11.32421875,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 0.05,
+          "t4": 0.041,
+          "multi": 1.2195121951219512,
+          "rss_mb": 11.62890625,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "xfb_text_aggregate_lines",
+      "corpus": "xfbench",
+      "path": "corpora/xfbench/functions/text/aggregate_lines",
+      "entry": "user_function",
+      "n": 1,
+      "multi": 1.19,
+      "t1": 0.03,
+      "t4": 0.02,
+      "rss_mb": 11.3,
+      "core": null,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": true,
+      "low_signal": true,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#xfb_text_aggregate_lines",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 0.021,
+          "t4": 0.021,
+          "multi": 1.0,
+          "rss_mb": 11.32421875,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 0.029,
+          "t4": 0.021,
+          "multi": 1.380952380952381,
+          "rss_mb": 11.32421875,
+          "core": 1,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "xfb_text_encrypt",
+      "corpus": "xfbench",
+      "path": "corpora/xfbench/functions/text/encrypt",
+      "entry": "user_function",
+      "n": 1,
+      "multi": 1.032,
+      "t1": 4584.97,
+      "t4": 4443.71,
+      "rss_mb": 11.7,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#xfb_text_encrypt",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 4494.881,
+          "t4": 4472.47,
+          "multi": 1.0050108776582067,
+          "rss_mb": 11.5625,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 4675.063,
+          "t4": 4414.956,
+          "multi": 1.0589149699340152,
+          "rss_mb": 11.65234375,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "xfb_text_merge_aggregate",
+      "corpus": "xfbench",
+      "path": "corpora/xfbench/functions/text/merge_aggregate",
+      "entry": "user_function",
+      "n": 1,
+      "multi": 0.972,
+      "t1": 145.13,
+      "t4": 149.34,
+      "rss_mb": 11.5,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#xfb_text_merge_aggregate",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 144.535,
+          "t4": 151.338,
+          "multi": 0.9550476417026788,
+          "rss_mb": 11.54296875,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 145.722,
+          "t4": 147.335,
+          "multi": 0.9890521600434384,
+          "rss_mb": 11.54296875,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "xfb_text_single_string",
+      "corpus": "xfbench",
+      "path": "corpora/xfbench/functions/text/single_string",
+      "entry": "user_function",
+      "n": 1,
+      "multi": 0.984,
+      "t1": 0.25,
+      "t4": 0.26,
+      "rss_mb": 12.0,
+      "core": null,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": true,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#xfb_text_single_string",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 0.257,
+          "t4": 0.261,
+          "multi": 0.9846743295019157,
+          "rss_mb": 11.98046875,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 0.25,
+          "t4": 0.254,
+          "multi": 0.984251968503937,
+          "rss_mb": 11.86328125,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "xfb_text_text_data_gen",
+      "corpus": "xfbench",
+      "path": "corpora/xfbench/functions/text/text_data_gen",
+      "entry": "user_function",
+      "n": 1,
+      "multi": 1.003,
+      "t1": 15.15,
+      "t4": 15.11,
+      "rss_mb": 12.0,
+      "core": null,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": true,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#xfb_text_text_data_gen",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 15.091,
+          "t4": 15.188,
+          "multi": 0.9936133789834078,
+          "rss_mb": 11.98046875,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 15.219,
+          "t4": 15.022,
+          "multi": 1.0131140993209957,
+          "rss_mb": 11.54296875,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "xfb_text_text_sort",
+      "corpus": "xfbench",
+      "path": "corpora/xfbench/functions/text/text_sort",
+      "entry": "user_function",
+      "n": 1,
+      "multi": 0.97,
+      "t1": 0.08,
+      "t4": 0.08,
+      "rss_mb": 11.5,
+      "core": null,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": true,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#xfb_text_text_sort",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 0.081,
+          "t4": 0.082,
+          "multi": 0.9878048780487805,
+          "rss_mb": 11.54296875,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 0.078,
+          "t4": 0.082,
+          "multi": 0.9512195121951219,
+          "rss_mb": 11.54296875,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "xfb_text_trigger",
+      "corpus": "xfbench",
+      "path": "corpora/xfbench/functions/text/trigger",
+      "entry": "user_function",
+      "n": 1,
+      "multi": 1.0,
+      "t1": 0.0,
+      "t4": 0.0,
+      "rss_mb": 11.8,
+      "core": null,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": true,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#xfb_text_trigger",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 0.002,
+          "t4": 0.002,
+          "multi": 1.0,
+          "rss_mb": 11.54296875,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 0.002,
+          "t4": 0.002,
+          "multi": 1.0,
+          "rss_mb": 11.84375,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    },
+    {
+      "name": "zhash_md5",
+      "corpus": "probe",
+      "path": "probes/zhash_md5.py",
+      "entry": "main",
+      "n": 36000000,
+      "multi": 1.044,
+      "t1": 52.54,
+      "t4": 50.3,
+      "rss_mb": 48.8,
+      "core": 0,
+      "mem": 0,
+      "sessions": 2,
+      "borderline": false,
+      "low_signal": false,
+      "core_observed": 0,
+      "protocol": "cpuset(core)+rss(mem)",
+      "provenance": "results/raw/measurements.jsonl#zhash_md5",
+      "per_session": [
+        {
+          "session": 1,
+          "t1": 54.980761000479106,
+          "t4": 50.24579600103607,
+          "multi": 1.0942360431377265,
+          "rss_mb": 48.78125,
+          "core": 0,
+          "mem": 0
+        },
+        {
+          "session": 2,
+          "t1": 50.09554800017213,
+          "t4": 50.35434899946267,
+          "multi": 0.9948604042265882,
+          "rss_mb": 48.5625,
+          "core": 0,
+          "mem": 0
+        }
+      ]
+    }
+  ]
+}

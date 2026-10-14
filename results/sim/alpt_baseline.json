@@ -1,0 +1,38 @@
+{
+ "ours": {
+  "slo_sat_pct": 93.9,
+  "cost_over_oracle": 1.0,
+  "oracle_hits": "30/31",
+  "probes_per_workflow": 0.0
+ },
+ "ours_fb": {
+  "slo_sat_pct": 100.0,
+  "cost_over_oracle": 1.0,
+  "oracle_hits": "32/33",
+  "probes_per_workflow": 0.0404040404040404
+ },
+ "alpt_cost": {
+  "slo_sat_pct": 75.8,
+  "cost_over_oracle": 1.0,
+  "oracle_hits": "25/25",
+  "probes_per_workflow": 3.0
+ },
+ "alpt_speed": {
+  "slo_sat_pct": 100.0,
+  "cost_over_oracle": 1.5,
+  "oracle_hits": "3/33",
+  "probes_per_workflow": 3.0
+ },
+ "alpt_balanced": {
+  "slo_sat_pct": 81.8,
+  "cost_over_oracle": 1.0,
+  "oracle_hits": "15/27",
+  "probes_per_workflow": 3.0
+ },
+ "oracle": {
+  "slo_sat_pct": 100.0,
+  "cost_over_oracle": 1.0,
+  "oracle_hits": "33/33",
+  "probes_per_workflow": 0.0
+ }
+}

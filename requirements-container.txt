@@ -1,0 +1,33 @@
+# 测量镜像依赖（docker/Dockerfile 直接 install 本文件）。
+#
+# 范围 = 我们的驱动 + **入选目标**的源码 import（扫描自 code/targets.py 的 181 个目标）。
+# 未入选函数所需的重依赖**不在此列**：torch/torchvision、tensorflow+keras、
+# squiggle、azure/google/minio —— 这些目标已按 docs/SELECTION.md 的"离线可跑"条件排除。
+
+# --- 计算与数据 ---
+numpy==1.26.4
+scipy==1.13.1
+pandas==2.2.3
+scikit-learn==1.5.2
+joblib==1.4.2
+networkx==3.3
+python-igraph==0.11.6
+
+# --- 图像 / 推理 ---
+Pillow==10.4.0
+opencv-python-headless==4.10.0.84
+onnxruntime==1.19.2
+
+# --- 语料函数直接用到的 ---
+pyaes==1.6.1
+chameleon==4.5.4
+Jinja2==3.1.4
+six==1.16.0
+py-cpuinfo==9.0.0
+requests==2.32.3
+setuptools==75.1.0
+
+# --- FunctionBench 的 S3 mock 驱动（driver_res2.py）需要 ---
+boto3==1.35.36
+
+# ⚠️ 以上按"已知可用"钉版。若要镜像与历史测量逐字节一致：make freeze

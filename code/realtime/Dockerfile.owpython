@@ -1,0 +1,5 @@
+# 真机核验用：给 OpenWhisk 的 python runtime 镜像补 numpy（官方镜像不含）。
+# 重建后打回原 tag：invoker 按 runtimes.json 的名字用本地镜像，无需改配置/重启。
+FROM openwhisk/action-python-v3.11:nightly
+USER root
+RUN pip install --no-cache-dir "numpy<2" && python3 -c "import numpy; print('numpy', numpy.__version__)"

@@ -1,0 +1,25 @@
+{
+  "_comment": "第三方语料的版本锁定。语料不入库（体积 + 许可），由 scripts/fetch_corpora.sh 获取并校验。",
+  "corpora": {
+    "xfbench": {
+      "url": "https://github.com/dream-lab/XFBench.git",
+      "commit": "7292868759459500114380cf6bc95aea1cbb9997",
+      "license": "未见 LICENSE 文件（上游未声明）"
+    },
+    "sebs": {
+      "url": "https://github.com/spcl/serverless-benchmarks.git",
+      "commit": "b37f475542436ffb6b0ad03bd5972a680ecb8186",
+      "license": "见 corpora/sebs/LICENSE.md"
+    },
+    "functionbench": {
+      "url": "https://github.com/ddps-lab/serverless-faas-workbench.git",
+      "commit": "bebda5130aaf8d9daf526186c274ed6cbf8f95af",
+      "license": "见 corpora/functionbench/LICENSE"
+    }
+  },
+  "spot_sha256_16": {
+    "sebs/LICENSE.md": "2b4e6d9664e9a85e",
+    "functionbench/LICENSE": "f8afff82b785cb7f",
+    "xfbench/functions/multimedia/resnet/resnet.py": "8fcf690af9d49f71"
+  }
+}

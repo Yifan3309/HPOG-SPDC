@@ -1,0 +1,121 @@
+{
+  "n": 33,
+  "axes": [
+    "core",
+    "mem"
+  ],
+  "class_balance": {
+    "core": 6,
+    "mem": 7
+  },
+  "methods": {
+    "Majority": {
+      "per_axis_f1": {
+        "core": 0.0,
+        "mem": 0.0
+      },
+      "macro_f1": 0.0,
+      "macro_f1_ci95": [
+        0.0,
+        0.0
+      ],
+      "macro_f1_boot_sd": 0.0,
+      "delta_vs_majority": 0.0,
+      "delta_vs_ours_paired": [
+        0.576,
+        0.375,
+        0.757
+      ],
+      "delta_vs_ours_significant": true
+    },
+    "Lib rule": {
+      "per_axis_f1": {
+        "core": 0.857,
+        "mem": 0.545
+      },
+      "macro_f1": 0.701,
+      "macro_f1_ci95": [
+        0.473,
+        0.864
+      ],
+      "macro_f1_boot_sd": 0.1,
+      "delta_vs_majority": 0.701,
+      "delta_vs_ours_paired": [
+        -0.118,
+        -0.338,
+        0.148
+      ],
+      "delta_vs_ours_significant": false
+    },
+    "Op rule": {
+      "per_axis_f1": {
+        "core": 0.857,
+        "mem": 0.545
+      },
+      "macro_f1": 0.701,
+      "macro_f1_ci95": [
+        0.473,
+        0.864
+      ],
+      "macro_f1_boot_sd": 0.1,
+      "delta_vs_majority": 0.701,
+      "delta_vs_ours_paired": [
+        -0.118,
+        -0.338,
+        0.148
+      ],
+      "delta_vs_ours_significant": false
+    },
+    "Text BoW (LOO)": {
+      "per_axis_f1": {
+        "core": 0.667,
+        "mem": 0.667
+      },
+      "macro_f1": 0.667,
+      "macro_f1_ci95": [
+        0.429,
+        0.812
+      ],
+      "macro_f1_boot_sd": 0.098,
+      "delta_vs_majority": 0.667,
+      "delta_vs_ours_paired": [
+        -0.065,
+        -0.274,
+        0.15
+      ],
+      "delta_vs_ours_significant": false
+    },
+    "GenStatic (LOO)": {
+      "per_axis_f1": {
+        "core": 0.545,
+        "mem": 0.714
+      },
+      "macro_f1": 0.63,
+      "macro_f1_ci95": [
+        0.333,
+        0.813
+      ],
+      "macro_f1_boot_sd": 0.124,
+      "delta_vs_majority": 0.63,
+      "delta_vs_ours_paired": [
+        -0.035,
+        -0.29,
+        0.252
+      ],
+      "delta_vs_ours_significant": false
+    },
+    "Ours (HPOG, LOO)": {
+      "per_axis_f1": {
+        "core": 0.8,
+        "mem": 0.4
+      },
+      "macro_f1": 0.6,
+      "macro_f1_ci95": [
+        0.375,
+        0.757
+      ],
+      "macro_f1_boot_sd": 0.102,
+      "delta_vs_majority": 0.6
+    }
+  }
+}

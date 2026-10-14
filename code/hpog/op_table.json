@@ -1,0 +1,366 @@
+{
+    "op_types": [
+        "GEMM",
+        "EINSUM",
+        "CONV",
+        "FFT",
+        "REDUCE",
+        "VEC_EW",
+        "SCALAR_EW",
+        "SORT",
+        "CRYPTO",
+        "STRING",
+        "IO_R",
+        "IO_W",
+        "COPY",
+        "THREAD",
+        "MEM",
+        "UNKNOWN"
+    ],
+    "libs": [
+        "numpy",
+        "cv2",
+        "PIL",
+        "sklearn",
+        "pandas",
+        "igraph",
+        "pyaes",
+        "chameleon",
+        "jinja2",
+        "math",
+        "threading",
+        "multiprocessing",
+        "builtins",
+        "other"
+    ],
+    "default_op_by_lib": {
+        "numpy": "VEC_EW",
+        "cv2": "VEC_EW",
+        "PIL": "VEC_EW",
+        "sklearn": "REDUCE",
+        "pandas": "VEC_EW",
+        "igraph": "REDUCE",
+        "pyaes": "CRYPTO",
+        "chameleon": "STRING",
+        "jinja2": "STRING",
+        "math": "SCALAR_EW"
+    },
+    "rules": [
+        {
+            "match": "threading.*",
+            "op": "THREAD"
+        },
+        {
+            "match": "multiprocessing.*",
+            "op": "THREAD"
+        },
+        {
+            "match": "concurrent.futures.*",
+            "op": "THREAD"
+        },
+        {
+            "match": "*Pool",
+            "op": "THREAD"
+        },
+        {
+            "match": "*Process",
+            "op": "THREAD"
+        },
+        {
+            "match": "*Thread",
+            "op": "THREAD"
+        },
+        {
+            "match": "numpy.zeros",
+            "op": "MEM"
+        },
+        {
+            "match": "numpy.empty",
+            "op": "MEM"
+        },
+        {
+            "match": "numpy.ones",
+            "op": "MEM"
+        },
+        {
+            "match": "numpy.full",
+            "op": "MEM"
+        },
+        {
+            "match": "numpy.require",
+            "op": "MEM"
+        },
+        {
+            "match": "numpy.ndarray",
+            "op": "MEM"
+        },
+        {
+            "match": "requests.*",
+            "op": "IO_R"
+        },
+        {
+            "match": "urllib.*",
+            "op": "IO_R"
+        },
+        {
+            "match": "socket.*",
+            "op": "IO_R"
+        },
+        {
+            "match": "open",
+            "op": "IO_R"
+        },
+        {
+            "match": "cv2.dnn.*",
+            "op": "CONV"
+        },
+        {
+            "match": "cv2.CascadeClassifier",
+            "op": "CONV"
+        },
+        {
+            "match": "*.detectMultiScale",
+            "op": "CONV"
+        },
+        {
+            "match": "onnxruntime.*",
+            "op": "CONV"
+        },
+        {
+            "match": "numpy.matmul",
+            "op": "GEMM"
+        },
+        {
+            "match": "operator.matmul",
+            "op": "GEMM"
+        },
+        {
+            "match": "numpy.dot",
+            "op": "GEMM"
+        },
+        {
+            "match": "numpy.tensordot",
+            "op": "GEMM"
+        },
+        {
+            "match": "numpy.outer",
+            "op": "GEMM"
+        },
+        {
+            "match": "numpy.inner",
+            "op": "GEMM"
+        },
+        {
+            "match": "numpy.vdot",
+            "op": "GEMM"
+        },
+        {
+            "match": "numpy.kron",
+            "op": "GEMM"
+        },
+        {
+            "match": "numpy.einsum",
+            "op": "EINSUM"
+        },
+        {
+            "match": "numpy.linalg.*",
+            "op": "GEMM"
+        },
+        {
+            "match": "numpy.linalg.norm",
+            "op": "REDUCE"
+        },
+        {
+            "match": "numpy.fft.*",
+            "op": "FFT"
+        },
+        {
+            "match": "numpy.sum",
+            "op": "REDUCE"
+        },
+        {
+            "match": "numpy.mean",
+            "op": "REDUCE"
+        },
+        {
+            "match": "numpy.max",
+            "op": "REDUCE"
+        },
+        {
+            "match": "numpy.solve",
+            "op": "GEMM"
+        },
+        {
+            "match": "numpy.random*",
+            "op": "COPY"
+        },
+        {
+            "match": "numpy.*",
+            "op": "VEC_EW"
+        },
+        {
+            "match": "*.detectMultiScale",
+            "op": "CONV"
+        },
+        {
+            "match": "cv2.cvtColor",
+            "op": "VEC_EW"
+        },
+        {
+            "match": "cv2.rectangle",
+            "op": "VEC_EW"
+        },
+        {
+            "match": "cv2.resize",
+            "op": "VEC_EW"
+        },
+        {
+            "match": "*.imread",
+            "op": "IO_R"
+        },
+        {
+            "match": "*.imwrite",
+            "op": "IO_W"
+        },
+        {
+            "match": "*.VideoCapture",
+            "op": "IO_R"
+        },
+        {
+            "match": "*.VideoWriter",
+            "op": "IO_W"
+        },
+        {
+            "match": "*.VideoWriter_fourcc",
+            "op": "COPY"
+        },
+        {
+            "match": "*.read",
+            "op": "IO_R"
+        },
+        {
+            "match": "*.write",
+            "op": "IO_W"
+        },
+        {
+            "match": "*.isOpened",
+            "op": "UNKNOWN"
+        },
+        {
+            "match": "*.release",
+            "op": "UNKNOWN"
+        },
+        {
+            "match": "*.CascadeClassifier",
+            "op": "COPY"
+        },
+        {
+            "match": "*.open",
+            "op": "IO_R"
+        },
+        {
+            "match": "*.save",
+            "op": "IO_W"
+        },
+        {
+            "match": "*.thumbnail",
+            "op": "VEC_EW"
+        },
+        {
+            "match": "*.rotate",
+            "op": "VEC_EW"
+        },
+        {
+            "match": "*.filter",
+            "op": "VEC_EW"
+        },
+        {
+            "match": "*.convert",
+            "op": "VEC_EW"
+        },
+        {
+            "match": "*.resize",
+            "op": "VEC_EW"
+        },
+        {
+            "match": "*.gray_scale",
+            "op": "VEC_EW"
+        },
+        {
+            "match": "pandas.read_csv",
+            "op": "IO_R"
+        },
+        {
+            "match": "*.fit",
+            "op": "REDUCE"
+        },
+        {
+            "match": "*.transform",
+            "op": "REDUCE"
+        },
+        {
+            "match": "*.pagerank",
+            "op": "REDUCE"
+        },
+        {
+            "match": "*.spanning_tree",
+            "op": "REDUCE"
+        },
+        {
+            "match": "*.bfs",
+            "op": "REDUCE"
+        },
+        {
+            "match": "igraph.*Barabasi*",
+            "op": "COPY"
+        },
+        {
+            "match": "*.encrypt",
+            "op": "CRYPTO"
+        },
+        {
+            "match": "*.decrypt",
+            "op": "CRYPTO"
+        },
+        {
+            "match": "*.AESModeOfOperationCTR",
+            "op": "CRYPTO"
+        },
+        {
+            "match": "math.*",
+            "op": "SCALAR_EW"
+        },
+        {
+            "match": "*.render",
+            "op": "STRING"
+        },
+        {
+            "match": "*.PageTemplate",
+            "op": "STRING"
+        },
+        {
+            "match": "*.flip",
+            "op": "VEC_EW"
+        },
+        {
+            "match": "boto3.*",
+            "op": "COPY"
+        },
+        {
+            "match": "*.download_file",
+            "op": "IO_R"
+        },
+        {
+            "match": "*.download_directory",
+            "op": "IO_R"
+        },
+        {
+            "match": "*.upload_file",
+            "op": "IO_W"
+        },
+        {
+            "match": "*.get_object",
+            "op": "IO_R"
+        }
+    ]
+}

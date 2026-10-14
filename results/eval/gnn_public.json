@@ -1,0 +1,216 @@
+{
+ "n": 33,
+ "pos": 6,
+ "acc": {
+  "majority": 0.8181818181818182,
+  "handcraft": 1.0,
+  "gnn": 0.8787878787878788
+ },
+ "paired_gnn_minus_handcraft": {
+  "mean": -0.1230454545454545,
+  "ci95": [
+   -0.24242424242424243,
+   -0.030303030303030276
+  ]
+ },
+ "per_function": [
+  {
+   "name": "fb_chameleon",
+   "y": 0,
+   "handcraft": 0,
+   "gnn": 1
+  },
+  {
+   "name": "fb_face_detection",
+   "y": 1,
+   "handcraft": 1,
+   "gnn": 0
+  },
+  {
+   "name": "fb_float_operation",
+   "y": 0,
+   "handcraft": 0,
+   "gnn": 0
+  },
+  {
+   "name": "fb_image_processing",
+   "y": 0,
+   "handcraft": 0,
+   "gnn": 1
+  },
+  {
+   "name": "fb_linpack",
+   "y": 1,
+   "handcraft": 1,
+   "gnn": 1
+  },
+  {
+   "name": "fb_matmul",
+   "y": 1,
+   "handcraft": 1,
+   "gnn": 1
+  },
+  {
+   "name": "fb_model_training",
+   "y": 0,
+   "handcraft": 0,
+   "gnn": 0
+  },
+  {
+   "name": "fb_pyaes",
+   "y": 0,
+   "handcraft": 0,
+   "gnn": 0
+  },
+  {
+   "name": "fb_video_processing",
+   "y": 0,
+   "handcraft": 0,
+   "gnn": 1
+  },
+  {
+   "name": "sebs_010_sleep",
+   "y": 0,
+   "handcraft": 0,
+   "gnn": 0
+  },
+  {
+   "name": "sebs_110_dynamic_html",
+   "y": 0,
+   "handcraft": 0,
+   "gnn": 0
+  },
+  {
+   "name": "sebs_bfs",
+   "y": 0,
+   "handcraft": 0,
+   "gnn": 0
+  },
+  {
+   "name": "sebs_mst",
+   "y": 0,
+   "handcraft": 0,
+   "gnn": 0
+  },
+  {
+   "name": "sebs_pagerank",
+   "y": 0,
+   "handcraft": 0,
+   "gnn": 0
+  },
+  {
+   "name": "xfb_graph_graph_bft",
+   "y": 0,
+   "handcraft": 0,
+   "gnn": 0
+  },
+  {
+   "name": "xfb_graph_graph_gen",
+   "y": 0,
+   "handcraft": 0,
+   "gnn": 0
+  },
+  {
+   "name": "xfb_graph_graph_mst",
+   "y": 0,
+   "handcraft": 0,
+   "gnn": 0
+  },
+  {
+   "name": "xfb_graph_pagerank",
+   "y": 0,
+   "handcraft": 0,
+   "gnn": 0
+  },
+  {
+   "name": "xfb_math_cosine",
+   "y": 0,
+   "handcraft": 0,
+   "gnn": 0
+  },
+  {
+   "name": "xfb_math_fast_fourier_transform",
+   "y": 0,
+   "handcraft": 0,
+   "gnn": 0
+  },
+  {
+   "name": "xfb_math_linpack",
+   "y": 0,
+   "handcraft": 0,
+   "gnn": 0
+  },
+  {
+   "name": "xfb_math_matrix_multiplication",
+   "y": 0,
+   "handcraft": 0,
+   "gnn": 0
+  },
+  {
+   "name": "xfb_math_sine",
+   "y": 0,
+   "handcraft": 0,
+   "gnn": 0
+  },
+  {
+   "name": "xfb_microbenchmarks_iostress",
+   "y": 0,
+   "handcraft": 0,
+   "gnn": 0
+  },
+  {
+   "name": "xfb_microbenchmarks_memstress",
+   "y": 0,
+   "handcraft": 0,
+   "gnn": 0
+  },
+  {
+   "name": "xfb_multimedia_alexnet",
+   "y": 1,
+   "handcraft": 1,
+   "gnn": 1
+  },
+  {
+   "name": "xfb_multimedia_flip",
+   "y": 0,
+   "handcraft": 0,
+   "gnn": 0
+  },
+  {
+   "name": "xfb_multimedia_grayscale",
+   "y": 0,
+   "handcraft": 0,
+   "gnn": 0
+  },
+  {
+   "name": "xfb_multimedia_mobilenet",
+   "y": 1,
+   "handcraft": 1,
+   "gnn": 1
+  },
+  {
+   "name": "xfb_multimedia_resnet",
+   "y": 1,
+   "handcraft": 1,
+   "gnn": 1
+  },
+  {
+   "name": "xfb_multimedia_rotate",
+   "y": 0,
+   "handcraft": 0,
+   "gnn": 0
+  },
+  {
+   "name": "xfb_text_encrypt",
+   "y": 0,
+   "handcraft": 0,
+   "gnn": 0
+  },
+  {
+   "name": "xfb_text_merge_aggregate",
+   "y": 0,
+   "handcraft": 0,
+   "gnn": 0
+  }
+ ]
+}

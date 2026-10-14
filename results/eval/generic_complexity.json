@@ -1,0 +1,1613 @@
+[
+ {
+  "name": "cv2_canny",
+  "corpus": "probe",
+  "multi": 1.33,
+  "loc": 17,
+  "n_ops": 8,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "cv2_cvtcolor",
+  "corpus": "probe",
+  "multi": 1.345,
+  "loc": 17,
+  "n_ops": 8,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "cv2_dnn_blob",
+  "corpus": "probe",
+  "multi": 1.033,
+  "loc": 11,
+  "n_ops": 3,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "cv2_filter2d",
+  "corpus": "probe",
+  "multi": 1.151,
+  "loc": 17,
+  "n_ops": 8,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "cv2_gaussian_blur",
+  "corpus": "probe",
+  "multi": 1.468,
+  "loc": 17,
+  "n_ops": 8,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "cv2_matchtemplate",
+  "corpus": "probe",
+  "multi": 1.271,
+  "loc": 11,
+  "n_ops": 4,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "cv2_median_blur",
+  "corpus": "probe",
+  "multi": 1.075,
+  "loc": 17,
+  "n_ops": 8,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "cv2_remap",
+  "corpus": "probe",
+  "multi": 1.407,
+  "loc": 17,
+  "n_ops": 8,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "cv2_resize",
+  "corpus": "probe",
+  "multi": 1.32,
+  "loc": 17,
+  "n_ops": 8,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "cv2_sobel",
+  "corpus": "probe",
+  "multi": 1.411,
+  "loc": 17,
+  "n_ops": 8,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "cv2_threshold",
+  "corpus": "probe",
+  "multi": 1.226,
+  "loc": 17,
+  "n_ops": 8,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "cv2_warpaffine",
+  "corpus": "probe",
+  "multi": 1.524,
+  "loc": 17,
+  "n_ops": 8,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "fb_chameleon",
+  "corpus": "functionbench",
+  "multi": 1.074,
+  "loc": 43,
+  "n_ops": 2,
+  "n_loops": 1,
+  "depth": 0
+ },
+ {
+  "name": "fb_face_detection",
+  "corpus": "functionbench",
+  "multi": 3.402,
+  "loc": 90,
+  "n_ops": 18,
+  "n_loops": 2,
+  "depth": 2
+ },
+ {
+  "name": "fb_float_operation",
+  "corpus": "functionbench",
+  "multi": 1.015,
+  "loc": 24,
+  "n_ops": 3,
+  "n_loops": 1,
+  "depth": 1
+ },
+ {
+  "name": "fb_image_processing",
+  "corpus": "functionbench",
+  "multi": 1.032,
+  "loc": 63,
+  "n_ops": 9,
+  "n_loops": 1,
+  "depth": 1
+ },
+ {
+  "name": "fb_linpack",
+  "corpus": "functionbench",
+  "multi": 1.901,
+  "loc": 38,
+  "n_ops": 6,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "fb_matmul",
+  "corpus": "functionbench",
+  "multi": 3.161,
+  "loc": 26,
+  "n_ops": 3,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "fb_model_training",
+  "corpus": "functionbench",
+  "multi": 0.987,
+  "loc": 71,
+  "n_ops": 12,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "fb_pyaes",
+  "corpus": "functionbench",
+  "multi": 0.983,
+  "loc": 39,
+  "n_ops": 6,
+  "n_loops": 1,
+  "depth": 1
+ },
+ {
+  "name": "fb_video_processing",
+  "corpus": "functionbench",
+  "multi": 1.108,
+  "loc": 78,
+  "n_ops": 16,
+  "n_loops": 1,
+  "depth": 1
+ },
+ {
+  "name": "ig_betweenness",
+  "corpus": "probe",
+  "multi": 0.988,
+  "loc": 8,
+  "n_ops": 2,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "ig_mst2",
+  "corpus": "probe",
+  "multi": 0.95,
+  "loc": 8,
+  "n_ops": 2,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "ig_pagerank2",
+  "corpus": "probe",
+  "multi": 0.851,
+  "loc": 8,
+  "n_ops": 2,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "json_dumps_big",
+  "corpus": "probe",
+  "multi": 0.993,
+  "loc": 8,
+  "n_ops": 1,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "mp_pool_imap",
+  "corpus": "probe",
+  "multi": 1.289,
+  "loc": 12,
+  "n_ops": 2,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "mp_reduce",
+  "corpus": "probe",
+  "multi": 2.396,
+  "loc": 18,
+  "n_ops": 3,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "mp_shared_arr",
+  "corpus": "probe",
+  "multi": 1.253,
+  "loc": 11,
+  "n_ops": 3,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "mp_starmap",
+  "corpus": "probe",
+  "multi": 1.309,
+  "loc": 12,
+  "n_ops": 2,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_argsort",
+  "corpus": "probe",
+  "multi": 1.018,
+  "loc": 10,
+  "n_ops": 2,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_bincount2",
+  "corpus": "probe",
+  "multi": 1.001,
+  "loc": 8,
+  "n_ops": 5,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_clip2",
+  "corpus": "probe",
+  "multi": 1.496,
+  "loc": 8,
+  "n_ops": 4,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_convolve2",
+  "corpus": "probe",
+  "multi": 1.217,
+  "loc": 8,
+  "n_ops": 4,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_correlate2",
+  "corpus": "probe",
+  "multi": 1.423,
+  "loc": 8,
+  "n_ops": 4,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_cumsum2",
+  "corpus": "probe",
+  "multi": 0.976,
+  "loc": 8,
+  "n_ops": 3,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_dot",
+  "corpus": "probe",
+  "multi": 3.2,
+  "loc": 13,
+  "n_ops": 4,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_dot_v2",
+  "corpus": "probe",
+  "multi": 1.961,
+  "loc": 8,
+  "n_ops": 5,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_eig",
+  "corpus": "probe",
+  "multi": 1.456,
+  "loc": 10,
+  "n_ops": 3,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_einsum",
+  "corpus": "probe",
+  "multi": 1.005,
+  "loc": 13,
+  "n_ops": 4,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_einsum3",
+  "corpus": "probe",
+  "multi": 1.0,
+  "loc": 11,
+  "n_ops": 4,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_einsum_opt",
+  "corpus": "probe",
+  "multi": 3.044,
+  "loc": 12,
+  "n_ops": 6,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_einsum_path2",
+  "corpus": "probe",
+  "multi": 1.498,
+  "loc": 12,
+  "n_ops": 6,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_einsum_v2",
+  "corpus": "probe",
+  "multi": 0.981,
+  "loc": 8,
+  "n_ops": 4,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_exp2",
+  "corpus": "probe",
+  "multi": 0.932,
+  "loc": 8,
+  "n_ops": 4,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_fft",
+  "corpus": "probe",
+  "multi": 1.143,
+  "loc": 11,
+  "n_ops": 3,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_fft1d",
+  "corpus": "probe",
+  "multi": 1.114,
+  "loc": 10,
+  "n_ops": 3,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_fft2d",
+  "corpus": "probe",
+  "multi": 0.815,
+  "loc": 11,
+  "n_ops": 4,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_fftn",
+  "corpus": "probe",
+  "multi": 1.134,
+  "loc": 11,
+  "n_ops": 4,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_hfft",
+  "corpus": "probe",
+  "multi": 1.013,
+  "loc": 11,
+  "n_ops": 4,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_histogram2",
+  "corpus": "probe",
+  "multi": 0.998,
+  "loc": 8,
+  "n_ops": 4,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_ifft",
+  "corpus": "probe",
+  "multi": 0.761,
+  "loc": 11,
+  "n_ops": 4,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_inner_v2",
+  "corpus": "probe",
+  "multi": 2.516,
+  "loc": 8,
+  "n_ops": 5,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_isin2",
+  "corpus": "probe",
+  "multi": 1.104,
+  "loc": 8,
+  "n_ops": 4,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_kron_v2",
+  "corpus": "probe",
+  "multi": 1.031,
+  "loc": 8,
+  "n_ops": 4,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_linalg_cholesky",
+  "corpus": "probe",
+  "multi": 2.707,
+  "loc": 8,
+  "n_ops": 6,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_linalg_det",
+  "corpus": "probe",
+  "multi": 2.86,
+  "loc": 8,
+  "n_ops": 3,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_linalg_eigh",
+  "corpus": "probe",
+  "multi": 1.956,
+  "loc": 8,
+  "n_ops": 5,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_linalg_inv",
+  "corpus": "probe",
+  "multi": 3.169,
+  "loc": 8,
+  "n_ops": 4,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_linalg_lstsq",
+  "corpus": "probe",
+  "multi": 1.317,
+  "loc": 8,
+  "n_ops": 4,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_linalg_norm",
+  "corpus": "probe",
+  "multi": 1.483,
+  "loc": 8,
+  "n_ops": 3,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_linalg_pinv",
+  "corpus": "probe",
+  "multi": 1.911,
+  "loc": 8,
+  "n_ops": 5,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_linalg_qr2",
+  "corpus": "probe",
+  "multi": 1.809,
+  "loc": 8,
+  "n_ops": 5,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_linalg_slogdet",
+  "corpus": "probe",
+  "multi": 2.791,
+  "loc": 8,
+  "n_ops": 3,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_linalg_solve",
+  "corpus": "probe",
+  "multi": 2.716,
+  "loc": 11,
+  "n_ops": 4,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_linalg_svd2",
+  "corpus": "probe",
+  "multi": 1.763,
+  "loc": 8,
+  "n_ops": 5,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_matmul",
+  "corpus": "probe",
+  "multi": 3.361,
+  "loc": 11,
+  "n_ops": 4,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_matmul_v2",
+  "corpus": "probe",
+  "multi": 2.606,
+  "loc": 8,
+  "n_ops": 5,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_max2",
+  "corpus": "probe",
+  "multi": 0.807,
+  "loc": 8,
+  "n_ops": 3,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_mean2",
+  "corpus": "probe",
+  "multi": 0.983,
+  "loc": 8,
+  "n_ops": 3,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_median2",
+  "corpus": "probe",
+  "multi": 0.869,
+  "loc": 8,
+  "n_ops": 3,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_outer_v2",
+  "corpus": "probe",
+  "multi": 1.531,
+  "loc": 8,
+  "n_ops": 4,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_partition",
+  "corpus": "probe",
+  "multi": 0.987,
+  "loc": 10,
+  "n_ops": 2,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_percentile2",
+  "corpus": "probe",
+  "multi": 1.005,
+  "loc": 8,
+  "n_ops": 3,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_prod2",
+  "corpus": "probe",
+  "multi": 1.083,
+  "loc": 8,
+  "n_ops": 3,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_qr",
+  "corpus": "probe",
+  "multi": 2.73,
+  "loc": 10,
+  "n_ops": 2,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_repeat2",
+  "corpus": "probe",
+  "multi": 1.582,
+  "loc": 8,
+  "n_ops": 3,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_rfft",
+  "corpus": "probe",
+  "multi": 1.19,
+  "loc": 10,
+  "n_ops": 3,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_searchsorted2",
+  "corpus": "probe",
+  "multi": 0.973,
+  "loc": 8,
+  "n_ops": 4,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_sort",
+  "corpus": "probe",
+  "multi": 1.069,
+  "loc": 11,
+  "n_ops": 2,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_sqrt2",
+  "corpus": "probe",
+  "multi": 0.878,
+  "loc": 8,
+  "n_ops": 4,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_stack2",
+  "corpus": "probe",
+  "multi": 0.693,
+  "loc": 8,
+  "n_ops": 3,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_std2",
+  "corpus": "probe",
+  "multi": 0.971,
+  "loc": 8,
+  "n_ops": 3,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_sum2",
+  "corpus": "probe",
+  "multi": 0.997,
+  "loc": 8,
+  "n_ops": 3,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_svd",
+  "corpus": "probe",
+  "multi": 2.263,
+  "loc": 11,
+  "n_ops": 2,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_tanh2",
+  "corpus": "probe",
+  "multi": 1.372,
+  "loc": 8,
+  "n_ops": 4,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_tensordot",
+  "corpus": "probe",
+  "multi": 3.235,
+  "loc": 11,
+  "n_ops": 4,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_tile2",
+  "corpus": "probe",
+  "multi": 1.857,
+  "loc": 8,
+  "n_ops": 3,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_transpose2",
+  "corpus": "probe",
+  "multi": 1.187,
+  "loc": 8,
+  "n_ops": 3,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_unique2",
+  "corpus": "probe",
+  "multi": 1.039,
+  "loc": 8,
+  "n_ops": 4,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "np_where2",
+  "corpus": "probe",
+  "multi": 1.032,
+  "loc": 8,
+  "n_ops": 4,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "nx_pagerank2",
+  "corpus": "probe",
+  "multi": 1.016,
+  "loc": 8,
+  "n_ops": 2,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "nx_shortest",
+  "corpus": "probe",
+  "multi": 1.041,
+  "loc": 8,
+  "n_ops": 2,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "pd_apply",
+  "corpus": "probe",
+  "multi": 1.109,
+  "loc": 12,
+  "n_ops": 10,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "pd_groupby",
+  "corpus": "probe",
+  "multi": 1.073,
+  "loc": 12,
+  "n_ops": 10,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "pd_merge",
+  "corpus": "probe",
+  "multi": 1.007,
+  "loc": 12,
+  "n_ops": 10,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "pd_pivot",
+  "corpus": "probe",
+  "multi": 0.916,
+  "loc": 12,
+  "n_ops": 10,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "pd_rolling",
+  "corpus": "probe",
+  "multi": 1.007,
+  "loc": 12,
+  "n_ops": 10,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "pd_sort",
+  "corpus": "probe",
+  "multi": 1.075,
+  "loc": 12,
+  "n_ops": 10,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "pil_convert",
+  "corpus": "probe",
+  "multi": 1.329,
+  "loc": 11,
+  "n_ops": 4,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "pil_filter",
+  "corpus": "probe",
+  "multi": 0.984,
+  "loc": 11,
+  "n_ops": 5,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "pil_point",
+  "corpus": "probe",
+  "multi": 1.375,
+  "loc": 11,
+  "n_ops": 4,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "pil_resize",
+  "corpus": "probe",
+  "multi": 1.203,
+  "loc": 11,
+  "n_ops": 4,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "pil_rotate",
+  "corpus": "probe",
+  "multi": 1.112,
+  "loc": 11,
+  "n_ops": 4,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "pil_thumbnail",
+  "corpus": "probe",
+  "multi": 1.072,
+  "loc": 11,
+  "n_ops": 4,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "py_bisect",
+  "corpus": "probe",
+  "multi": 1.006,
+  "loc": 9,
+  "n_ops": 5,
+  "n_loops": 1,
+  "depth": 1
+ },
+ {
+  "name": "py_dict_build",
+  "corpus": "probe",
+  "multi": 0.987,
+  "loc": 7,
+  "n_ops": 0,
+  "n_loops": 1,
+  "depth": 0
+ },
+ {
+  "name": "py_heap",
+  "corpus": "probe",
+  "multi": 0.989,
+  "loc": 9,
+  "n_ops": 3,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "py_loop",
+  "corpus": "probe",
+  "multi": 1.07,
+  "loc": 12,
+  "n_ops": 0,
+  "n_loops": 2,
+  "depth": 0
+ },
+ {
+  "name": "py_matmul",
+  "corpus": "probe",
+  "multi": 1.006,
+  "loc": 18,
+  "n_ops": 0,
+  "n_loops": 3,
+  "depth": 0
+ },
+ {
+  "name": "py_recursion",
+  "corpus": "probe",
+  "multi": 1.009,
+  "loc": 11,
+  "n_ops": 0,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "py_regex",
+  "corpus": "probe",
+  "multi": 1.079,
+  "loc": 9,
+  "n_ops": 2,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "py_set_ops",
+  "corpus": "probe",
+  "multi": 1.123,
+  "loc": 6,
+  "n_ops": 0,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "py_sort",
+  "corpus": "probe",
+  "multi": 1.015,
+  "loc": 12,
+  "n_ops": 3,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "py_string_join",
+  "corpus": "probe",
+  "multi": 0.945,
+  "loc": 6,
+  "n_ops": 1,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "pyaes_big",
+  "corpus": "probe",
+  "multi": 1.022,
+  "loc": 11,
+  "n_ops": 3,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "sebs_010_sleep",
+  "corpus": "sebs",
+  "multi": 1.0,
+  "loc": 12,
+  "n_ops": 1,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "sebs_110_dynamic_html",
+  "corpus": "sebs",
+  "multi": 1.145,
+  "loc": 23,
+  "n_ops": 7,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "sebs_210_thumbnailer",
+  "corpus": "sebs",
+  "multi": 0.729,
+  "loc": 71,
+  "n_ops": 25,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "sebs_311_compression",
+  "corpus": "sebs",
+  "multi": 1.115,
+  "loc": 60,
+  "n_ops": 20,
+  "n_loops": 2,
+  "depth": 2
+ },
+ {
+  "name": "sebs_bfs",
+  "corpus": "sebs",
+  "multi": 1.022,
+  "loc": 30,
+  "n_ops": 10,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "sebs_mst",
+  "corpus": "sebs",
+  "multi": 0.998,
+  "loc": 30,
+  "n_ops": 10,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "sebs_pagerank",
+  "corpus": "sebs",
+  "multi": 1.19,
+  "loc": 30,
+  "n_ops": 10,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "sk_dbscan",
+  "corpus": "probe",
+  "multi": 1.131,
+  "loc": 9,
+  "n_ops": 5,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "sk_kmeans",
+  "corpus": "probe",
+  "multi": 0.735,
+  "loc": 9,
+  "n_ops": 5,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "sk_knn",
+  "corpus": "probe",
+  "multi": 0.994,
+  "loc": 9,
+  "n_ops": 5,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "sk_linear",
+  "corpus": "probe",
+  "multi": 0.994,
+  "loc": 9,
+  "n_ops": 5,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "sk_pca",
+  "corpus": "probe",
+  "multi": 0.981,
+  "loc": 9,
+  "n_ops": 5,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "sk_rf_fit",
+  "corpus": "probe",
+  "multi": 0.932,
+  "loc": 9,
+  "n_ops": 5,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "sk_scaler",
+  "corpus": "probe",
+  "multi": 0.984,
+  "loc": 9,
+  "n_ops": 5,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "sk_svm_fit",
+  "corpus": "probe",
+  "multi": 0.986,
+  "loc": 9,
+  "n_ops": 5,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "sp_blas_gemm",
+  "corpus": "probe",
+  "multi": 2.706,
+  "loc": 9,
+  "n_ops": 6,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "sp_fftconvolve",
+  "corpus": "probe",
+  "multi": 1.07,
+  "loc": 9,
+  "n_ops": 4,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "sp_linalg_solve2",
+  "corpus": "probe",
+  "multi": 1.852,
+  "loc": 9,
+  "n_ops": 4,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "sp_optimize_minimize",
+  "corpus": "probe",
+  "multi": 2.555,
+  "loc": 10,
+  "n_ops": 6,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "sp_sparse_csr_matmul",
+  "corpus": "probe",
+  "multi": 1.082,
+  "loc": 10,
+  "n_ops": 4,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "th_gil_loop",
+  "corpus": "probe",
+  "multi": 0.962,
+  "loc": 14,
+  "n_ops": 2,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "th_lock",
+  "corpus": "probe",
+  "multi": 1.005,
+  "loc": 10,
+  "n_ops": 1,
+  "n_loops": 1,
+  "depth": 0
+ },
+ {
+  "name": "th_multiproc",
+  "corpus": "probe",
+  "multi": 3.448,
+  "loc": 18,
+  "n_ops": 3,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "th_queue",
+  "corpus": "probe",
+  "multi": 1.018,
+  "loc": 34,
+  "n_ops": 7,
+  "n_loops": 5,
+  "depth": 1
+ },
+ {
+  "name": "th_queue2",
+  "corpus": "probe",
+  "multi": 1.002,
+  "loc": 10,
+  "n_ops": 4,
+  "n_loops": 2,
+  "depth": 1
+ },
+ {
+  "name": "th_threading",
+  "corpus": "probe",
+  "multi": 1.027,
+  "loc": 22,
+  "n_ops": 3,
+  "n_loops": 2,
+  "depth": 1
+ },
+ {
+  "name": "xfb_graph_aggregate",
+  "corpus": "xfbench",
+  "multi": 1.0,
+  "loc": 25,
+  "n_ops": 6,
+  "n_loops": 1,
+  "depth": 1
+ },
+ {
+  "name": "xfb_graph_graph_bft",
+  "corpus": "xfbench",
+  "multi": 1.001,
+  "loc": 44,
+  "n_ops": 10,
+  "n_loops": 2,
+  "depth": 2
+ },
+ {
+  "name": "xfb_graph_graph_gen",
+  "corpus": "xfbench",
+  "multi": 1.04,
+  "loc": 55,
+  "n_ops": 15,
+  "n_loops": 1,
+  "depth": 1
+ },
+ {
+  "name": "xfb_graph_graph_mst",
+  "corpus": "xfbench",
+  "multi": 1.011,
+  "loc": 32,
+  "n_ops": 7,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "xfb_graph_pagerank",
+  "corpus": "xfbench",
+  "multi": 0.985,
+  "loc": 34,
+  "n_ops": 7,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "xfb_math_aggregator",
+  "corpus": "xfbench",
+  "multi": 1.0,
+  "loc": 16,
+  "n_ops": 4,
+  "n_loops": 2,
+  "depth": 1
+ },
+ {
+  "name": "xfb_math_cosine",
+  "corpus": "xfbench",
+  "multi": 0.984,
+  "loc": 32,
+  "n_ops": 4,
+  "n_loops": 2,
+  "depth": 2
+ },
+ {
+  "name": "xfb_math_factors",
+  "corpus": "xfbench",
+  "multi": 1.0,
+  "loc": 42,
+  "n_ops": 8,
+  "n_loops": 2,
+  "depth": 2
+ },
+ {
+  "name": "xfb_math_fast_fourier_transform",
+  "corpus": "xfbench",
+  "multi": 0.988,
+  "loc": 32,
+  "n_ops": 4,
+  "n_loops": 1,
+  "depth": 1
+ },
+ {
+  "name": "xfb_math_gen_int",
+  "corpus": "xfbench",
+  "multi": 0.923,
+  "loc": 33,
+  "n_ops": 5,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "xfb_math_gen_list",
+  "corpus": "xfbench",
+  "multi": 1.025,
+  "loc": 33,
+  "n_ops": 6,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "xfb_math_gen_matrix_a",
+  "corpus": "xfbench",
+  "multi": 1.013,
+  "loc": 50,
+  "n_ops": 8,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "xfb_math_gen_matrix_b",
+  "corpus": "xfbench",
+  "multi": 0.999,
+  "loc": 50,
+  "n_ops": 8,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "xfb_math_linpack",
+  "corpus": "xfbench",
+  "multi": 1.002,
+  "loc": 30,
+  "n_ops": 6,
+  "n_loops": 1,
+  "depth": 1
+ },
+ {
+  "name": "xfb_math_matrix_multiplication",
+  "corpus": "xfbench",
+  "multi": 1.012,
+  "loc": 37,
+  "n_ops": 6,
+  "n_loops": 1,
+  "depth": 1
+ },
+ {
+  "name": "xfb_math_sine",
+  "corpus": "xfbench",
+  "multi": 0.998,
+  "loc": 32,
+  "n_ops": 4,
+  "n_loops": 2,
+  "depth": 2
+ },
+ {
+  "name": "xfb_math_source",
+  "corpus": "xfbench",
+  "multi": 1.0,
+  "loc": 26,
+  "n_ops": 5,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "xfb_microbenchmarks_comm_stress",
+  "corpus": "xfbench",
+  "multi": 0.5,
+  "loc": 26,
+  "n_ops": 4,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "xfb_microbenchmarks_iostress",
+  "corpus": "xfbench",
+  "multi": 1.032,
+  "loc": 37,
+  "n_ops": 8,
+  "n_loops": 2,
+  "depth": 1
+ },
+ {
+  "name": "xfb_microbenchmarks_memstress",
+  "corpus": "xfbench",
+  "multi": 0.993,
+  "loc": 43,
+  "n_ops": 2,
+  "n_loops": 1,
+  "depth": 1
+ },
+ {
+  "name": "xfb_multimedia_aggregator",
+  "corpus": "xfbench",
+  "multi": 1.625,
+  "loc": 18,
+  "n_ops": 5,
+  "n_loops": 1,
+  "depth": 1
+ },
+ {
+  "name": "xfb_multimedia_alexnet",
+  "corpus": "xfbench",
+  "multi": 3.999,
+  "loc": 73,
+  "n_ops": 20,
+  "n_loops": 2,
+  "depth": 1
+ },
+ {
+  "name": "xfb_multimedia_fetch_data",
+  "corpus": "xfbench",
+  "multi": 1.034,
+  "loc": 36,
+  "n_ops": 8,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "xfb_multimedia_flip",
+  "corpus": "xfbench",
+  "multi": 0.978,
+  "loc": 52,
+  "n_ops": 13,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "xfb_multimedia_grayscale",
+  "corpus": "xfbench",
+  "multi": 1.01,
+  "loc": 33,
+  "n_ops": 13,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "xfb_multimedia_mobilenet",
+  "corpus": "xfbench",
+  "multi": 5.871,
+  "loc": 73,
+  "n_ops": 20,
+  "n_loops": 2,
+  "depth": 1
+ },
+ {
+  "name": "xfb_multimedia_resize",
+  "corpus": "xfbench",
+  "multi": 1.008,
+  "loc": 37,
+  "n_ops": 12,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "xfb_multimedia_resnet",
+  "corpus": "xfbench",
+  "multi": 4.914,
+  "loc": 73,
+  "n_ops": 20,
+  "n_loops": 2,
+  "depth": 1
+ },
+ {
+  "name": "xfb_multimedia_rotate",
+  "corpus": "xfbench",
+  "multi": 0.983,
+  "loc": 57,
+  "n_ops": 13,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "xfb_text_TextSort1",
+  "corpus": "xfbench",
+  "multi": 1.011,
+  "loc": 25,
+  "n_ops": 4,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "xfb_text_aggregate_lines",
+  "corpus": "xfbench",
+  "multi": 1.19,
+  "loc": 22,
+  "n_ops": 6,
+  "n_loops": 2,
+  "depth": 2
+ },
+ {
+  "name": "xfb_text_encrypt",
+  "corpus": "xfbench",
+  "multi": 1.032,
+  "loc": 28,
+  "n_ops": 5,
+  "n_loops": 1,
+  "depth": 1
+ },
+ {
+  "name": "xfb_text_merge_aggregate",
+  "corpus": "xfbench",
+  "multi": 0.972,
+  "loc": 35,
+  "n_ops": 4,
+  "n_loops": 2,
+  "depth": 1
+ },
+ {
+  "name": "xfb_text_single_string",
+  "corpus": "xfbench",
+  "multi": 0.984,
+  "loc": 19,
+  "n_ops": 4,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "xfb_text_text_data_gen",
+  "corpus": "xfbench",
+  "multi": 1.003,
+  "loc": 34,
+  "n_ops": 6,
+  "n_loops": 1,
+  "depth": 1
+ },
+ {
+  "name": "xfb_text_text_sort",
+  "corpus": "xfbench",
+  "multi": 0.97,
+  "loc": 25,
+  "n_ops": 4,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "xfb_text_trigger",
+  "corpus": "xfbench",
+  "multi": 1.0,
+  "loc": 33,
+  "n_ops": 4,
+  "n_loops": 0,
+  "depth": 0
+ },
+ {
+  "name": "zhash_md5",
+  "corpus": "probe",
+  "multi": 1.044,
+  "loc": 8,
+  "n_ops": 1,
+  "n_loops": 0,
+  "depth": 0
+ }
+]

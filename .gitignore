@@ -1,0 +1,13 @@
+# 第三方语料：体积大 + 许可各异 → 由 scripts/fetch_corpora.sh 获取，不入库
+corpora/
+
+# 原始测量：体积大、可重新生成
+results/raw/
+
+# 真机实验自动生成的 action 变体（可重建）
+code/realtime/variants/
+
+# 生成物
+__pycache__/
+*.pyc
+dataset/reports/
