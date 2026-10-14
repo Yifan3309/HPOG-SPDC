@@ -38,17 +38,17 @@ sys.path.insert(0, HERE)
 import owbench as OB  # noqa: E402
 
 ARCH = "x64"
-WARM_COLS = ["benchmark", "architecture", "memory_mb", "timeout_sec", "invocations",
+WARM_COLS = ["benchmark", "architecture", "n", "memory_mb", "timeout_sec", "invocations",
              "failed_invocations", "success_rate", "cold_rate", "successful_invocations",
              "mean_client_latency_ms", "mean_benchmark_latency_ms", "p50_latency_ms",
              "p95_latency_ms", "p99_latency_ms", "profile_source"]
-COLD_COLS = ["benchmark", "architecture", "memory_mb", "timeout_sec", "idle_gap_sec",
+COLD_COLS = ["benchmark", "architecture", "n", "memory_mb", "timeout_sec", "idle_gap_sec",
              "invocations", "failed_invocations", "success_rate", "cold_probability",
              "successful_invocations", "mean_client_latency_ms", "p50_latency_ms",
              "p95_latency_ms", "profile_source",
              "warm_mean_client_latency_ms", "warm_p95_latency_ms",
              "estimated_cold_overhead_ms", "estimated_p95_cold_overhead_ms"]
-BURST_COLS = ["benchmark", "architecture", "memory_mb", "timeout_sec", "concurrency",
+BURST_COLS = ["benchmark", "architecture", "n", "memory_mb", "timeout_sec", "concurrency",
               "invocations", "failed_invocations", "success_rate", "rounds", "cold_rate",
               "successful_invocations", "mean_client_latency_ms", "p50_latency_ms",
               "p95_latency_ms", "p99_latency_ms", "profile_source",
@@ -249,7 +249,7 @@ def write_csv(path, cols, rows):
     if os.path.exists(path):                      # 断点续跑：保留已有行
         with open(path) as fh:
             old = list(csv.DictReader(fh))
-    key = tuple(cols[:5])
+    key = tuple(c for c in cols if c in ("benchmark","architecture","n","memory_mb","timeout_sec","idle_gap_sec","concurrency"))
     seen = {tuple(str(r.get(k)) for k in key) for r in old}
     new = [r for r in rows if tuple(str(r.get(k)) for k in key) not in seen]
     with open(path, "w", newline="") as fh:
@@ -293,12 +293,13 @@ def main():
     ap.add_argument("--concurrencies", nargs="*", type=int, default=[1, 4, 16])
     ap.add_argument("--reps", type=int, default=10)
     ap.add_argument("--rounds", type=int, default=3)
-    ap.add_argument("--n", type=int, default=500, help="探针参数 n")
+    ap.add_argument("--ns", nargs="*", type=int, default=[500],
+                    help="工作点（可多个）—— M4 工作点感知")
     ap.add_argument("--out", default=os.path.join(ROOT, "results", "realtime", "calibration", ARCH))
     a = ap.parse_args()
     if a.selftest: return selftest()
 
-    params = dict(DEFAULT_PARAM); params["n"] = a.n
+    PARAM_KEYS = {"n"}          # 这些 key 随工作点变化
     if a.dry_run:
         print(f"[dry-run] benchmarks={a.benchmarks} memories={a.memories} timeouts={a.timeouts}")
         print(f"[dry-run] idle_gaps={a.idle_gaps} concurrencies={a.concurrencies} reps={a.reps}")
@@ -311,20 +312,23 @@ def main():
 
     warm_rows, cold_rows, burst_rows = [], [], []
     warm_cache = {}
-    total = len(a.benchmarks) * len(a.memories) * len(a.timeouts)
+    total = len(a.benchmarks) * len(a.ns) * len(a.memories) * len(a.timeouts)
     i = 0
     for b in a.benchmarks:
+      for n_op in a.ns:
+        params = dict(DEFAULT_PARAM); params["n"] = n_op
         for m in a.memories:
             for T in a.timeouts:
                 i += 1
                 t0 = time.time()
                 r, walls = measure_warm(b, kind, m, T, params, a.reps)
-                row = dict(benchmark=b, architecture=ARCH, memory_mb=m, timeout_sec=T, **r)
+                row = dict(benchmark=b, architecture=ARCH, n=n_op, memory_mb=m,
+                           timeout_sec=T, **r)
                 warm_rows.append(row)
-                warm_cache[(b, m, T)] = dict(mean=r["mean_client_latency_ms"],
+                warm_cache[(b, n_op, m, T)] = dict(mean=r["mean_client_latency_ms"],
                                              p50=r["p50_latency_ms"], p95=r["p95_latency_ms"],
                                              p99=r["p99_latency_ms"])
-                print(f"[{i}/{total}] warm {b} m={m} T={T} -> p50={r['p50_latency_ms']}ms "
+                print(f"[{i}/{total}] warm {b} n={n_op} m={m} T={T} -> p50={r['p50_latency_ms']}ms "
                       f"p95={r['p95_latency_ms']}ms cold_rate={r['cold_rate']} ({time.time()-t0:.0f}s)",
                       flush=True)
                 write_csv(os.path.join(a.out, "warm_profile.csv"), WARM_COLS, [row])
@@ -332,23 +336,23 @@ def main():
                     rc_ = measure_cold(b, kind, m, T, g, a.rounds, params,
                                        r["p50_latency_ms"], r["mean_client_latency_ms"],
                                        r["p95_latency_ms"])
-                    cold_rows.append(dict(benchmark=b, architecture=ARCH, memory_mb=m,
-                                          timeout_sec=T, idle_gap_sec=g, **rc_))
+                    cold_rows.append(dict(benchmark=b, architecture=ARCH, n=n_op,
+                                          memory_mb=m, timeout_sec=T, idle_gap_sec=g, **rc_))
                     print(f"        cold gap={g}s -> p50={rc_['p50_latency_ms']}ms "
                           f"overhead={rc_['estimated_cold_overhead_ms']}ms", flush=True)
                     write_csv(os.path.join(a.out, "cold_profile.csv"), COLD_COLS,
-                              [dict(benchmark=b, architecture=ARCH, memory_mb=m,
+                              [dict(benchmark=b, architecture=ARCH, n=n_op, memory_mb=m,
                                     timeout_sec=T, idle_gap_sec=g, **rc_)])
                 for C in a.concurrencies:
                     rb = measure_burst(b, kind, m, T, C, a.rounds, params,
                                        r["p50_latency_ms"], r["mean_client_latency_ms"],
-                                       warm_cache[(b, m, T)])
-                    burst_rows.append(dict(benchmark=b, architecture=ARCH, memory_mb=m,
-                                           timeout_sec=T, concurrency=C, **rb))
+                                       warm_cache[(b, n_op, m, T)])
+                    burst_rows.append(dict(benchmark=b, architecture=ARCH, n=n_op,
+                                           memory_mb=m, timeout_sec=T, concurrency=C, **rb))
                     print(f"        burst C={C} -> p95={rb['p95_latency_ms']}ms "
                           f"slowdown(p95)={rb['latency_slowdown_p95']}", flush=True)
                     write_csv(os.path.join(a.out, "burst_profile.csv"), BURST_COLS,
-                              [dict(benchmark=b, architecture=ARCH, memory_mb=m,
+                              [dict(benchmark=b, architecture=ARCH, n=n_op, memory_mb=m,
                                     timeout_sec=T, concurrency=C, **rb)])
 
     n1 = write_csv(os.path.join(a.out, "warm_profile.csv"), WARM_COLS, warm_rows)

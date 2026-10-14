@@ -28,7 +28,7 @@ from sklearn.preprocessing import OrdinalEncoder
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
-WARM_F = ["benchmark", "architecture", "memory_mb", "timeout_sec"]
+WARM_F = ["benchmark", "architecture", "n", "memory_mb", "timeout_sec"]   # [M4] 加工作点 n
 BURST_F = WARM_F + ["concurrency"]
 TARGETS = [
     ("warm_mean_model", "warm_profile.csv", WARM_F, "mean_client_latency_ms"),
@@ -41,7 +41,13 @@ TARGETS = [
 
 
 def _prep(df, feats):
-    """**保持原始字符串**，编码交给 Pipeline —— 这样 CALO 传原串也能预测。"""
+    """**保持原始字符串**，编码交给 Pipeline —— 这样 CALO 传原串也能预测。
+
+    [M4] feats 里含数值列 n（工作点）；若旧 CSV 没有 n 列则补默认 500。
+    """
+    for c in feats:
+        if c not in df.columns:
+            df[c] = 500 if c == "n" else df.get(c, 0)
     return df[feats].copy()
 
 
