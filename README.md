@@ -1,5 +1,9 @@
 # serverless_exp
 
+> **当前论文与实验的单一工作文件夹。**
+> 方向、标题、gate、重构边界和课程约束见
+> [`RESEARCH_DIRECTION.md`](RESEARCH_DIRECTION.md)。
+
 Serverless 函数的**资源画像数据集与测量工具链**：用源码静态特征预测函数的资源需求形态，
 并给出可复现的测量协议、数据集与验证套件。
 
