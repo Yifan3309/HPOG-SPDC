@@ -29,7 +29,7 @@ from paths import ROOT, RESULTS                      # noqa: E402
 from targets import all_targets                      # noqa: E402
 
 IMAGE = os.environ.get("IMAGE", "sc-probe:base")
-MASK = {1: "0", 4: "0-3"}
+MASK = {1: "0", 2: "0-1", 4: "0-3"}
 TIMEOUT = int(os.environ.get("TIMEOUT", "900"))
 OUT = os.path.join(RESULTS, "measurements.jsonl")
 EVENTS = os.path.join(RESULTS, "events")

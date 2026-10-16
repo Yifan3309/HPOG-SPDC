@@ -1,0 +1,1151 @@
+{
+ "fingerprint": {
+  "sha256_16": "da8aaf7f3a79e6dd"
+ },
+ "runs": {
+  "fb_face_detection|sine": {
+   "s0_random": {
+    "steps": 3,
+    "total_reward": -3.1,
+    "mean_latency_ms": 125201.069,
+    "mean_success_rate": 0.5167,
+    "mean_cold_rate": 0.047,
+    "total_cost_usd": 0.02903824,
+    "config_trace_hash": "61a6577d47c6c445",
+    "reward_trace_hash": "0f8f1e4288e13b53"
+   },
+   "s0_static_min": {
+    "steps": 1,
+    "total_reward": -1.0,
+    "mean_latency_ms": 60000.0,
+    "mean_success_rate": 0.0,
+    "mean_cold_rate": 0.0,
+    "total_cost_usd": 0.00250401,
+    "config_trace_hash": "d0bca111f8628137",
+    "reward_trace_hash": "833bda9a3498c2f0"
+   },
+   "s0_greedy": {
+    "steps": 64,
+    "total_reward": -63.5098,
+    "mean_latency_ms": 45358.717,
+    "mean_success_rate": 0.4393,
+    "mean_cold_rate": 0.0008,
+    "total_cost_usd": 0.27824279,
+    "config_trace_hash": "8f80f381891d1556",
+    "reward_trace_hash": "22c624eec1da6b05"
+   },
+   "s1_random": {
+    "steps": 4,
+    "total_reward": -4.15,
+    "mean_latency_ms": 52802.346,
+    "mean_success_rate": 0.2581,
+    "mean_cold_rate": 0.0329,
+    "total_cost_usd": 0.02330001,
+    "config_trace_hash": "c7773281a5b777c2",
+    "reward_trace_hash": "d7aa61a755954a6b"
+   },
+   "s1_static_min": {
+    "steps": 1,
+    "total_reward": -1.0,
+    "mean_latency_ms": 60000.0,
+    "mean_success_rate": 0.0,
+    "mean_cold_rate": 0.0,
+    "total_cost_usd": 0.0020032,
+    "config_trace_hash": "d0bca111f8628137",
+    "reward_trace_hash": "833bda9a3498c2f0"
+   },
+   "s1_greedy": {
+    "steps": 64,
+    "total_reward": -62.70856,
+    "mean_latency_ms": 45124.488,
+    "mean_success_rate": 0.434,
+    "mean_cold_rate": 0.001,
+    "total_cost_usd": 0.26017412,
+    "config_trace_hash": "8f80f381891d1556",
+    "reward_trace_hash": "27e9d7c88c8c8259"
+   },
+   "s2_random": {
+    "steps": 1,
+    "total_reward": -1.0,
+    "mean_latency_ms": 900000.0,
+    "mean_success_rate": 0.0,
+    "mean_cold_rate": 0.0,
+    "total_cost_usd": 0.02812806,
+    "config_trace_hash": "06d033ece6645de5",
+    "reward_trace_hash": "833bda9a3498c2f0"
+   },
+   "s2_static_min": {
+    "steps": 1,
+    "total_reward": -1.0,
+    "mean_latency_ms": 60000.0,
+    "mean_success_rate": 0.0,
+    "mean_cold_rate": 0.0,
+    "total_cost_usd": 0.001878,
+    "config_trace_hash": "d0bca111f8628137",
+    "reward_trace_hash": "833bda9a3498c2f0"
+   },
+   "s2_greedy": {
+    "steps": 64,
+    "total_reward": -61.816391,
+    "mean_latency_ms": 45323.727,
+    "mean_success_rate": 0.4307,
+    "mean_cold_rate": 0.001,
+    "total_cost_usd": 0.26847998,
+    "config_trace_hash": "8f80f381891d1556",
+    "reward_trace_hash": "9c47483d1bb3ba65"
+   }
+  },
+  "fb_face_detection|spike": {
+   "s0_random": {
+    "steps": 3,
+    "total_reward": -3.1,
+    "mean_latency_ms": 124154.424,
+    "mean_success_rate": 0.4298,
+    "mean_cold_rate": 0.0564,
+    "total_cost_usd": 0.02206414,
+    "config_trace_hash": "61a6577d47c6c445",
+    "reward_trace_hash": "0f8f1e4288e13b53"
+   },
+   "s0_static_min": {
+    "steps": 1,
+    "total_reward": -1.0,
+    "mean_latency_ms": 60000.0,
+    "mean_success_rate": 0.0,
+    "mean_cold_rate": 0.0,
+    "total_cost_usd": 0.00475761,
+    "config_trace_hash": "d0bca111f8628137",
+    "reward_trace_hash": "833bda9a3498c2f0"
+   },
+   "s0_greedy": {
+    "steps": 64,
+    "total_reward": -64.436351,
+    "mean_latency_ms": 41404.384,
+    "mean_success_rate": 0.6288,
+    "mean_cold_rate": 0.0004,
+    "total_cost_usd": 0.14274147,
+    "config_trace_hash": "8f80f381891d1556",
+    "reward_trace_hash": "4c010e424758f27a"
+   },
+   "s1_random": {
+    "steps": 4,
+    "total_reward": -4.15,
+    "mean_latency_ms": 49413.068,
+    "mean_success_rate": 0.3839,
+    "mean_cold_rate": 0.0714,
+    "total_cost_usd": 0.02937365,
+    "config_trace_hash": "c7773281a5b777c2",
+    "reward_trace_hash": "d7aa61a755954a6b"
+   },
+   "s1_static_min": {
+    "steps": 1,
+    "total_reward": -1.0,
+    "mean_latency_ms": 60000.0,
+    "mean_success_rate": 0.0,
+    "mean_cold_rate": 0.0,
+    "total_cost_usd": 0.00701121,
+    "config_trace_hash": "d0bca111f8628137",
+    "reward_trace_hash": "833bda9a3498c2f0"
+   },
+   "s1_greedy": {
+    "steps": 64,
+    "total_reward": -64.33432,
+    "mean_latency_ms": 40218.712,
+    "mean_success_rate": 0.6703,
+    "mean_cold_rate": 0.0003,
+    "total_cost_usd": 0.12646109,
+    "config_trace_hash": "8f80f381891d1556",
+    "reward_trace_hash": "55574614eaf36e48"
+   },
+   "s2_random": {
+    "steps": 1,
+    "total_reward": -1.0,
+    "mean_latency_ms": 900000.0,
+    "mean_success_rate": 0.0,
+    "mean_cold_rate": 0.0,
+    "total_cost_usd": 0.06563213,
+    "config_trace_hash": "06d033ece6645de5",
+    "reward_trace_hash": "833bda9a3498c2f0"
+   },
+   "s2_static_min": {
+    "steps": 1,
+    "total_reward": -1.0,
+    "mean_latency_ms": 60000.0,
+    "mean_success_rate": 0.0,
+    "mean_cold_rate": 0.0,
+    "total_cost_usd": 0.00438201,
+    "config_trace_hash": "d0bca111f8628137",
+    "reward_trace_hash": "833bda9a3498c2f0"
+   },
+   "s2_greedy": {
+    "steps": 64,
+    "total_reward": -64.43432,
+    "mean_latency_ms": 39954.417,
+    "mean_success_rate": 0.6734,
+    "mean_cold_rate": 0.0004,
+    "total_cost_usd": 0.12675799,
+    "config_trace_hash": "8f80f381891d1556",
+    "reward_trace_hash": "c41e43b14a815e06"
+   }
+  },
+  "fb_face_detection|decay": {
+   "s0_random": {
+    "steps": 3,
+    "total_reward": -3.1,
+    "mean_latency_ms": 150200.016,
+    "mean_success_rate": 0.4444,
+    "mean_cold_rate": 0.0194,
+    "total_cost_usd": 0.07268225,
+    "config_trace_hash": "61a6577d47c6c445",
+    "reward_trace_hash": "0f8f1e4288e13b53"
+   },
+   "s0_static_min": {
+    "steps": 1,
+    "total_reward": -1.0,
+    "mean_latency_ms": 60000.0,
+    "mean_success_rate": 0.0,
+    "mean_cold_rate": 0.0,
+    "total_cost_usd": 0.00413161,
+    "config_trace_hash": "d0bca111f8628137",
+    "reward_trace_hash": "833bda9a3498c2f0"
+   },
+   "s0_greedy": {
+    "steps": 64,
+    "total_reward": -56.75726,
+    "mean_latency_ms": 31038.619,
+    "mean_success_rate": 0.6367,
+    "mean_cold_rate": 0.0161,
+    "total_cost_usd": 0.17041772,
+    "config_trace_hash": "efdbab06a60ae7a0",
+    "reward_trace_hash": "f68a519b2598519e"
+   },
+   "s1_random": {
+    "steps": 4,
+    "total_reward": -4.15,
+    "mean_latency_ms": 56514.862,
+    "mean_success_rate": 0.1285,
+    "mean_cold_rate": 0.0197,
+    "total_cost_usd": 0.04303356,
+    "config_trace_hash": "c7773281a5b777c2",
+    "reward_trace_hash": "d7aa61a755954a6b"
+   },
+   "s1_static_min": {
+    "steps": 1,
+    "total_reward": -1.0,
+    "mean_latency_ms": 60000.0,
+    "mean_success_rate": 0.0,
+    "mean_cold_rate": 0.0,
+    "total_cost_usd": 0.00626001,
+    "config_trace_hash": "d0bca111f8628137",
+    "reward_trace_hash": "833bda9a3498c2f0"
+   },
+   "s1_greedy": {
+    "steps": 64,
+    "total_reward": -51.869702,
+    "mean_latency_ms": 30115.087,
+    "mean_success_rate": 0.6252,
+    "mean_cold_rate": 0.0159,
+    "total_cost_usd": 0.16414651,
+    "config_trace_hash": "20308d95bb85b33e",
+    "reward_trace_hash": "f89da8ea477b3ceb"
+   },
+   "s2_random": {
+    "steps": 1,
+    "total_reward": -1.0,
+    "mean_latency_ms": 900000.0,
+    "mean_success_rate": 0.0,
+    "mean_cold_rate": 0.0,
+    "total_cost_usd": 0.06000652,
+    "config_trace_hash": "06d033ece6645de5",
+    "reward_trace_hash": "833bda9a3498c2f0"
+   },
+   "s2_static_min": {
+    "steps": 1,
+    "total_reward": -1.0,
+    "mean_latency_ms": 60000.0,
+    "mean_success_rate": 0.0,
+    "mean_cold_rate": 0.0,
+    "total_cost_usd": 0.00400641,
+    "config_trace_hash": "d0bca111f8628137",
+    "reward_trace_hash": "833bda9a3498c2f0"
+   },
+   "s2_greedy": {
+    "steps": 64,
+    "total_reward": -52.554723,
+    "mean_latency_ms": 29081.898,
+    "mean_success_rate": 0.6478,
+    "mean_cold_rate": 0.0044,
+    "total_cost_usd": 0.1606963,
+    "config_trace_hash": "6cb2fc2daae15253",
+    "reward_trace_hash": "2bd9530b4f6a0ccd"
+   }
+  },
+  "fb_face_detection|random": {
+   "s0_random": {
+    "steps": 3,
+    "total_reward": -3.1,
+    "mean_latency_ms": 118955.177,
+    "mean_success_rate": 0.6667,
+    "mean_cold_rate": 0.0733,
+    "total_cost_usd": 0.01452285,
+    "config_trace_hash": "61a6577d47c6c445",
+    "reward_trace_hash": "0f8f1e4288e13b53"
+   },
+   "s0_static_min": {
+    "steps": 1,
+    "total_reward": -1.0,
+    "mean_latency_ms": 60000.0,
+    "mean_success_rate": 0.0,
+    "mean_cold_rate": 0.0,
+    "total_cost_usd": 0.0008764,
+    "config_trace_hash": "d0bca111f8628137",
+    "reward_trace_hash": "833bda9a3498c2f0"
+   },
+   "s0_greedy": {
+    "steps": 64,
+    "total_reward": -66.05,
+    "mean_latency_ms": 50457.957,
+    "mean_success_rate": 0.3451,
+    "mean_cold_rate": 0.0022,
+    "total_cost_usd": 0.27366673,
+    "config_trace_hash": "8f80f381891d1556",
+    "reward_trace_hash": "d0894399f5f20b83"
+   },
+   "s1_random": {
+    "steps": 4,
+    "total_reward": -4.15,
+    "mean_latency_ms": 50523.115,
+    "mean_success_rate": 0.3413,
+    "mean_cold_rate": 0.0506,
+    "total_cost_usd": 0.01278456,
+    "config_trace_hash": "c7773281a5b777c2",
+    "reward_trace_hash": "d7aa61a755954a6b"
+   },
+   "s1_static_min": {
+    "steps": 1,
+    "total_reward": -1.0,
+    "mean_latency_ms": 60000.0,
+    "mean_success_rate": 0.0,
+    "mean_cold_rate": 0.0,
+    "total_cost_usd": 0.0021284,
+    "config_trace_hash": "d0bca111f8628137",
+    "reward_trace_hash": "833bda9a3498c2f0"
+   },
+   "s1_greedy": {
+    "steps": 64,
+    "total_reward": -65.348984,
+    "mean_latency_ms": 49889.65,
+    "mean_success_rate": 0.3594,
+    "mean_cold_rate": 0.0009,
+    "total_cost_usd": 0.24568618,
+    "config_trace_hash": "8f80f381891d1556",
+    "reward_trace_hash": "c8c946d9dc9843ed"
+   },
+   "s2_random": {
+    "steps": 1,
+    "total_reward": -1.0,
+    "mean_latency_ms": 900000.0,
+    "mean_success_rate": 0.0,
+    "mean_cold_rate": 0.0,
+    "total_cost_usd": 0.04312969,
+    "config_trace_hash": "06d033ece6645de5",
+    "reward_trace_hash": "833bda9a3498c2f0"
+   },
+   "s2_static_min": {
+    "steps": 1,
+    "total_reward": -1.0,
+    "mean_latency_ms": 60000.0,
+    "mean_success_rate": 0.0,
+    "mean_cold_rate": 0.0,
+    "total_cost_usd": 0.00287961,
+    "config_trace_hash": "d0bca111f8628137",
+    "reward_trace_hash": "833bda9a3498c2f0"
+   },
+   "s2_greedy": {
+    "steps": 64,
+    "total_reward": -66.398984,
+    "mean_latency_ms": 49926.768,
+    "mean_success_rate": 0.3579,
+    "mean_cold_rate": 0.0007,
+    "total_cost_usd": 0.26470702,
+    "config_trace_hash": "8f80f381891d1556",
+    "reward_trace_hash": "2d70fdaf149943b6"
+   }
+  },
+  "fb_matmul|sine": {
+   "s0_random": {
+    "steps": 3,
+    "total_reward": -3.1,
+    "mean_latency_ms": 111650.605,
+    "mean_success_rate": 0.6667,
+    "mean_cold_rate": 0.047,
+    "total_cost_usd": 0.02367516,
+    "config_trace_hash": "61a6577d47c6c445",
+    "reward_trace_hash": "0f8f1e4288e13b53"
+   },
+   "s0_static_min": {
+    "steps": 1,
+    "total_reward": -1.0,
+    "mean_latency_ms": 60000.0,
+    "mean_success_rate": 0.0,
+    "mean_cold_rate": 0.0,
+    "total_cost_usd": 0.00250401,
+    "config_trace_hash": "d0bca111f8628137",
+    "reward_trace_hash": "833bda9a3498c2f0"
+   },
+   "s0_greedy": {
+    "steps": 64,
+    "total_reward": -26.091337,
+    "mean_latency_ms": 6522.634,
+    "mean_success_rate": 0.9538,
+    "mean_cold_rate": 0.0012,
+    "total_cost_usd": 0.11011027,
+    "config_trace_hash": "f8b473940862f017",
+    "reward_trace_hash": "eae09cdbda30c0ff"
+   },
+   "s1_random": {
+    "steps": 4,
+    "total_reward": -4.15,
+    "mean_latency_ms": 43341.443,
+    "mean_success_rate": 0.4569,
+    "mean_cold_rate": 0.0329,
+    "total_cost_usd": 0.01844605,
+    "config_trace_hash": "c7773281a5b777c2",
+    "reward_trace_hash": "d7aa61a755954a6b"
+   },
+   "s1_static_min": {
+    "steps": 1,
+    "total_reward": -1.0,
+    "mean_latency_ms": 60000.0,
+    "mean_success_rate": 0.0,
+    "mean_cold_rate": 0.0,
+    "total_cost_usd": 0.0020032,
+    "config_trace_hash": "d0bca111f8628137",
+    "reward_trace_hash": "833bda9a3498c2f0"
+   },
+   "s1_greedy": {
+    "steps": 64,
+    "total_reward": -27.208748,
+    "mean_latency_ms": 6564.105,
+    "mean_success_rate": 0.9503,
+    "mean_cold_rate": 0.0016,
+    "total_cost_usd": 0.09819378,
+    "config_trace_hash": "f8b473940862f017",
+    "reward_trace_hash": "d8b48ef02aea8d8f"
+   },
+   "s2_random": {
+    "steps": 1,
+    "total_reward": -1.0,
+    "mean_latency_ms": 900000.0,
+    "mean_success_rate": 0.0,
+    "mean_cold_rate": 0.0,
+    "total_cost_usd": 0.02812806,
+    "config_trace_hash": "06d033ece6645de5",
+    "reward_trace_hash": "833bda9a3498c2f0"
+   },
+   "s2_static_min": {
+    "steps": 1,
+    "total_reward": -1.0,
+    "mean_latency_ms": 60000.0,
+    "mean_success_rate": 0.0,
+    "mean_cold_rate": 0.0,
+    "total_cost_usd": 0.001878,
+    "config_trace_hash": "d0bca111f8628137",
+    "reward_trace_hash": "833bda9a3498c2f0"
+   },
+   "s2_greedy": {
+    "steps": 64,
+    "total_reward": -26.569569,
+    "mean_latency_ms": 6602.551,
+    "mean_success_rate": 0.9536,
+    "mean_cold_rate": 0.0015,
+    "total_cost_usd": 0.10384441,
+    "config_trace_hash": "f8b473940862f017",
+    "reward_trace_hash": "83c63e4c52fc0fba"
+   }
+  },
+  "fb_matmul|spike": {
+   "s0_random": {
+    "steps": 31,
+    "total_reward": -4.649225,
+    "mean_latency_ms": 31801.365,
+    "mean_success_rate": 0.9417,
+    "mean_cold_rate": 0.1364,
+    "total_cost_usd": 0.12573405,
+    "config_trace_hash": "92b0f153c0c053df",
+    "reward_trace_hash": "4daa56babaa8e6cd"
+   },
+   "s0_static_min": {
+    "steps": 1,
+    "total_reward": -1.0,
+    "mean_latency_ms": 60000.0,
+    "mean_success_rate": 0.0,
+    "mean_cold_rate": 0.0,
+    "total_cost_usd": 0.00475761,
+    "config_trace_hash": "d0bca111f8628137",
+    "reward_trace_hash": "833bda9a3498c2f0"
+   },
+   "s0_greedy": {
+    "steps": 64,
+    "total_reward": -5.768643,
+    "mean_latency_ms": 4084.432,
+    "mean_success_rate": 0.9423,
+    "mean_cold_rate": 0.0004,
+    "total_cost_usd": 0.05074986,
+    "config_trace_hash": "8f80f381891d1556",
+    "reward_trace_hash": "0c614d19780b73c0"
+   },
+   "s1_random": {
+    "steps": 31,
+    "total_reward": -4.535912,
+    "mean_latency_ms": 12625.392,
+    "mean_success_rate": 0.9505,
+    "mean_cold_rate": 0.1223,
+    "total_cost_usd": 0.05834951,
+    "config_trace_hash": "a530157b63d17ca5",
+    "reward_trace_hash": "06cca0e17c2113b1"
+   },
+   "s1_static_min": {
+    "steps": 1,
+    "total_reward": -1.0,
+    "mean_latency_ms": 60000.0,
+    "mean_success_rate": 0.0,
+    "mean_cold_rate": 0.0,
+    "total_cost_usd": 0.00701121,
+    "config_trace_hash": "d0bca111f8628137",
+    "reward_trace_hash": "833bda9a3498c2f0"
+   },
+   "s1_greedy": {
+    "steps": 64,
+    "total_reward": -5.768643,
+    "mean_latency_ms": 4027.001,
+    "mean_success_rate": 0.9442,
+    "mean_cold_rate": 0.0003,
+    "total_cost_usd": 0.04672258,
+    "config_trace_hash": "8f80f381891d1556",
+    "reward_trace_hash": "0c614d19780b73c0"
+   },
+   "s2_random": {
+    "steps": 1,
+    "total_reward": -1.0,
+    "mean_latency_ms": 900000.0,
+    "mean_success_rate": 0.0,
+    "mean_cold_rate": 0.0,
+    "total_cost_usd": 0.06563213,
+    "config_trace_hash": "06d033ece6645de5",
+    "reward_trace_hash": "833bda9a3498c2f0"
+   },
+   "s2_static_min": {
+    "steps": 1,
+    "total_reward": -1.0,
+    "mean_latency_ms": 60000.0,
+    "mean_success_rate": 0.0,
+    "mean_cold_rate": 0.0,
+    "total_cost_usd": 0.00438201,
+    "config_trace_hash": "d0bca111f8628137",
+    "reward_trace_hash": "833bda9a3498c2f0"
+   },
+   "s2_greedy": {
+    "steps": 64,
+    "total_reward": -5.868643,
+    "mean_latency_ms": 4044.639,
+    "mean_success_rate": 0.9436,
+    "mean_cold_rate": 0.0004,
+    "total_cost_usd": 0.04747693,
+    "config_trace_hash": "8f80f381891d1556",
+    "reward_trace_hash": "5001af7d67ea375e"
+   }
+  },
+  "fb_matmul|decay": {
+   "s0_random": {
+    "steps": 3,
+    "total_reward": -3.1,
+    "mean_latency_ms": 126162.594,
+    "mean_success_rate": 0.596,
+    "mean_cold_rate": 0.0194,
+    "total_cost_usd": 0.05140213,
+    "config_trace_hash": "61a6577d47c6c445",
+    "reward_trace_hash": "0f8f1e4288e13b53"
+   },
+   "s0_static_min": {
+    "steps": 1,
+    "total_reward": -1.0,
+    "mean_latency_ms": 60000.0,
+    "mean_success_rate": 0.0,
+    "mean_cold_rate": 0.0,
+    "total_cost_usd": 0.00413161,
+    "config_trace_hash": "d0bca111f8628137",
+    "reward_trace_hash": "833bda9a3498c2f0"
+   },
+   "s0_greedy": {
+    "steps": 64,
+    "total_reward": -7.889406,
+    "mean_latency_ms": 5489.626,
+    "mean_success_rate": 0.9268,
+    "mean_cold_rate": 0.0012,
+    "total_cost_usd": 0.0540806,
+    "config_trace_hash": "fa39b58c87cd6784",
+    "reward_trace_hash": "dca9ce5f3ccc9641"
+   },
+   "s1_random": {
+    "steps": 4,
+    "total_reward": -4.15,
+    "mean_latency_ms": 50998.593,
+    "mean_success_rate": 0.3065,
+    "mean_cold_rate": 0.0197,
+    "total_cost_usd": 0.03741698,
+    "config_trace_hash": "c7773281a5b777c2",
+    "reward_trace_hash": "d7aa61a755954a6b"
+   },
+   "s1_static_min": {
+    "steps": 1,
+    "total_reward": -1.0,
+    "mean_latency_ms": 60000.0,
+    "mean_success_rate": 0.0,
+    "mean_cold_rate": 0.0,
+    "total_cost_usd": 0.00626001,
+    "config_trace_hash": "d0bca111f8628137",
+    "reward_trace_hash": "833bda9a3498c2f0"
+   },
+   "s1_greedy": {
+    "steps": 64,
+    "total_reward": -8.283323,
+    "mean_latency_ms": 5385.534,
+    "mean_success_rate": 0.9313,
+    "mean_cold_rate": 0.0008,
+    "total_cost_usd": 0.05079088,
+    "config_trace_hash": "fa39b58c87cd6784",
+    "reward_trace_hash": "29e3b11ac10b8ded"
+   },
+   "s2_random": {
+    "steps": 1,
+    "total_reward": -1.0,
+    "mean_latency_ms": 900000.0,
+    "mean_success_rate": 0.0,
+    "mean_cold_rate": 0.0,
+    "total_cost_usd": 0.06000652,
+    "config_trace_hash": "06d033ece6645de5",
+    "reward_trace_hash": "833bda9a3498c2f0"
+   },
+   "s2_static_min": {
+    "steps": 1,
+    "total_reward": -1.0,
+    "mean_latency_ms": 60000.0,
+    "mean_success_rate": 0.0,
+    "mean_cold_rate": 0.0,
+    "total_cost_usd": 0.00400641,
+    "config_trace_hash": "d0bca111f8628137",
+    "reward_trace_hash": "833bda9a3498c2f0"
+   },
+   "s2_greedy": {
+    "steps": 64,
+    "total_reward": -8.284359,
+    "mean_latency_ms": 5288.366,
+    "mean_success_rate": 0.934,
+    "mean_cold_rate": 0.001,
+    "total_cost_usd": 0.04527162,
+    "config_trace_hash": "fa39b58c87cd6784",
+    "reward_trace_hash": "fb8888e6b376abc5"
+   }
+  },
+  "fb_matmul|random": {
+   "s0_random": {
+    "steps": 3,
+    "total_reward": -2.104918,
+    "mean_latency_ms": 104844.768,
+    "mean_success_rate": 0.6667,
+    "mean_cold_rate": 0.0733,
+    "total_cost_usd": 0.01095552,
+    "config_trace_hash": "61a6577d47c6c445",
+    "reward_trace_hash": "54a401fa498604eb"
+   },
+   "s0_static_min": {
+    "steps": 2,
+    "total_reward": -1.005018,
+    "mean_latency_ms": 30012.23,
+    "mean_success_rate": 0.5,
+    "mean_cold_rate": 0.0714,
+    "total_cost_usd": 0.00162936,
+    "config_trace_hash": "ab395cb4c41927dc",
+    "reward_trace_hash": "3c32cea9163186c3"
+   },
+   "s0_greedy": {
+    "steps": 64,
+    "total_reward": -18.618013,
+    "mean_latency_ms": 1262.287,
+    "mean_success_rate": 1.0,
+    "mean_cold_rate": 0.0022,
+    "total_cost_usd": 0.02588357,
+    "config_trace_hash": "e64dae240a0a3f74",
+    "reward_trace_hash": "8f55ba758db5a87d"
+   },
+   "s1_random": {
+    "steps": 14,
+    "total_reward": -7.184544,
+    "mean_latency_ms": 17101.218,
+    "mean_success_rate": 0.9286,
+    "mean_cold_rate": 0.0622,
+    "total_cost_usd": 0.02816288,
+    "config_trace_hash": "f5a7c85591e29da4",
+    "reward_trace_hash": "ac9566310f4aec31"
+   },
+   "s1_static_min": {
+    "steps": 1,
+    "total_reward": -1.0,
+    "mean_latency_ms": 60000.0,
+    "mean_success_rate": 0.0,
+    "mean_cold_rate": 0.0,
+    "total_cost_usd": 0.0021284,
+    "config_trace_hash": "d0bca111f8628137",
+    "reward_trace_hash": "833bda9a3498c2f0"
+   },
+   "s1_greedy": {
+    "steps": 64,
+    "total_reward": -23.114406,
+    "mean_latency_ms": 9071.554,
+    "mean_success_rate": 0.9286,
+    "mean_cold_rate": 0.0015,
+    "total_cost_usd": 0.07417724,
+    "config_trace_hash": "bb9f2f2ccc44cdc7",
+    "reward_trace_hash": "5944ad07abce2ddc"
+   },
+   "s2_random": {
+    "steps": 8,
+    "total_reward": -5.346602,
+    "mean_latency_ms": 130895.134,
+    "mean_success_rate": 0.8322,
+    "mean_cold_rate": 0.0405,
+    "total_cost_usd": 0.06841842,
+    "config_trace_hash": "6955118f8aa74ae5",
+    "reward_trace_hash": "b247296bec59bbad"
+   },
+   "s2_static_min": {
+    "steps": 2,
+    "total_reward": -1.052599,
+    "mean_latency_ms": 30005.3,
+    "mean_success_rate": 0.5,
+    "mean_cold_rate": 0.0217,
+    "total_cost_usd": 0.00476272,
+    "config_trace_hash": "ab395cb4c41927dc",
+    "reward_trace_hash": "8e14808122de21d6"
+   },
+   "s2_greedy": {
+    "steps": 64,
+    "total_reward": -23.007072,
+    "mean_latency_ms": 2192.468,
+    "mean_success_rate": 1.0,
+    "mean_cold_rate": 0.0007,
+    "total_cost_usd": 0.0671335,
+    "config_trace_hash": "e64dae240a0a3f74",
+    "reward_trace_hash": "c0137c14ddf4aef2"
+   }
+  },
+  "sebs_110_dynamic_html|sine": {
+   "s0_random": {
+    "steps": 3,
+    "total_reward": -1.543155,
+    "mean_latency_ms": 100533.313,
+    "mean_success_rate": 0.6667,
+    "mean_cold_rate": 0.047,
+    "total_cost_usd": 0.01900298,
+    "config_trace_hash": "61a6577d47c6c445",
+    "reward_trace_hash": "b52b7659e123634a"
+   },
+   "s0_static_min": {
+    "steps": 1,
+    "total_reward": -1.0,
+    "mean_latency_ms": 60000.0,
+    "mean_success_rate": 0.0,
+    "mean_cold_rate": 0.0,
+    "total_cost_usd": 0.00250401,
+    "config_trace_hash": "d0bca111f8628137",
+    "reward_trace_hash": "833bda9a3498c2f0"
+   },
+   "s0_greedy": {
+    "steps": 64,
+    "total_reward": -6.254586,
+    "mean_latency_ms": 288.517,
+    "mean_success_rate": 1.0,
+    "mean_cold_rate": 0.0008,
+    "total_cost_usd": 0.00949083,
+    "config_trace_hash": "e64dae240a0a3f74",
+    "reward_trace_hash": "b7743642ea5ac558"
+   },
+   "s1_random": {
+    "steps": 4,
+    "total_reward": -2.892988,
+    "mean_latency_ms": 19104.365,
+    "mean_success_rate": 0.75,
+    "mean_cold_rate": 0.0329,
+    "total_cost_usd": 0.00651328,
+    "config_trace_hash": "c7773281a5b777c2",
+    "reward_trace_hash": "5e5d8efee5fa261f"
+   },
+   "s1_static_min": {
+    "steps": 1,
+    "total_reward": -1.0,
+    "mean_latency_ms": 60000.0,
+    "mean_success_rate": 0.0,
+    "mean_cold_rate": 0.0,
+    "total_cost_usd": 0.0020032,
+    "config_trace_hash": "d0bca111f8628137",
+    "reward_trace_hash": "833bda9a3498c2f0"
+   },
+   "s1_greedy": {
+    "steps": 64,
+    "total_reward": -4.912561,
+    "mean_latency_ms": 239.68,
+    "mean_success_rate": 1.0,
+    "mean_cold_rate": 0.001,
+    "total_cost_usd": 0.00729711,
+    "config_trace_hash": "e64dae240a0a3f74",
+    "reward_trace_hash": "2e99ac94dac49c55"
+   },
+   "s2_random": {
+    "steps": 1,
+    "total_reward": -1.0,
+    "mean_latency_ms": 900000.0,
+    "mean_success_rate": 0.0,
+    "mean_cold_rate": 0.0,
+    "total_cost_usd": 0.02812806,
+    "config_trace_hash": "06d033ece6645de5",
+    "reward_trace_hash": "833bda9a3498c2f0"
+   },
+   "s2_static_min": {
+    "steps": 1,
+    "total_reward": -1.0,
+    "mean_latency_ms": 60000.0,
+    "mean_success_rate": 0.0,
+    "mean_cold_rate": 0.0,
+    "total_cost_usd": 0.001878,
+    "config_trace_hash": "d0bca111f8628137",
+    "reward_trace_hash": "833bda9a3498c2f0"
+   },
+   "s2_greedy": {
+    "steps": 64,
+    "total_reward": -5.718142,
+    "mean_latency_ms": 260.566,
+    "mean_success_rate": 1.0,
+    "mean_cold_rate": 0.001,
+    "total_cost_usd": 0.00795322,
+    "config_trace_hash": "e64dae240a0a3f74",
+    "reward_trace_hash": "88da620785c53f7e"
+   }
+  },
+  "sebs_110_dynamic_html|spike": {
+   "s0_random": {
+    "steps": 31,
+    "total_reward": -4.302663,
+    "mean_latency_ms": 29413.826,
+    "mean_success_rate": 0.9677,
+    "mean_cold_rate": 0.1364,
+    "total_cost_usd": 0.09798306,
+    "config_trace_hash": "92b0f153c0c053df",
+    "reward_trace_hash": "814c243bd1385703"
+   },
+   "s0_static_min": {
+    "steps": 1,
+    "total_reward": -1.0,
+    "mean_latency_ms": 60000.0,
+    "mean_success_rate": 0.0,
+    "mean_cold_rate": 0.0,
+    "total_cost_usd": 0.00475761,
+    "config_trace_hash": "d0bca111f8628137",
+    "reward_trace_hash": "833bda9a3498c2f0"
+   },
+   "s0_greedy": {
+    "steps": 64,
+    "total_reward": -5.275424,
+    "mean_latency_ms": 1108.071,
+    "mean_success_rate": 1.0,
+    "mean_cold_rate": 0.0004,
+    "total_cost_usd": 0.01373879,
+    "config_trace_hash": "8f80f381891d1556",
+    "reward_trace_hash": "b66ffbe27f15252a"
+   },
+   "s1_random": {
+    "steps": 31,
+    "total_reward": -4.213305,
+    "mean_latency_ms": 10083.241,
+    "mean_success_rate": 0.9677,
+    "mean_cold_rate": 0.1223,
+    "total_cost_usd": 0.02739637,
+    "config_trace_hash": "a530157b63d17ca5",
+    "reward_trace_hash": "fe7fd6b5d3dc7b44"
+   },
+   "s1_static_min": {
+    "steps": 1,
+    "total_reward": -1.0,
+    "mean_latency_ms": 60000.0,
+    "mean_success_rate": 0.0,
+    "mean_cold_rate": 0.0,
+    "total_cost_usd": 0.00701121,
+    "config_trace_hash": "d0bca111f8628137",
+    "reward_trace_hash": "833bda9a3498c2f0"
+   },
+   "s1_greedy": {
+    "steps": 64,
+    "total_reward": -5.190001,
+    "mean_latency_ms": 1022.648,
+    "mean_success_rate": 1.0,
+    "mean_cold_rate": 0.0003,
+    "total_cost_usd": 0.01206609,
+    "config_trace_hash": "8f80f381891d1556",
+    "reward_trace_hash": "c3cc4160002aa4f7"
+   },
+   "s2_random": {
+    "steps": 1,
+    "total_reward": -1.0,
+    "mean_latency_ms": 900000.0,
+    "mean_success_rate": 0.0,
+    "mean_cold_rate": 0.0,
+    "total_cost_usd": 0.06563213,
+    "config_trace_hash": "06d033ece6645de5",
+    "reward_trace_hash": "833bda9a3498c2f0"
+   },
+   "s2_static_min": {
+    "steps": 1,
+    "total_reward": -1.0,
+    "mean_latency_ms": 60000.0,
+    "mean_success_rate": 0.0,
+    "mean_cold_rate": 0.0,
+    "total_cost_usd": 0.00438201,
+    "config_trace_hash": "d0bca111f8628137",
+    "reward_trace_hash": "833bda9a3498c2f0"
+   },
+   "s2_greedy": {
+    "steps": 64,
+    "total_reward": -5.305973,
+    "mean_latency_ms": 1038.62,
+    "mean_success_rate": 1.0,
+    "mean_cold_rate": 0.0004,
+    "total_cost_usd": 0.01220422,
+    "config_trace_hash": "8f80f381891d1556",
+    "reward_trace_hash": "71eb996b91abe33a"
+   }
+  },
+  "sebs_110_dynamic_html|decay": {
+   "s0_random": {
+    "steps": 3,
+    "total_reward": -2.582165,
+    "mean_latency_ms": 102460.419,
+    "mean_success_rate": 0.6667,
+    "mean_cold_rate": 0.0194,
+    "total_cost_usd": 0.03090153,
+    "config_trace_hash": "61a6577d47c6c445",
+    "reward_trace_hash": "f5ebe6ac2de51732"
+   },
+   "s0_static_min": {
+    "steps": 1,
+    "total_reward": -1.0,
+    "mean_latency_ms": 60000.0,
+    "mean_success_rate": 0.0,
+    "mean_cold_rate": 0.0,
+    "total_cost_usd": 0.00413161,
+    "config_trace_hash": "d0bca111f8628137",
+    "reward_trace_hash": "833bda9a3498c2f0"
+   },
+   "s0_greedy": {
+    "steps": 64,
+    "total_reward": -6.667163,
+    "mean_latency_ms": 1170.668,
+    "mean_success_rate": 1.0,
+    "mean_cold_rate": 0.0012,
+    "total_cost_usd": 0.01197423,
+    "config_trace_hash": "fa39b58c87cd6784",
+    "reward_trace_hash": "24950d547c2450f5"
+   },
+   "s1_random": {
+    "steps": 4,
+    "total_reward": -3.52541,
+    "mean_latency_ms": 21388.469,
+    "mean_success_rate": 0.75,
+    "mean_cold_rate": 0.0197,
+    "total_cost_usd": 0.01001643,
+    "config_trace_hash": "c7773281a5b777c2",
+    "reward_trace_hash": "cf254b80f3354c9c"
+   },
+   "s1_static_min": {
+    "steps": 1,
+    "total_reward": -1.0,
+    "mean_latency_ms": 60000.0,
+    "mean_success_rate": 0.0,
+    "mean_cold_rate": 0.0,
+    "total_cost_usd": 0.00626001,
+    "config_trace_hash": "d0bca111f8628137",
+    "reward_trace_hash": "833bda9a3498c2f0"
+   },
+   "s1_greedy": {
+    "steps": 64,
+    "total_reward": -6.973822,
+    "mean_latency_ms": 1100.287,
+    "mean_success_rate": 1.0,
+    "mean_cold_rate": 0.0008,
+    "total_cost_usd": 0.01116179,
+    "config_trace_hash": "fa39b58c87cd6784",
+    "reward_trace_hash": "76cecd3f0c9a2791"
+   },
+   "s2_random": {
+    "steps": 1,
+    "total_reward": -1.0,
+    "mean_latency_ms": 900000.0,
+    "mean_success_rate": 0.0,
+    "mean_cold_rate": 0.0,
+    "total_cost_usd": 0.06000652,
+    "config_trace_hash": "06d033ece6645de5",
+    "reward_trace_hash": "833bda9a3498c2f0"
+   },
+   "s2_static_min": {
+    "steps": 1,
+    "total_reward": -1.0,
+    "mean_latency_ms": 60000.0,
+    "mean_success_rate": 0.0,
+    "mean_cold_rate": 0.0,
+    "total_cost_usd": 0.00400641,
+    "config_trace_hash": "d0bca111f8628137",
+    "reward_trace_hash": "833bda9a3498c2f0"
+   },
+   "s2_greedy": {
+    "steps": 64,
+    "total_reward": -6.860541,
+    "mean_latency_ms": 983.176,
+    "mean_success_rate": 1.0,
+    "mean_cold_rate": 0.001,
+    "total_cost_usd": 0.00891448,
+    "config_trace_hash": "fa39b58c87cd6784",
+    "reward_trace_hash": "472c108ff77de9b9"
+   }
+  },
+  "sebs_110_dynamic_html|random": {
+   "s0_random": {
+    "steps": 3,
+    "total_reward": -1.173494,
+    "mean_latency_ms": 100121.252,
+    "mean_success_rate": 0.6667,
+    "mean_cold_rate": 0.0733,
+    "total_cost_usd": 0.0094205,
+    "config_trace_hash": "61a6577d47c6c445",
+    "reward_trace_hash": "3bb74d6a52a63719"
+   },
+   "s0_static_min": {
+    "steps": 2,
+    "total_reward": -1.011823,
+    "mean_latency_ms": 30031.731,
+    "mean_success_rate": 0.5,
+    "mean_cold_rate": 0.0714,
+    "total_cost_usd": 0.00162993,
+    "config_trace_hash": "ab395cb4c41927dc",
+    "reward_trace_hash": "5a9141bab49b9b51"
+   },
+   "s0_greedy": {
+    "steps": 64,
+    "total_reward": -4.711108,
+    "mean_latency_ms": 166.274,
+    "mean_success_rate": 1.0,
+    "mean_cold_rate": 0.0034,
+    "total_cost_usd": 0.00350784,
+    "config_trace_hash": "2bfbd483d410413a",
+    "reward_trace_hash": "b2ea9df6ccd7123a"
+   },
+   "s1_random": {
+    "steps": 14,
+    "total_reward": -3.593007,
+    "mean_latency_ms": 9370.375,
+    "mean_success_rate": 0.9286,
+    "mean_cold_rate": 0.0622,
+    "total_cost_usd": 0.00955188,
+    "config_trace_hash": "f5a7c85591e29da4",
+    "reward_trace_hash": "eb7085ea2260f6df"
+   },
+   "s1_static_min": {
+    "steps": 1,
+    "total_reward": -1.0,
+    "mean_latency_ms": 60000.0,
+    "mean_success_rate": 0.0,
+    "mean_cold_rate": 0.0,
+    "total_cost_usd": 0.0021284,
+    "config_trace_hash": "d0bca111f8628137",
+    "reward_trace_hash": "833bda9a3498c2f0"
+   },
+   "s1_greedy": {
+    "steps": 64,
+    "total_reward": -5.289338,
+    "mean_latency_ms": 219.296,
+    "mean_success_rate": 1.0,
+    "mean_cold_rate": 0.0009,
+    "total_cost_usd": 0.00549026,
+    "config_trace_hash": "e64dae240a0a3f74",
+    "reward_trace_hash": "10506614e0e611e3"
+   },
+   "s2_random": {
+    "steps": 8,
+    "total_reward": -3.282861,
+    "mean_latency_ms": 114454.499,
+    "mean_success_rate": 0.875,
+    "mean_cold_rate": 0.0405,
+    "total_cost_usd": 0.05101807,
+    "config_trace_hash": "6955118f8aa74ae5",
+    "reward_trace_hash": "94694405ac610473"
+   },
+   "s2_static_min": {
+    "steps": 2,
+    "total_reward": -1.061387,
+    "mean_latency_ms": 30030.481,
+    "mean_success_rate": 0.5,
+    "mean_cold_rate": 0.0217,
+    "total_cost_usd": 0.00476513,
+    "config_trace_hash": "ab395cb4c41927dc",
+    "reward_trace_hash": "735bf8a77aabb9dc"
+   },
+   "s2_greedy": {
+    "steps": 64,
+    "total_reward": -7.360937,
+    "mean_latency_ms": 295.543,
+    "mean_success_rate": 1.0,
+    "mean_cold_rate": 0.0019,
+    "total_cost_usd": 0.00788914,
+    "config_trace_hash": "4dae2bc7a6dadb1d",
+    "reward_trace_hash": "e28ddad3be058755"
+   }
+  }
+ },
+ "checks": {
+  "fb_face_detection|sine": {
+   "reproducible": true
+  },
+  "fb_face_detection|spike": {
+   "reproducible": true
+  },
+  "fb_face_detection|decay": {
+   "reproducible": true
+  },
+  "fb_face_detection|random": {
+   "reproducible": true
+  },
+  "fb_matmul|sine": {
+   "reproducible": true
+  },
+  "fb_matmul|spike": {
+   "reproducible": true
+  },
+  "fb_matmul|decay": {
+   "reproducible": true
+  },
+  "fb_matmul|random": {
+   "reproducible": true
+  },
+  "sebs_110_dynamic_html|sine": {
+   "reproducible": true
+  },
+  "sebs_110_dynamic_html|spike": {
+   "reproducible": true
+  },
+  "sebs_110_dynamic_html|decay": {
+   "reproducible": true
+  },
+  "sebs_110_dynamic_html|random": {
+   "reproducible": true
+  },
+  "all_passed": true
+ },
+ "smoke_standard": "仅跑通不判胜负（ENV_SPEC §7）"
+}

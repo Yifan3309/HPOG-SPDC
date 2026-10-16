@@ -104,7 +104,10 @@ def main():
             "ctx_sw": r1.ru_nvcsw - r0.ru_nvcsw + (r1.ru_nivcsw - r0.ru_nivcsw),
         }, out
 
+    warmup = max(1, int(os.environ.get("XFB_WARMUP", "2")))
     _dt0, _m0, out = once()     # warmup（含 onnx session / 模型加载）
+    for _ in range(warmup - 1):
+        once()
     ts, ms = [], []
     for _ in range(max(1, reps)):
         dt, mt, out = once()
@@ -113,7 +116,8 @@ def main():
     mt = {k: sorted(m[k] for m in ms)[len(ms) // 2] for k in ms[0]}
     body = out.get_body() if hasattr(out, "get_body") else out
     print(json.dumps({
-        "wall_ms": round(med, 3), "warmup_ms": round(_dt0, 1), "reps": reps,
+        "wall_ms": round(med, 3), "wall_all": [round(v, 3) for v in ts],
+        "warmup_ms": round(_dt0, 1), "reps": reps,
         "user_ms": round(mt["user_ms"], 3), "sys_ms": round(mt["sys_ms"], 3),
         "maxrss_kb": mt["maxrss_kb"], "ctx_sw": mt["ctx_sw"],
         "func": py, "sample": sample, "n_inputs": len(payloads),

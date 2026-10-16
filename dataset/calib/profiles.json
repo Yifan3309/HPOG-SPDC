@@ -1,0 +1,363 @@
+{
+ "version": "v1",
+ "generated_by": "code/faasenv/profiles.py",
+ "protocol_note": "单一口径：backend=docker(cpuset) only；native(taskset) 行不进契约",
+ "sources": {
+  "/home/fan/serverless_exp/results/raw/opsweep_native_run2.jsonl": "5a9e6f5a9118c911",
+  "/home/fan/serverless_exp/results/raw/opsweep_native_partial.jsonl": "9c6f64cfc502a2df",
+  "/home/fan/serverless_exp/results/raw/opsweep.jsonl": "a6a18809af61557f"
+ },
+ "functions": [
+  {
+   "name": "fb_face_detection",
+   "corpus": "functionbench",
+   "init_ms": 181.538,
+   "init_source": "measured",
+   "ops": [
+    {
+     "op": "1",
+     "n": 1.0,
+     "t1_ms": 5588.403,
+     "t2_ms": 2915.733,
+     "t4_ms": 1685.507,
+     "rss1_mb": 208.75,
+     "rss4_mb": 217.84,
+     "alpha_time": -0.009,
+     "alpha_mem": -0.001
+    },
+    {
+     "op": "2",
+     "n": 2.0,
+     "t1_ms": 5526.551,
+     "t2_ms": 2920.483,
+     "t4_ms": 1733.275,
+     "rss1_mb": 208.14,
+     "rss4_mb": 217.36,
+     "alpha_time": -0.009,
+     "alpha_mem": -0.001
+    },
+    {
+     "op": "3",
+     "n": 3.0,
+     "t1_ms": 5541.927,
+     "t2_ms": 2905.773,
+     "t4_ms": 1672.721,
+     "rss1_mb": 208.79,
+     "rss4_mb": 217.37,
+     "alpha_time": -0.009,
+     "alpha_mem": -0.001
+    },
+    {
+     "op": "4",
+     "n": 4.0,
+     "t1_ms": 5514.199,
+     "t2_ms": 2990.678,
+     "t4_ms": 1688.63,
+     "rss1_mb": 208.58,
+     "rss4_mb": 217.52,
+     "alpha_time": -0.009,
+     "alpha_mem": -0.001
+    }
+   ],
+   "backend": "docker-cpuset",
+   "sources": [
+    "opsweep.jsonl"
+   ],
+   "protocol": "cpuset+v1"
+  },
+  {
+   "name": "fb_matmul",
+   "corpus": "functionbench",
+   "init_ms": 139.469,
+   "init_source": "measured",
+   "ops": [
+    {
+     "op": "188",
+     "n": 188.0,
+     "t1_ms": 1.134,
+     "t2_ms": 0.916,
+     "t4_ms": 0.74,
+     "rss1_mb": 34.52,
+     "rss4_mb": 34.32,
+     "alpha_time": 2.772,
+     "alpha_mem": 0.706
+    },
+    {
+     "op": "375",
+     "n": 375.0,
+     "t1_ms": 6.693,
+     "t2_ms": 4.328,
+     "t4_ms": 3.271,
+     "rss1_mb": 37.35,
+     "rss4_mb": 37.61,
+     "alpha_time": 2.772,
+     "alpha_mem": 0.706
+    },
+    {
+     "op": "562",
+     "n": 562.0,
+     "t1_ms": 19.512,
+     "t2_ms": 12.02,
+     "t4_ms": 8.255,
+     "rss1_mb": 41.73,
+     "rss4_mb": 41.98,
+     "alpha_time": 2.772,
+     "alpha_mem": 0.706
+    },
+    {
+     "op": "750",
+     "n": 750.0,
+     "t1_ms": 43.109,
+     "t2_ms": 27.836,
+     "t4_ms": 17.533,
+     "rss1_mb": 47.57,
+     "rss4_mb": 47.75,
+     "alpha_time": 2.772,
+     "alpha_mem": 0.706
+    },
+    {
+     "op": "1125",
+     "n": 1125.0,
+     "t1_ms": 135.405,
+     "t2_ms": 75.858,
+     "t4_ms": 47.848,
+     "rss1_mb": 64.31,
+     "rss4_mb": 64.5,
+     "alpha_time": 2.772,
+     "alpha_mem": 0.706
+    },
+    {
+     "op": "1500",
+     "n": 1500.0,
+     "t1_ms": 310.567,
+     "t2_ms": 174.694,
+     "t4_ms": 109.776,
+     "rss1_mb": 87.2,
+     "rss4_mb": 87.87,
+     "alpha_time": 2.772,
+     "alpha_mem": 0.706
+    },
+    {
+     "op": "2250",
+     "n": 2250.0,
+     "t1_ms": 1021.193,
+     "t2_ms": 556.044,
+     "t4_ms": 329.668,
+     "rss1_mb": 152.34,
+     "rss4_mb": 152.84,
+     "alpha_time": 2.772,
+     "alpha_mem": 0.706
+    },
+    {
+     "op": "3000",
+     "n": 3000.0,
+     "t1_ms": 2383.067,
+     "t2_ms": 1379.943,
+     "t4_ms": 740.798,
+     "rss1_mb": 242.87,
+     "rss4_mb": 243.61,
+     "alpha_time": 2.772,
+     "alpha_mem": 0.706
+    }
+   ],
+   "backend": "docker-cpuset",
+   "sources": [
+    "opsweep.jsonl"
+   ],
+   "protocol": "cpuset+v1"
+  },
+  {
+   "name": "sebs_110_dynamic_html",
+   "corpus": "sebs",
+   "init_ms": 25.162,
+   "init_source": "measured",
+   "ops": [
+    {
+     "op": "37500",
+     "n": 37500.0,
+     "t1_ms": 14.967,
+     "t2_ms": 14.365,
+     "t4_ms": 14.442,
+     "rss1_mb": 26.97,
+     "rss4_mb": 26.94,
+     "alpha_time": 1.146,
+     "alpha_mem": 0.574
+    },
+    {
+     "op": "75000",
+     "n": 75000.0,
+     "t1_ms": 27.669,
+     "t2_ms": 27.903,
+     "t4_ms": 26.847,
+     "rss1_mb": 34.14,
+     "rss4_mb": 33.91,
+     "alpha_time": 1.146,
+     "alpha_mem": 0.574
+    },
+    {
+     "op": "112500",
+     "n": 112500.0,
+     "t1_ms": 78.051,
+     "t2_ms": 79.468,
+     "t4_ms": 81.346,
+     "rss1_mb": 64.76,
+     "rss4_mb": 64.55,
+     "alpha_time": 1.146,
+     "alpha_mem": 0.574
+    },
+    {
+     "op": "150000",
+     "n": 150000.0,
+     "t1_ms": 102.075,
+     "t2_ms": 103.091,
+     "t4_ms": 103.365,
+     "rss1_mb": 69.43,
+     "rss4_mb": 69.06,
+     "alpha_time": 1.146,
+     "alpha_mem": 0.574
+    },
+    {
+     "op": "225000",
+     "n": 225000.0,
+     "t1_ms": 141.635,
+     "t2_ms": 138.283,
+     "t4_ms": 144.99,
+     "rss1_mb": 78.53,
+     "rss4_mb": 78.3,
+     "alpha_time": 1.146,
+     "alpha_mem": 0.574
+    },
+    {
+     "op": "300000",
+     "n": 300000.0,
+     "t1_ms": 181.554,
+     "t2_ms": 177.46,
+     "t4_ms": 181.272,
+     "rss1_mb": 87.85,
+     "rss4_mb": 87.64,
+     "alpha_time": 1.146,
+     "alpha_mem": 0.574
+    },
+    {
+     "op": "450000",
+     "n": 450000.0,
+     "t1_ms": 261.95,
+     "t2_ms": 260.354,
+     "t4_ms": 269.89,
+     "rss1_mb": 106.28,
+     "rss4_mb": 106.05,
+     "alpha_time": 1.146,
+     "alpha_mem": 0.574
+    },
+    {
+     "op": "600000",
+     "n": 600000.0,
+     "t1_ms": 343.26,
+     "t2_ms": 350.445,
+     "t4_ms": 339.018,
+     "rss1_mb": 136.3,
+     "rss4_mb": 136.23,
+     "alpha_time": 1.146,
+     "alpha_mem": 0.574
+    }
+   ],
+   "backend": "docker-cpuset",
+   "sources": [
+    "opsweep.jsonl"
+   ],
+   "protocol": "cpuset+v1"
+  },
+  {
+   "name": "xfb_multimedia_resnet",
+   "corpus": "xfbench",
+   "init_ms": 173.467,
+   "init_source": "measured",
+   "ops": [
+    {
+     "op": "small",
+     "n": 64,
+     "t1_ms": 3033.581,
+     "t2_ms": 1492.342,
+     "t4_ms": 619.509,
+     "rss1_mb": 340.55,
+     "rss4_mb": 332.18,
+     "alpha_time": 1.0,
+     "alpha_mem": 1.0
+    },
+    {
+     "op": "medium",
+     "n": 512,
+     "t1_ms": 3186.133,
+     "t2_ms": 1555.886,
+     "t4_ms": 663.763,
+     "rss1_mb": 332.35,
+     "rss4_mb": 332.15,
+     "alpha_time": 1.0,
+     "alpha_mem": 1.0
+    },
+    {
+     "op": "large",
+     "n": 4096,
+     "t1_ms": 3197.375,
+     "t2_ms": 1495.398,
+     "t4_ms": 535.739,
+     "rss1_mb": 339.35,
+     "rss4_mb": 336.42,
+     "alpha_time": 1.0,
+     "alpha_mem": 1.0
+    }
+   ],
+   "backend": "docker-cpuset",
+   "sources": [
+    "opsweep.jsonl"
+   ],
+   "protocol": "cpuset+v1"
+  },
+  {
+   "name": "xfb_text_encrypt",
+   "corpus": "xfbench",
+   "init_ms": 1.401,
+   "init_source": "measured",
+   "ops": [
+    {
+     "op": "small",
+     "n": 64,
+     "t1_ms": 1167.529,
+     "t2_ms": 1140.378,
+     "t4_ms": 1151.535,
+     "rss1_mb": 11.32,
+     "rss4_mb": 11.11,
+     "alpha_time": 1.0,
+     "alpha_mem": 1.0
+    },
+    {
+     "op": "medium",
+     "n": 512,
+     "t1_ms": 4613.214,
+     "t2_ms": 4722.709,
+     "t4_ms": 4565.46,
+     "rss1_mb": 11.49,
+     "rss4_mb": 11.71,
+     "alpha_time": 1.0,
+     "alpha_mem": 1.0
+    },
+    {
+     "op": "large",
+     "n": 4096,
+     "t1_ms": 25437.408,
+     "t2_ms": 25543.029,
+     "t4_ms": 25575.559,
+     "rss1_mb": 17.31,
+     "rss4_mb": 17.27,
+     "alpha_time": 1.0,
+     "alpha_mem": 1.0
+    }
+   ],
+   "backend": "docker-cpuset",
+   "sources": [
+    "opsweep.jsonl"
+   ],
+   "protocol": "cpuset+v1"
+  }
+ ]
+}

@@ -11,3 +11,6 @@ code/realtime/variants/
 __pycache__/
 *.pyc
 dataset/reports/
+
+# 本地归档：历史测试物（不入库）
+archive/

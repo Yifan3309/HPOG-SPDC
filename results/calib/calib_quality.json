@@ -1,0 +1,206 @@
+{
+ "n_levels": 3,
+ "functions": {
+  "fb_face_detection": {
+   "ops": 4,
+   "n_lo": 1.0,
+   "n_hi": 4.0,
+   "noise_cv_median": 0.006708629564886399,
+   "noise_cv_max": 0.018100237295610277,
+   "noise_cv_worst": {
+    "op": "4",
+    "cv": 0.0181,
+    "low_sig": false
+   },
+   "noise_sem_median": 0.0038732290851806444,
+   "noise_sem_max": 0.010450176875016698,
+   "noise_sem_worst": {
+    "op": "4",
+    "sem": 0.0105,
+    "low_sig": false
+   },
+   "xsess_median": 0.07815719761873134,
+   "xsess_max": 0.07953504469030757,
+   "mono_viol": [],
+   "loo_median": 0.013190748615113383,
+   "loo_max": 0.03222016115618404,
+   "loo_worst": {
+    "op": "2",
+    "err": 0.0322
+   },
+   "env_median": 0.0,
+   "env_max": 1.5570963805865814e-16,
+   "n_hit_logdist": 0.0,
+   "alpha_used": -0.009,
+   "alpha_fit": -0.009,
+   "alpha_fit_r2": 0.7816,
+   "alpha_abs": 0.00040213072408431735
+  },
+  "fb_matmul": {
+   "ops": 8,
+   "n_lo": 188.0,
+   "n_hi": 3000.0,
+   "noise_cv_median": 0.04076343878200202,
+   "noise_cv_max": 0.15930965929659976,
+   "noise_cv_worst": {
+    "op": "375",
+    "cv": 0.1593,
+    "low_sig": false
+   },
+   "noise_sem_median": 0.023534782353883697,
+   "noise_sem_max": 0.09197747467939944,
+   "noise_sem_worst": {
+    "op": "375",
+    "sem": 0.092,
+    "low_sig": false
+   },
+   "xsess_median": 0.041594563060995994,
+   "xsess_max": 0.20895938630675817,
+   "mono_viol": [],
+   "loo_median": 0.01816252917864141,
+   "loo_max": 0.0715279493973287,
+   "loo_worst": {
+    "op": "1125",
+    "err": 0.0715
+   },
+   "env_median": 0.0,
+   "env_max": 1.6477033866125815e-16,
+   "n_hit_logdist": 0.0013315587097409585,
+   "alpha_used": 2.772,
+   "alpha_fit": 2.772,
+   "alpha_fit_r2": 0.9991,
+   "alpha_abs": 7.346261233998064e-05
+  },
+  "sebs_110_dynamic_html": {
+   "ops": 8,
+   "n_lo": 37500.0,
+   "n_hi": 600000.0,
+   "noise_cv_median": 0.015598865953129962,
+   "noise_cv_max": 0.04282611814308634,
+   "noise_cv_worst": {
+    "op": "450000",
+    "cv": 0.0428,
+    "low_sig": false
+   },
+   "noise_sem_median": 0.009006009457092472,
+   "noise_sem_max": 0.024725670838257614,
+   "noise_sem_worst": {
+    "op": "450000",
+    "sem": 0.0247,
+    "low_sig": false
+   },
+   "xsess_median": 0.07156389198929679,
+   "xsess_max": 0.12865241399954333,
+   "mono_viol": [],
+   "loo_median": 0.026052961851546694,
+   "loo_max": 0.6009439784174964,
+   "loo_worst": {
+    "op": "75000",
+    "err": 0.6009
+   },
+   "env_median": 0.0,
+   "env_max": 7.121093763881541e-16,
+   "n_hit_logdist": 5.551115123125785e-16,
+   "alpha_used": 1.146,
+   "alpha_fit": 1.146,
+   "alpha_fit_r2": 0.9679,
+   "alpha_abs": 0.0003593049687944383
+  },
+  "xfb_multimedia_resnet": {
+   "ops": 3,
+   "n_lo": 64,
+   "n_hi": 4096,
+   "noise_cv_median": 0.1003185273011398,
+   "noise_cv_max": 0.31085809043211676,
+   "noise_cv_worst": {
+    "op": "large",
+    "cv": 0.3109,
+    "low_sig": false
+   },
+   "noise_sem_median": 0.037916839304437074,
+   "noise_sem_max": 0.11749331433082971,
+   "noise_sem_worst": {
+    "op": "large",
+    "sem": 0.1175,
+    "low_sig": false
+   },
+   "xsess_median": 0.06660366023015173,
+   "xsess_max": 0.1195461090706221,
+   "mono_viol": [],
+   "loo_median": null,
+   "loo_max": null,
+   "loo_worst": null,
+   "env_median": 0.0,
+   "env_max": 3.670223926419665e-16,
+   "n_hit_logdist": 9.992007221626415e-16,
+   "alpha_used": 1.0,
+   "alpha_fit": null
+  },
+  "xfb_text_encrypt": {
+   "ops": 3,
+   "n_lo": 64,
+   "n_hi": 4096,
+   "noise_cv_median": 0.0038978080173513365,
+   "noise_cv_max": 0.009066778118661722,
+   "noise_cv_worst": {
+    "op": "large",
+    "cv": 0.0091,
+    "low_sig": false
+   },
+   "noise_sem_median": 0.0022504005080672754,
+   "noise_sem_max": 0.005234706787491954,
+   "noise_sem_worst": {
+    "op": "large",
+    "sem": 0.0052,
+    "low_sig": false
+   },
+   "xsess_median": 0.07082386515309248,
+   "xsess_max": 0.13561628534435421,
+   "mono_viol": [],
+   "loo_median": null,
+   "loo_max": null,
+   "loo_worst": null,
+   "env_median": 0.0,
+   "env_max": 3.9876896159559736e-16,
+   "n_hit_logdist": 9.992007221626415e-16,
+   "alpha_used": 1.0,
+   "alpha_fit": null
+  }
+ },
+ "findings": [
+  "[诊断] n轴 LOO 离群 sebs_110_dynamic_html/75000 = 53.3%（若 env 命中实测点则不生效）",
+  "[诊断] n轴 LOO 离群 sebs_110_dynamic_html/75000 = 60.1%（若 env 命中实测点则不生效）"
+ ],
+ "completeness": [
+  {
+   "name": "fb_face_detection",
+   "pass": true,
+   "detail": "init=measured backend=docker-cpuset t2=✓ rss=✓"
+  },
+  {
+   "name": "fb_matmul",
+   "pass": true,
+   "detail": "init=measured backend=docker-cpuset t2=✓ rss=✓"
+  },
+  {
+   "name": "sebs_110_dynamic_html",
+   "pass": true,
+   "detail": "init=measured backend=docker-cpuset t2=✓ rss=✓"
+  },
+  {
+   "name": "xfb_multimedia_resnet",
+   "pass": true,
+   "detail": "init=measured backend=docker-cpuset t2=✓ rss=✓"
+  },
+  {
+   "name": "xfb_text_encrypt",
+   "pass": true,
+   "detail": "init=measured backend=docker-cpuset t2=✓ rss=✓"
+  }
+ ],
+ "summary": {
+  "fail": 0,
+  "warn": 1,
+  "mono_viol": 0
+ }
+}

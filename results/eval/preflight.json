@@ -1,0 +1,36 @@
+{
+ "items": [
+  {
+   "name": "A. \u6807\u5b9a\u5951\u7ea6",
+   "status": "PASS",
+   "detail": "5 \u51fd\u6570\uff1b\u22652 ops \u2713\uff1bdocker-cpuset \u2713\uff1binit \u5168\u5b9e\u6d4b \u2713"
+  },
+  {
+   "name": "B. \u6807\u5b9a\u8d28\u91cf",
+   "status": "PASS",
+   "detail": "fail=0 warn=1 mono_viol=0"
+  },
+  {
+   "name": "C. mem \u8f74\u6821\u9a8c",
+   "status": "PASS",
+   "detail": "all_pass=True\uff1bconfounded(BLAS)=['np_matmul']"
+  },
+  {
+   "name": "D. \u73af\u5883\u81ea\u68c0",
+   "status": "PASS",
+   "detail": "obs_dim=26 n_actions=48\uff1b5 \u51fd\u6570\u00d716\u6b65\u53ef\u590d\u73b0\uff1bt(1)\u2265t(4)\uff1bc_eff \u53e3\u5f84\u2713"
+  },
+  {
+   "name": "E. PPO \u8fd0\u884c\u4f9d\u8d56",
+   "status": "WARN",
+   "detail": "\u5f53\u524d\u89e3\u91ca\u5668\u7f3a {'stable_baselines3', 'gymnasium', 'torch'}\uff1bPPO \u8bf7\u7528 /home/fan/miniconda3/envs/mamba/bin/python\uff1bgym_adapter.py/ppo_policy.py \u5c1a\u672a\u5b9e\u73b0\uff08gate \u9700\u5148\u8865\uff09"
+  },
+  {
+   "name": "F. \u5192\u70df\u62a5\u544a",
+   "status": "PASS",
+   "detail": "/home/fan/serverless_exp/results/smoke/smoke_report.json all_passed=True"
+  }
+ ],
+ "n_fail": 0,
+ "ready": true
+}

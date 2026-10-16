@@ -2,7 +2,7 @@
 
 > **当前论文与实验的单一工作文件夹。**
 > 方向、标题、gate、重构边界和课程约束见
-> [`RESEARCH_DIRECTION.md`](RESEARCH_DIRECTION.md)。
+> [`RESEARCH_DIRECTION.md`](RESEARCH_DIRECTION.md)；题目与主题提炼见 [`TOPIC.md`](TOPIC.md)。
 
 Serverless 函数的**资源画像数据集与测量工具链**：用源码静态特征预测函数的资源需求形态，
 并给出可复现的测量协议、数据集与验证套件。
@@ -31,6 +31,7 @@ make image      # 构建测量镜像
 make retest     # test-retest 多轮测量（默认 3 轮）
 make dataset    # 构建数据集制品
 make validate   # 三层验证
+make smoke      # 仿真环境冒烟（docs/ENV_SPEC.md：仅跑通不判胜负）
 ```
 
 只想先看看有什么：

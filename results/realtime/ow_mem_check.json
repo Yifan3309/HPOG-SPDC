@@ -1,0 +1,311 @@
+{
+ "share_mb_per_core": 512,
+ "baseline_mem": 512,
+ "tol": 0.3,
+ "mono_tol": 0.15,
+ "throttle_min": 1.3,
+ "note": "sub-core=CFS quota \u6b21\u7ebf\u6027\uff1bc_eff\u22651 \u6838\u5fc3\u7f29\u653e\u53d7 BLAS \u7ebf\u7a0b\u6df7\u6dc6",
+ "probes": [
+  {
+   "probe": "np_einsum",
+   "n": 700,
+   "timeout_sec": 60,
+   "baseline_mem": 512,
+   "kind": "single",
+   "monotonic": true,
+   "speedup_1024": 1.046,
+   "throttle_low": 2.299,
+   "rows": [
+    {
+     "mem_mb": 128,
+     "core_pred": 0.25,
+     "t_median_ms": 157.5,
+     "core_implied": 0.435,
+     "rel_err": 0.7397,
+     "strict": false
+    },
+    {
+     "mem_mb": 256,
+     "core_pred": 0.5,
+     "t_median_ms": 67.5,
+     "core_implied": 1.015,
+     "rel_err": 1.0296,
+     "strict": false
+    },
+    {
+     "mem_mb": 512,
+     "core_pred": 1.0,
+     "t_median_ms": 68.5,
+     "core_implied": 1.0,
+     "rel_err": 0.0,
+     "strict": true
+    },
+    {
+     "mem_mb": 1024,
+     "core_pred": 2.0,
+     "t_median_ms": 65.5,
+     "core_implied": 1.046,
+     "rel_err": 0.4771,
+     "strict": true
+    }
+   ],
+   "max_abs_rel_err_strict": 0.0,
+   "subcore_factor": {
+    "128": 0.575,
+    "256": 0.493
+   },
+   "pass_": true
+  },
+  {
+   "probe": "np_einsum",
+   "n": 700,
+   "timeout_sec": 300,
+   "baseline_mem": 512,
+   "kind": "single",
+   "monotonic": true,
+   "speedup_1024": 1.117,
+   "throttle_low": 2.497,
+   "rows": [
+    {
+     "mem_mb": 128,
+     "core_pred": 0.25,
+     "t_median_ms": 178.5,
+     "core_implied": 0.401,
+     "rel_err": 0.6022,
+     "strict": false
+    },
+    {
+     "mem_mb": 256,
+     "core_pred": 0.5,
+     "t_median_ms": 76.5,
+     "core_implied": 0.935,
+     "rel_err": 0.8693,
+     "strict": false
+    },
+    {
+     "mem_mb": 512,
+     "core_pred": 1.0,
+     "t_median_ms": 71.5,
+     "core_implied": 1.0,
+     "rel_err": 0.0,
+     "strict": true
+    },
+    {
+     "mem_mb": 1024,
+     "core_pred": 2.0,
+     "t_median_ms": 64.0,
+     "core_implied": 1.117,
+     "rel_err": 0.4414,
+     "strict": true
+    }
+   ],
+   "max_abs_rel_err_strict": 0.0,
+   "subcore_factor": {
+    "128": 0.624,
+    "256": 0.535
+   },
+   "pass_": true
+  },
+  {
+   "probe": "np_matmul",
+   "n": 700,
+   "timeout_sec": 60,
+   "baseline_mem": 512,
+   "kind": "confounded",
+   "monotonic": true,
+   "speedup_1024": 7.158,
+   "throttle_low": 4.128,
+   "rows": [
+    {
+     "mem_mb": 128,
+     "core_pred": 0.25,
+     "t_median_ms": 4491.5,
+     "core_implied": 0.242,
+     "rel_err": 0.0311,
+     "strict": false
+    },
+    {
+     "mem_mb": 256,
+     "core_pred": 0.5,
+     "t_median_ms": 1666.5,
+     "core_implied": 0.653,
+     "rel_err": 0.3057,
+     "strict": false
+    },
+    {
+     "mem_mb": 512,
+     "core_pred": 1.0,
+     "t_median_ms": 1088.0,
+     "core_implied": 1.0,
+     "rel_err": 0.0,
+     "strict": true
+    },
+    {
+     "mem_mb": 1024,
+     "core_pred": 2.0,
+     "t_median_ms": 152.0,
+     "core_implied": 7.158,
+     "rel_err": 2.5789,
+     "strict": true
+    }
+   ],
+   "max_abs_rel_err_strict": 0.0,
+   "subcore_factor": {
+    "128": 1.032,
+    "256": 0.766
+   },
+   "pass_": null
+  },
+  {
+   "probe": "np_matmul",
+   "n": 700,
+   "timeout_sec": 300,
+   "baseline_mem": 512,
+   "kind": "confounded",
+   "monotonic": true,
+   "speedup_1024": 4.968,
+   "throttle_low": 3.794,
+   "rows": [
+    {
+     "mem_mb": 128,
+     "core_pred": 0.25,
+     "t_median_ms": 4137.0,
+     "core_implied": 0.264,
+     "rel_err": 0.0544,
+     "strict": false
+    },
+    {
+     "mem_mb": 256,
+     "core_pred": 0.5,
+     "t_median_ms": 1642.0,
+     "core_implied": 0.664,
+     "rel_err": 0.3283,
+     "strict": false
+    },
+    {
+     "mem_mb": 512,
+     "core_pred": 1.0,
+     "t_median_ms": 1090.5,
+     "core_implied": 1.0,
+     "rel_err": 0.0,
+     "strict": true
+    },
+    {
+     "mem_mb": 1024,
+     "core_pred": 2.0,
+     "t_median_ms": 219.5,
+     "core_implied": 4.968,
+     "rel_err": 1.4841,
+     "strict": true
+    }
+   ],
+   "max_abs_rel_err_strict": 0.0,
+   "subcore_factor": {
+    "128": 0.948,
+    "256": 0.753
+   },
+   "pass_": null
+  },
+  {
+   "probe": "py_loop",
+   "n": 2000,
+   "timeout_sec": 60,
+   "baseline_mem": 512,
+   "kind": "single",
+   "monotonic": true,
+   "speedup_1024": 0.996,
+   "throttle_low": 2.774,
+   "rows": [
+    {
+     "mem_mb": 128,
+     "core_pred": 0.25,
+     "t_median_ms": 326.0,
+     "core_implied": 0.36,
+     "rel_err": 0.4417,
+     "strict": false
+    },
+    {
+     "mem_mb": 256,
+     "core_pred": 0.5,
+     "t_median_ms": 168.5,
+     "core_implied": 0.697,
+     "rel_err": 0.3947,
+     "strict": false
+    },
+    {
+     "mem_mb": 512,
+     "core_pred": 1.0,
+     "t_median_ms": 117.5,
+     "core_implied": 1.0,
+     "rel_err": 0.0,
+     "strict": true
+    },
+    {
+     "mem_mb": 1024,
+     "core_pred": 2.0,
+     "t_median_ms": 118.0,
+     "core_implied": 0.996,
+     "rel_err": 0.5021,
+     "strict": true
+    }
+   ],
+   "max_abs_rel_err_strict": 0.0,
+   "subcore_factor": {
+    "128": 0.694,
+    "256": 0.717
+   },
+   "pass_": true
+  },
+  {
+   "probe": "py_loop",
+   "n": 2000,
+   "timeout_sec": 300,
+   "baseline_mem": 512,
+   "kind": "single",
+   "monotonic": true,
+   "speedup_1024": 0.951,
+   "throttle_low": 3.296,
+   "rows": [
+    {
+     "mem_mb": 128,
+     "core_pred": 0.25,
+     "t_median_ms": 384.0,
+     "core_implied": 0.303,
+     "rel_err": 0.2135,
+     "strict": false
+    },
+    {
+     "mem_mb": 256,
+     "core_pred": 0.5,
+     "t_median_ms": 174.5,
+     "core_implied": 0.668,
+     "rel_err": 0.3352,
+     "strict": false
+    },
+    {
+     "mem_mb": 512,
+     "core_pred": 1.0,
+     "t_median_ms": 116.5,
+     "core_implied": 1.0,
+     "rel_err": 0.0,
+     "strict": true
+    },
+    {
+     "mem_mb": 1024,
+     "core_pred": 2.0,
+     "t_median_ms": 122.5,
+     "core_implied": 0.951,
+     "rel_err": 0.5245,
+     "strict": true
+    }
+   ],
+   "max_abs_rel_err_strict": 0.0,
+   "subcore_factor": {
+    "128": 0.824,
+    "256": 0.749
+   },
+   "pass_": true
+  }
+ ],
+ "all_pass": true
+}

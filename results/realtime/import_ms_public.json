@@ -1,0 +1,77 @@
+[
+ {
+  "name": "xfb_multimedia_resnet",
+  "corpus": "xfbench",
+  "import_ms": 173.467,
+  "import_ms_all": [
+   189.721,
+   154.997,
+   157.778,
+   173.467,
+   184.794
+  ],
+  "rss_mb": 56.0,
+  "backend": "docker",
+  "reps": 5
+ },
+ {
+  "name": "xfb_text_encrypt",
+  "corpus": "xfbench",
+  "import_ms": 1.401,
+  "import_ms_all": [
+   1.363,
+   1.401,
+   1.437,
+   1.333,
+   1.446
+  ],
+  "rss_mb": 10.06,
+  "backend": "docker",
+  "reps": 5
+ },
+ {
+  "name": "fb_matmul",
+  "corpus": "functionbench",
+  "import_ms": 139.469,
+  "import_ms_all": [
+   154.038,
+   133.806,
+   139.469,
+   142.748,
+   126.064
+  ],
+  "rss_mb": 33.25,
+  "backend": "docker",
+  "reps": 5
+ },
+ {
+  "name": "fb_face_detection",
+  "corpus": "functionbench",
+  "import_ms": 181.538,
+  "import_ms_all": [
+   228.503,
+   181.538,
+   164.118,
+   186.74,
+   178.543
+  ],
+  "rss_mb": 64.82,
+  "backend": "docker",
+  "reps": 5
+ },
+ {
+  "name": "sebs_110_dynamic_html",
+  "corpus": "sebs",
+  "import_ms": 25.162,
+  "import_ms_all": [
+   27.506,
+   25.696,
+   25.149,
+   25.162,
+   24.781
+  ],
+  "rss_mb": 19.91,
+  "backend": "docker",
+  "reps": 5
+ }
+]

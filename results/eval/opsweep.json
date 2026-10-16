@@ -37,21 +37,26 @@
   {
    "name": "fb_face_detection",
    "corpus": "functionbench",
-   "n_ops": 3,
+   "n_ops": 4,
    "ops": [
     {
      "op": 1,
-     "multi": 3.523,
+     "multi": 3.316,
      "label": true
     },
     {
      "op": 2,
-     "multi": 3.51,
+     "multi": 3.189,
+     "label": true
+    },
+    {
+     "op": 3,
+     "multi": 3.313,
      "label": true
     },
     {
      "op": 4,
-     "multi": 3.445,
+     "multi": 3.265,
      "label": true
     }
    ],
@@ -149,31 +154,46 @@
   {
    "name": "fb_matmul",
    "corpus": "functionbench",
-   "n_ops": 5,
+   "n_ops": 8,
    "ops": [
     {
      "op": 188,
-     "multi": 1.791,
+     "multi": 1.534,
      "label": true
     },
     {
      "op": 375,
-     "multi": 1.993,
+     "multi": 2.046,
+     "label": true
+    },
+    {
+     "op": 562,
+     "multi": 2.364,
      "label": true
     },
     {
      "op": 750,
-     "multi": 2.613,
+     "multi": 2.459,
+     "label": true
+    },
+    {
+     "op": 1125,
+     "multi": 2.83,
      "label": true
     },
     {
      "op": 1500,
-     "multi": 3.097,
+     "multi": 2.829,
+     "label": true
+    },
+    {
+     "op": 2250,
+     "multi": 3.098,
      "label": true
     },
     {
      "op": 3000,
-     "multi": 3.393,
+     "multi": 3.217,
      "label": true
     }
    ],
@@ -304,31 +324,46 @@
   {
    "name": "sebs_110_dynamic_html",
    "corpus": "sebs",
-   "n_ops": 5,
+   "n_ops": 8,
    "ops": [
     {
      "op": 37500,
-     "multi": 0.929,
+     "multi": 1.036,
      "label": false
     },
     {
      "op": 75000,
-     "multi": 0.993,
+     "multi": 1.031,
+     "label": false
+    },
+    {
+     "op": 112500,
+     "multi": 0.959,
      "label": false
     },
     {
      "op": 150000,
-     "multi": 1.038,
+     "multi": 0.988,
+     "label": false
+    },
+    {
+     "op": 225000,
+     "multi": 0.977,
      "label": false
     },
     {
      "op": 300000,
-     "multi": 0.976,
+     "multi": 1.002,
+     "label": false
+    },
+    {
+     "op": 450000,
+     "multi": 0.971,
      "label": false
     },
     {
      "op": 600000,
-     "multi": 1.03,
+     "multi": 1.013,
      "label": false
     }
    ],
@@ -1000,17 +1035,17 @@
    "ops": [
     {
      "op": "large",
-     "multi": 3.55,
+     "multi": 5.968,
      "label": true
     },
     {
      "op": "medium",
-     "multi": 5.364,
+     "multi": 4.8,
      "label": true
     },
     {
      "op": "small",
-     "multi": 5.615,
+     "multi": 4.897,
      "label": true
     }
    ],
@@ -1092,17 +1127,17 @@
    "ops": [
     {
      "op": "large",
-     "multi": 0.992,
+     "multi": 0.995,
      "label": false
     },
     {
      "op": "medium",
-     "multi": 0.985,
+     "multi": 1.01,
      "label": false
     },
     {
      "op": "small",
-     "multi": 1.031,
+     "multi": 1.014,
      "label": false
     }
    ],

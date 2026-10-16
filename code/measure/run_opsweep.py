@@ -41,7 +41,7 @@ from targets import all_targets                # noqa: E402
 import run_all as RA                           # noqa: E402  (复用 measure / write_event)
 
 TH = 1.3                                       # core 判据，与数据集一致
-MULTS = (0.125, 0.25, 0.5, 1.0, 2.0)           # res 类：围绕既定 n 的几何梯度
+MULTS = (0.125, 0.25, 0.375, 0.5, 0.75, 1.0, 1.5, 2.0)  # res 类：围绕既定 n 的几何梯度（加密）
 BUCKETS = ("small", "medium", "large")         # xfb 类：输入档即工作点
 MIN_POINTS = 3
 
@@ -91,7 +91,7 @@ def _median(xs):
 
 
 def measure_point(t, kind, val, reps, session, reps_res=3):
-    """一个工作点：分别在 cpuset=1 / 0-3 下测，返回 multi 与标签。
+    """一个工作点：分别在 cpuset=1 / 0-1 / 0-3 下测，返回 multi 与标签。
 
     res 类（functionbench / sebs / probe）的 driver **一次只跑一遍**，脚本在此
     **重复 reps_res 次取中位数**（降低噪声——翻转率最怕噪声）。
@@ -101,18 +101,29 @@ def measure_point(t, kind, val, reps, session, reps_res=3):
     evfile = None
     if t.kind == "sebs":
         evfile = RA.write_event(t)
-    runs = {1: [], 4: []}
+    runs = {1: [], 2: [], 4: []}
     n_rep = reps_res if t.kind == "res" else 1
-    for cpus in (1, 4):
+    for cpus in (1, 2, 4):                 # t2 档：仿真 surrogate 需要 3 点核曲线
         for _ in range(n_rep):
             runs[cpus].append(RA.measure(t, cpus, reps, session, evfile))
-    wall = {c: [float(x.get("wall_ms", 0.0)) for x in runs[c]] for c in (1, 4)}
-    rss = {c: max(float(x.get("maxrss_kb", 0)) for x in runs[c]) for c in (1, 4)}
-    t1, t4 = _median(wall[1]), _median(wall[4])       # 与 dataset/build.py 口径一致
+
+    if t.kind == "res":                    # 首样本=冷容器（页缓存/频率爬坡）→ 作 warmup 丢弃
+        for cpus in (1, 2, 4):
+            if len(runs[cpus]) > 1:
+                runs[cpus] = runs[cpus][1:]
+
+    def _walls(x):
+        """xfb 类 adapter 会返回逐 rep 列表 wall_all；res 类只返回中位 wall_ms。"""
+        ws = x.get("wall_all")
+        return [float(v) for v in ws] if ws else [float(x.get("wall_ms", 0.0))]
+
+    wall = {c: [w for x in runs[c] for w in _walls(x)] for c in (1, 2, 4)}
+    rss = {c: max(float(x.get("maxrss_kb", 0)) for x in runs[c]) for c in (1, 2, 4)}
+    t1, t2, t4 = _median(wall[1]), _median(wall[2]), _median(wall[4])
     multi = (t1 / t4) if t4 else None
     return dict(
         name=t.name, corpus=t.corpus, op_kind=kind, op=val,
-        t1_ms=t1, t4_ms=t4, multi=multi,
+        t1_ms=t1, t2_ms=t2, t4_ms=t4, multi=multi,
         t1_all=[round(v, 2) for v in wall[1]], t4_all=[round(v, 2) for v in wall[4]],
         rss1_mb=round(rss[1] / 1024, 2), rss4_mb=round(rss[4] / 1024, 2),
         label_core=(multi is not None and multi >= TH),
@@ -219,8 +230,8 @@ def main():
     ap.add_argument("--limit", type=int, default=None, help="只跑前 N 个目标（冒烟）")
     ap.add_argument("--session", type=int, default=int(os.environ.get("SESSION", "1")))
     ap.add_argument("--force", action="store_true")
-    ap.add_argument("--reps-res", type=int, default=int(os.environ.get("REPS_RES", "3")),
-                    help="res 类每个配置重复几次取中位（默认 3；xfb 类不受影响）")
+    ap.add_argument("--reps-res", type=int, default=int(os.environ.get("REPS_RES", "4")),
+                    help="res 类每个配置重复几次（首个冷容器样本丢弃，默认 4→3 有效；xfb 类不受影响）")
     a = ap.parse_args()
     if a.selftest:
         return selftest()
@@ -249,7 +260,7 @@ def main():
         print("⚠️  后端不是 docker：主机 python 缺 igraph/onnxruntime/pyaes/chameleon/boto3 等，"
               "会丢 ~13 个公共目标（fb_chameleon/fb_pyaes/sebs_*/xfb_multimedia_* 等）。")
         print("    除非你明确知道自己在做什么，请用默认的 docker 后端（不要设 BACKEND）。")
-    print(f"目标={len(ts)} 函数  测量点={n_pts}（每点 2 个配置）  已完成={len(done)}")
+    print(f"目标={len(ts)} 函数  测量点={n_pts}（每点 3 个核档 1/2/4）  已完成={len(done)}")
     print(f"{'name':30s} {'op':>10s} {'t1_ms':>10s} {'t4_ms':>10s} {'multi':>7s} {'label':>6s}")
 
     os.makedirs(os.path.dirname(OUT_RAW), exist_ok=True)

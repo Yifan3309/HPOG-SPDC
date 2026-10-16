@@ -2,7 +2,7 @@
 
 为什么要真机标定
     CALO 的 `service_model.py` 是**标定驱动**的仿真器；它的标定表来自**它自己的平台**。
-    换平台/换档位/换 memory→CPU 耦合（已 patch: cpuLimit = mem/256）后，
+    换平台/换档位/换 memory→CPU 耦合（已 patch: cpuLimit = mem/512，对齐 env）后，
     **必须重标定**，否则仿真器的冷/热/突发三个分量都不是我们的。
 
 产出（列名与 CALO 完全一致，可直接覆盖 artifacts/calibration/x64/）

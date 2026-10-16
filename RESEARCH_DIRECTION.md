@@ -13,7 +13,18 @@
 
 1. **不做 placement / fusion / composition / migration。** 时间不足，且现有 CALO 环境不支持。
 2. **任务范围收缩为 Single-function resource provisioning。**
-   动作空间是 memory / architecture / timeout，而不是节点放置或工作流融合。
+   动作空间是 core / memory / timeout，而不是节点放置或工作流融合。
+   **动作空间定稿（2026-10-15）**：`core{1,2,4} × mem{128,256,512,1024}MB × timeout{60,120,300,900}s = 48 档`，
+   与 CALO 的 full_48 同规模同结构（他们 48 = mem×arch×timeout），reward 与
+   switch_penalty=0.05 / adaptation_penalty=0.05 全对齐。
+   依据：核数轴是我们唯一有 cpuset 实测曲线的轴（公开层 53 函数逐工作点 t1/t4/rss）；
+   mem 轴语义 = CPU 份额映射 + OOM 风险（rss(n) vs mem）；timeout 轴与 n 经 alpha
+   缩放交互产生歧义性，且无需补测（仅成功判定 + 计费截断）。
+   arch 轴（x64/arm64）不做（无标定数据）；concurrency 不做动作轴（由 core 派生）。
+9. **标定服从设计，不反过来。** 仿真器只依赖 `dataset/calib/profiles.json`
+   （标定契约，schema 见 `docs/ENV_SPEC.md`）；现有测量只作 v1 填充。
+   mem 轴 / 公开层 init / 更细 n 档的缺口走**补测**（按 PROTOCOL.md 口径重跑），
+   禁止为迁就旧标定的缺口修改动作空间、状态设计或 gate 矩阵。
 3. **CALO 降级为参考实现与低层 backend。**
    不再继续 patch CALO 原文件；CALO 的标定、service surrogate、PPO 与 baseline 只作为借鉴来源。
 4. **在 `serverless_exp` 内完成最小重构。**
@@ -183,5 +194,7 @@ state = [static_hotpath, dynamic_dataflow, operating_point_n, load, history]
 - 数据与测量协议：`README.md`
 - 静态特征：`code/hpog/`、`code/features.py`
 - 真机标定：`code/realtime/`
+- 仿真环境 / 冒烟 / PPO 预备检查：`code/faasenv/`、`make smoke`、`make preflight`
+- 未来真机验证栈（microk8s+OpenFaaS cpuset 口径）：见 `dataset/calib/RECALIB_PLAN.md` “未来扩展”
 - 旧论文工作区（历史稿，不是主工作区）：`~/serverless_paper_workspace/`
 - CALO 参考实现（只参考，不再打补丁）：`~/serverless/corpora/calo/`
