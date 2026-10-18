@@ -5,9 +5,10 @@
 
 ## 1. 一句话定位
 
-在真实 OpenWhisk 标定驱动的 FaaS 仿真中，研究 **operating point 变化**下，
-联合建模 **静态 hot-path structure** 与 **动态 data-flow profile** 的 DRL 方法，
-是否能改善单函数细粒度 **resource provisioning**。
+在真实 OpenWhisk 标定驱动的 FaaS 仿真 + 真机中，研究 **operating point 变化**下，
+以 **HPOG（Hot-Path Operation Graph）静态表征**为第一层贡献的
+**SPDC（Static-Prior + Dynamic-Correction）** 方法，是否能在**训练-free**前提下
+改善单函数细粒度 **resource provisioning**；DRL（PPO）作为端到端对照，而非方法本体。
 
 ## 2. 已冻结的方向决策
 
@@ -69,11 +70,19 @@
 state = [static_hotpath, dynamic_dataflow, operating_point_n, load, history]
 ```
 
-### Method
+### Method（定稿：HPOG-SPDC，三层贡献）
 
-- 主方法：PPO / DRL
-- 可选扩展：Graph RL；只有在结构确实带来独立增益时才使用
-- 明确区分 baseline 与 ablation
+- **C1 表征 HPOG**：源码 → AST → 热路径操作图 → 31 维
+  （scalar 3 + ops 16 + scale 5 + inter 7；删 `libs`）。零探测、决策时可见、无答案泄漏。
+  证据：`ablation_hpog_steps.json`（LR 0.857 vs 仅 AST 形状 0.438，Δ 显著）；
+  `prior_order 0.535 > n_order 0.511`（HPOG 改善候选排序）。
+- **C2 静态先验**：RF on `HPOG + log n` → `log t1 / multi / rss` + 逐树方差；
+  LOO：179 函数 `core_acc .832 / mem_acc .816`；14 函数 `MAE_log t1 1.70`（弱，如实报告）。
+- **C3 动态修正**：`ρ_env / ρ_cfg` 在线残差 + CUSUM 触发 + 预算内探测；
+  `SPDC-History`（0 探测）与 `SPDC-Probe`（触发探测）两个变体。
+- **边界**：PPO 消融 `static_only ≈ n_only`、`static_n` 更差 →
+  HPOG 作为**显式先验**有效，塞进高维 RL state 训练不稳；论文主张限定为"表征 + 先验 + 修正"。
+- **DRL / BO / rule 均为对照**，不作为方法本体。
 
 ## 5. 实验 gate（失败则收缩标题）
 
@@ -97,7 +106,8 @@ state = [static_hotpath, dynamic_dataflow, operating_point_n, load, history]
 - Provider Default
 - Random
 - Greedy
-- Online Bayesian Optimization
+- Online Bayesian Optimization（已实现：`code/policies/bo_policy.py`，GP-EI，输入仅 (n,lam)，
+  每步探测预算 B，探测成本计入 reward；`env.probe()`）
 - HPOG one-line operator rule
 - Oracle（小动作空间穷举）
 
@@ -182,19 +192,84 @@ state = [static_hotpath, dynamic_dataflow, operating_point_n, load, history]
 
 ## 11. 下一里程碑
 
+- [x] 重构 gate 为 Try-1（48 维 state、HPOG static、reward v1.1、多基线）。
+- [x] **M1 噪声模型**（按真机标定）：`code/faasenv/noise.py`（`D_env` 分段突变 / `d_cfg` / `ε_req`），
+      `env.py` 注入 + snapshot/restore 覆盖噪声态；`--noise {none,median,worst}`（默认 median）；
+      `docs/ENV_SPEC.md §3.1`；`make smoke` 12/12。验证：同 seed 可复现、mode 单调、probe 复原精确。
+- [x] **M2 学习式静态先验**：`code/faasenv/static_prior.py`（RF，HPOG+n→log t1/multi/rss，逐树方差）；
+      LOO（class 179 函数：core_acc .832 / mem_acc .816；time 14 函数：MAE_log t1 1.70≈弱）；
+      `policies/prior_policy.py` + gate 基线 `prior_only`（零探测）。诊断：`results/eval/{static_prior.json, gate_try1.json::prior}`。
+      **结论：仅静态先验弱**（gate reward 0.214 < provider_default 0.286 < random 0.523；mem 低估致 OOM）→ 支撑"须在线探测"。
+- [x] **M3 rule_probe + 预算曲线**：`policies/rule_probe.py`（先验候选→优先向上探 mem→`env.probe` 取优）；
+      `run_gate --rule-budget/--probe-curve/--curve-budgets`。
+      完整 5 函数 × 4 pattern × 3 seed（noise=median）：见下方 M4 后的修正表（BO 已修正为跨步有状态）。
+- [x] **M4 rl_probe（ours）**：`code/faasenv/probe_adapter.py`（动作=探测预算 k，配置=先验候选前 k 个实测取优；
+      观测=48维状态+先验画像/方差6维）+ `code/experiments/run_rl_probe.py`（`make rl-probe`）。
+      结果：`k8 R=0.523±0.013 (327 probes)`；`k4 R=0.514±0.003 (190 probes)`。
+      **未超过** rule_probe b=4（0.535/256）与零探测 PPO `n_only`（0.579）。
+- [x] **修正 BO 基线 bug**：此前每步重建 `BOPolicy`（固定动作，非在线 BO）；改为按 episode 复用。
+      修正后（5 函数，noise=median）：`bo b1/2/4/8 = 0.375/0.462/0.520/0.511`（probes 64/128/256/512）；
+      **rule_probe b=4 0.535 @256 > BO 0.520 @256**。
+- [ ] **M5** 真机混合验证（先验+探测，`ow_policy_eval.py` 扩展）。
+      - [x] 仿真 SPDC（静态先验 + 动态修正）：`policies/correct_probe.py`、`run_correct_ablation.py`。
+        R0（5 函数×4 pattern×3 seed）：`correct_probe 0.576`（94 探测）≈ `history_correct 0.573`（0 探测）
+        ≈ PPO `n_only 0.579`；且 **> rule_probe 0.535 / BO 0.511**（探测少得多）。
+        **候选序消融：prior_order 0.535 > n_order 0.511 > random_order 0.465** → 静态先验净贡献 +0.070。
+        预注册 regime：R1 短 episode、R2 worst 漂移、R3 d_cfg↑；`correct_probe` 在 R2/R3 略高于 history（+0.005/+0.000）。
+        结论：**"静态做先验、动态做修正"成立**；免费历史已很强，付费探测边际小但方向为正。
+      - [ ] 真机：`prior_only / history_correct / correct_probe / probe_random_order` 已接入 `ow_policy_eval.py`（真机探测=deploy+invoke，记账 probe_invocations/deploy_count/probe_wall_s）。
+      - [x] 真机冒烟（fb_matmul/sine，4 窗口，budget=1）：`provider_default(256,60)` succ .82–.95、lat 20–41s；
+        `prior_only(512,60)` succ 1.0、lat ~13s；**`history_correct(1024,300/900)` succ 1.0、lat ~5s**；
+        `correct_probe` 与 history 相同（succ 1.0 未触发探测，符合"无需探测则不探"）。
+        产物：`results/realtime/ow_c_fb_matmul_sine.json`。**结论：真机上"先验+修正"把延迟 13s→5s；奖励因 latency 项在 3s 饱和而不敏感（需改奖励口径或加漂移/失败触发）。**
+      - [x] 真机奖励口径修正：`reward_of(..., lat_ref)` 用**函数相对 SLO**（`lat_ref=max(3000, 2.5·t_service(512MB,n_hi))`），
+        避免重函数延迟饱和；新增 `--overload-window/factor`（人为漂移/超载触发探测）与 `--force-probe-every`。
+        真机矩阵 A：`fb_matmul/sine`，5 窗口×2 会话，overload@w2 ×2.5，policies `prior_only/history_correct/correct_probe/probe_random_order`。
+        结果（2 会话均值）：`prior_only 0.300 / succ 1.0 / lat 13.2s`；`history_correct 0.440 / 1.0 / 5.1s`；
+        `correct_probe 0.424 / 1.0 / 5.1s`（未触发探测）；`probe_random_order 0.316 / succ 0.52`（随机探测选 128MB→失败）。
+        强制同预算探测（4 窗口）：`history 0.336 / correct_probe 0.334 / random_order 0.283`；
+        prior-guided 探测把 timeout 调到 60/120，但**未超过 history**（探测+冷启动开销抵消）。
+        产物：`results/realtime/ow_c_fb_matmul_sine_overload.json`、`..._forceprobe.json`。
+        **真机结论：先验+历史修正显著有效（13s→5s）；探测排序很重要（prior ≫ random）；但在本场景付费探测未有净增益。**
+        要证"探测必要"，需构造**历史不足**场景（切换配置/冷启动新配置/故障注入），而非单纯超载。
+      - [x] **P0 配额下降（仿真 R4）**：第 32 步起 mem≤512（`max_consec_fail=3` 允许恢复）。
+        结果：`prior_order 0.508 > history_correct 0.503 > n_order 0.500 > correct_probe 0.476
+        > random_order 0.474 > greedy 0.458 > provider 0.408 > prior_only 0.282`。
+        **发现：突发配额变化下，"主动、先验排序的探测"优于" реактивная 触发探测"**（后者先吃 1–2 窗失败）；
+        但相对 history 的净增益仍小（+0.006）。产物：`results/eval/correct_ablation_R4b.json`。
+      - [ ] 真机配额下降（P0-real）进行中：`--quota-drop-window 3 --quota-drop-max-mem 512`。
+      - [x] **P0 真机配额下降**（fb_matmul/sine，6 窗口，drop@w3 到 512MB）：
+        `history_correct` pre 0.321 / post 0.300（512/60，16.6s，succ 1.0）；
+        `correct_probe` pre 0.345 / post 0.300（512/60，12.6s，**0 探测**——触发未发生）；
+        `prior_order` pre 0.389 / post 0.300（6 探测，仍 512/60）；
+        `random_order` post 0.291 / succ 0.46（随机探到 128/256 → 失败）。
+        产物：`results/realtime/ow_c_fb_matmul_sine_quotadrop.json`。
+        **G1 判定：在"约束可观测"的配额场景下，探测没有净增益；先验+修正已给出 512/60。
+        探测的价值只可能在"约束/行为不可观测、需试探发现"的场景。**
+- [x] **真机扩规模：5 函数可行性**（2026-10-17）：
+      富运行时镜像 `sc-ow-python-np:nightly`（numpy/opencv/boto3/jinja2/pyaes/onnxruntime/pillow/psutil/py-cpuinfo）；
+      ResNet 模型、ImageNet 标签、face 样例视频烘入 `/opt/ow_assets`。
+      5 函数全部可部署可调用：`fb_matmul`、`sebs_110_dynamic_html`（返回 html_len）、
+      `xfb_text_encrypt`（sample bucket，真机 n∈[64,512]）、`xfb_multimedia_resnet`（512MB+）、
+      `fb_face_detection`（boto3→本地 shim）。
+      新增 `code/realtime/ow_actions.py`（打包）与 `ow_policy_eval.py --functions`（多函数）；
+      可行性冒烟全部通过。
+      扩规模矩阵（启动于 2026-10-17）：5 函数 × 8 窗 × 3 会话 × 8 策略
+      （provider_default / greedy / genie_fixed / prior_only / history_correct /
+      correct_probe / bo_online / probe_random_order）。
+      产物：`results/realtime/ow_c_<fn>_sine.json`；日志 `results/realtime/scale_run.log`；
+      汇总脚本 `code/realtime/ow_scale_summary.py`。
 - [ ] 确认课程是否严格要求 placement/fusion。
-- [ ] 在 `serverless_exp` 建立最小 `sim / env / features / policies / experiments` 分层。
-- [ ] 定义 dynamic data-flow trace schema。
-- [ ] 完成最小 gate：load-only vs static vs dynamic vs joint。
 - [ ] 决定标题是否保留 “Data-Flow / Static–Dynamic”。
-- [ ] gate 通过后，再扩到全量与真机验证。
 
 ## 12. 相关入口
 
 - 数据与测量协议：`README.md`
 - 静态特征：`code/hpog/`、`code/features.py`
 - 真机标定：`code/realtime/`
+- 真机决策验证（目标 C，mem×timeout 空间）：`code/realtime/ow_policy_eval.py`、`make real-c`
 - 仿真环境 / 冒烟 / PPO 预备检查：`code/faasenv/`、`make smoke`、`make preflight`
+- 静态先验（学习式画像）：`code/faasenv/static_prior.py`、`make prior`
 - 未来真机验证栈（microk8s+OpenFaaS cpuset 口径）：见 `dataset/calib/RECALIB_PLAN.md` “未来扩展”
 - 旧论文工作区（历史稿，不是主工作区）：`~/serverless_paper_workspace/`
 - CALO 参考实现（只参考，不再打补丁）：`~/serverless/corpora/calo/`

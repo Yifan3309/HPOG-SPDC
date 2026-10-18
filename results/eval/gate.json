@@ -1,0 +1,115 @@
+{
+ "functions": [
+  "fb_matmul",
+  "xfb_multimedia_resnet",
+  "fb_face_detection",
+  "xfb_text_encrypt",
+  "sebs_110_dynamic_html"
+ ],
+ "patterns": [
+  "sine",
+  "spike",
+  "decay",
+  "random"
+ ],
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "timesteps": 30000,
+ "n_envs": 8,
+ "variants": {
+  "load_only": {
+   "reward_per_step": 0.37431,
+   "latency": 25828.931,
+   "success": 0.7876,
+   "cold": 0.0234,
+   "cost": 20.289073,
+   "terminated_rate": 0.2,
+   "n_episodes": 60
+  },
+  "static_only": {
+   "reward_per_step": 0.40384,
+   "latency": 12212.279,
+   "success": 0.9652,
+   "cold": 0.084,
+   "cost": 15.861624,
+   "terminated_rate": 0.15,
+   "n_episodes": 60
+  },
+  "dynamic_only": {
+   "reward_per_step": 0.4202,
+   "latency": 14473.838,
+   "success": 0.891,
+   "cold": 0.0204,
+   "cost": 12.77832,
+   "terminated_rate": 0.0,
+   "n_episodes": 60
+  },
+  "joint": {
+   "reward_per_step": 0.39181,
+   "latency": 32134.557,
+   "success": 0.9689,
+   "cold": 0.112,
+   "cost": 24.004804,
+   "terminated_rate": 0.05,
+   "n_episodes": 60
+  },
+  "joint_n": {
+   "reward_per_step": 0.36495,
+   "latency": 77285.48,
+   "success": 0.7448,
+   "cold": 0.0291,
+   "cost": 13.728505,
+   "terminated_rate": 0.2,
+   "n_episodes": 60
+  }
+ },
+ "baselines": {
+  "random": {
+   "reward_per_step": 0.38368,
+   "latency": 16258.919,
+   "success": 0.874,
+   "cold": 0.0008,
+   "cost": 12.088718,
+   "terminated_rate": 0.0,
+   "n_episodes": 60
+  },
+  "static_min": {
+   "reward_per_step": 0.03413,
+   "latency": 57504.387,
+   "success": 0.0464,
+   "cold": 0.0112,
+   "cost": 0.224344,
+   "terminated_rate": 1.0,
+   "n_episodes": 60
+  },
+  "greedy": {
+   "reward_per_step": 0.3682,
+   "latency": 23982.226,
+   "success": 0.6956,
+   "cold": 0.0102,
+   "cost": 5.929572,
+   "terminated_rate": 0.2,
+   "n_episodes": 60
+  },
+  "oracle": {
+   "reward_per_step": 0.26116,
+   "latency": 38139.898,
+   "success": 0.376,
+   "cold": 0.0115,
+   "cost": 0.669503,
+   "terminated_rate": 0.8,
+   "n_episodes": 60
+  }
+ },
+ "verdict": {
+  "best_single": 0.4202,
+  "joint_best": 0.39181,
+  "delta_joint_minus_best_single": -0.02839,
+  "joint_beats_single": false,
+  "oracle_reward": 0.26116,
+  "regret_best": -0.13065
+ }
+}

@@ -1,0 +1,653 @@
+
+===== fb_matmul session 0 =====
+lat_ref=5958ms (relative SLO)
+deploy ow_c_fb_matmul (fb_matmul) kind=python:3.11
+  [provider_default] t= 0 n=    3000 arr=20 cfg=(256,60) reward=+0.358 succ=0.85 lat=16639ms cold=9
+  [provider_default] t= 1 n=    3000 arr=11 cfg=(256,60) reward=+0.282 succ=0.55 lat=23184ms cold=4
+  [provider_default] t= 2 n=    3000 arr=30 cfg=(256,60) reward=+0.284 succ=0.60 lat=23376ms cold=10
+  [provider_default] t= 3 n=    3000 arr=32 cfg=(256,60) reward=+0.300 succ=0.56 lat=20201ms cold=10
+  [provider_default] t= 4 n=    3000 arr=40 cfg=(256,60) reward=+0.313 succ=0.65 lat=19528ms cold=15
+  [provider_default] t= 5 n=    3000 arr=42 cfg=(256,60) reward=+0.317 succ=0.62 lat=18435ms cold=14
+  [provider_default] t= 6 n=     751 arr=38 cfg=(256,60) reward=+0.852 succ=1.00 lat=2138ms cold=1
+  [provider_default] t= 7 n=     751 arr=39 cfg=(256,60) reward=+0.844 succ=1.00 lat=2255ms cold=0
+  [greedy          ] t= 0 n=    3000 arr=20 cfg=(256,120) reward=+0.324 succ=0.65 lat=17898ms cold=9
+  [greedy          ] t= 1 n=    3000 arr=11 cfg=(256,120) reward=+0.345 succ=0.82 lat=17695ms cold=2
+  [greedy          ] t= 2 n=    3000 arr=30 cfg=(256,120) reward=+0.284 succ=0.63 lat=23582ms cold=6
+  [greedy          ] t= 3 n=    3000 arr=32 cfg=(256,120) reward=+0.296 succ=0.53 lat=20542ms cold=9
+  [greedy          ] t= 4 n=    3000 arr=40 cfg=(256,120) reward=+0.316 succ=0.65 lat=19044ms cold=12
+  [greedy          ] t= 5 n=    3000 arr=42 cfg=(256,120) reward=+0.292 succ=0.64 lat=22486ms cold=14
+  [greedy          ] t= 6 n=     751 arr=38 cfg=(1024,60) reward=+0.973 succ=1.00 lat=264ms cold=4
+  [greedy          ] t= 7 n=     751 arr=39 cfg=(1024,60) reward=+0.976 succ=1.00 lat=239ms cold=0
+  [genie_fixed     ] t= 0 n=    3000 arr=20 cfg=(1024,60) reward=+0.300 succ=1.00 lat=6488ms cold=4
+  [genie_fixed     ] t= 1 n=    3000 arr=11 cfg=(1024,60) reward=+0.300 succ=1.00 lat=6717ms cold=0
+  [genie_fixed     ] t= 2 n=    3000 arr=30 cfg=(1024,60) reward=+0.300 succ=1.00 lat=6443ms cold=0
+  [genie_fixed     ] t= 3 n=    3000 arr=32 cfg=(1024,60) reward=+0.300 succ=1.00 lat=6174ms cold=0
+  [genie_fixed     ] t= 4 n=    3000 arr=40 cfg=(1024,60) reward=+0.300 succ=1.00 lat=6231ms cold=0
+  [genie_fixed     ] t= 5 n=    3000 arr=42 cfg=(1024,60) reward=+0.300 succ=1.00 lat=6477ms cold=0
+  [genie_fixed     ] t= 6 n=     751 arr=38 cfg=(1024,60) reward=+0.969 succ=1.00 lat=305ms cold=0
+  [genie_fixed     ] t= 7 n=     751 arr=39 cfg=(1024,60) reward=+0.973 succ=1.00 lat=272ms cold=0
+  [prior_only      ] t= 0 n=    3000 arr=20 cfg=(512,60) reward=+0.300 succ=1.00 lat=13513ms cold=5
+  [prior_only      ] t= 1 n=    3000 arr=11 cfg=(512,60) reward=+0.300 succ=1.00 lat=14552ms cold=0
+  [prior_only      ] t= 2 n=    3000 arr=30 cfg=(512,60) reward=+0.300 succ=1.00 lat=13287ms cold=0
+  [prior_only      ] t= 3 n=    3000 arr=32 cfg=(512,60) reward=+0.300 succ=1.00 lat=13014ms cold=0
+  [prior_only      ] t= 4 n=    3000 arr=40 cfg=(512,60) reward=+0.300 succ=1.00 lat=13425ms cold=1
+  [prior_only      ] t= 5 n=    3000 arr=42 cfg=(512,60) reward=+0.300 succ=1.00 lat=14115ms cold=0
+  [prior_only      ] t= 6 n=     751 arr=38 cfg=(128,60) reward=+0.658 succ=1.00 lat=3780ms cold=6
+  [prior_only      ] t= 7 n=     751 arr=39 cfg=(128,60) reward=+0.788 succ=1.00 lat=3314ms cold=0
+  [history_correct ] t= 0 n=    3000 arr=20 cfg=(1024,900) reward=+0.320 succ=1.00 lat=5775ms cold=5 probes=0 deploys=1
+  [history_correct ] t= 1 n=    3000 arr=11 cfg=(1024,300) reward=+0.300 succ=1.00 lat=6761ms cold=5 probes=0 deploys=2
+  [history_correct ] t= 2 n=    3000 arr=30 cfg=(1024,300) reward=+0.300 succ=1.00 lat=6986ms cold=0 probes=0 deploys=2
+  [history_correct ] t= 3 n=    3000 arr=32 cfg=(1024,300) reward=+0.300 succ=1.00 lat=6770ms cold=0 probes=0 deploys=2
+  [history_correct ] t= 4 n=    3000 arr=40 cfg=(1024,300) reward=+0.300 succ=1.00 lat=6930ms cold=0 probes=0 deploys=2
+  [history_correct ] t= 5 n=    3000 arr=42 cfg=(1024,300) reward=+0.300 succ=1.00 lat=6472ms cold=0 probes=0 deploys=2
+  [history_correct ] t= 6 n=     751 arr=38 cfg=(1024,300) reward=+0.975 succ=1.00 lat=249ms cold=0 probes=0 deploys=2
+  [history_correct ] t= 7 n=     751 arr=39 cfg=(1024,900) reward=+0.977 succ=1.00 lat=227ms cold=5 probes=0 deploys=3
+  [correct_probe   ] t= 0 n=    3000 arr=20 cfg=(1024,900) reward=+0.302 succ=1.00 lat=5960ms cold=5 probes=0 deploys=1
+  [correct_probe   ] t= 1 n=    3000 arr=11 cfg=(1024,300) reward=+0.300 succ=1.00 lat=6656ms cold=5 probes=0 deploys=2
+  [correct_probe   ] t= 2 n=    3000 arr=30 cfg=(1024,300) reward=+0.300 succ=1.00 lat=6129ms cold=0 probes=0 deploys=2
+  [correct_probe   ] t= 3 n=    3000 arr=32 cfg=(1024,300) reward=+0.300 succ=1.00 lat=6269ms cold=0 probes=0 deploys=2
+  [correct_probe   ] t= 4 n=    3000 arr=40 cfg=(1024,300) reward=+0.300 succ=1.00 lat=6277ms cold=0 probes=0 deploys=2
+  [correct_probe   ] t= 5 n=    3000 arr=42 cfg=(1024,300) reward=+0.300 succ=1.00 lat=6115ms cold=0 probes=0 deploys=2
+  [correct_probe   ] t= 6 n=     751 arr=38 cfg=(1024,300) reward=+0.983 succ=1.00 lat=170ms cold=0 probes=0 deploys=2
+  [correct_probe   ] t= 7 n=     751 arr=39 cfg=(1024,900) reward=+0.969 succ=1.00 lat=306ms cold=5 probes=0 deploys=3
+  [bo_online       ] t= 0 n=    3000 arr=20 cfg=(128,120) reward=+0.250 succ=0.00 lat=0ms cold=0 probes=1 deploys=1
+  [bo_online       ] t= 1 n=    3000 arr=11 cfg=(128,300) reward=+0.250 succ=0.00 lat=0ms cold=0 probes=2 deploys=2
+  [bo_online       ] t= 2 n=    3000 arr=30 cfg=(256,120) reward=+0.309 succ=0.73 lat=21065ms cold=14 probes=3 deploys=3
+  [bo_online       ] t= 3 n=    3000 arr=32 cfg=(512,900) reward=+0.300 succ=1.00 lat=14419ms cold=6 probes=4 deploys=4
+  [bo_online       ] t= 4 n=    3000 arr=40 cfg=(128,60) reward=+0.250 succ=0.00 lat=14419ms cold=0 probes=5 deploys=5
+  [bo_online       ] t= 5 n=    3000 arr=42 cfg=(128,120) reward=+0.250 succ=0.00 lat=14419ms cold=0 probes=6 deploys=6
+  [bo_online       ] t= 6 n=     751 arr=38 cfg=(128,300) reward=+0.660 succ=1.00 lat=3749ms cold=7 probes=7 deploys=7
+  [bo_online       ] t= 7 n=     751 arr=39 cfg=(512,300) reward=+0.902 succ=1.00 lat=1237ms cold=6 probes=8 deploys=8
+  [probe_random_order] t= 0 n=    3000 arr=20 cfg=(512,300) reward=+0.300 succ=1.00 lat=12483ms cold=6 probes=1 deploys=1
+  [probe_random_order] t= 1 n=    3000 arr=11 cfg=(128,900) reward=+0.250 succ=0.00 lat=12483ms cold=0 probes=2 deploys=2
+  [probe_random_order] t= 2 n=    3000 arr=30 cfg=(128,120) reward=+0.250 succ=0.00 lat=12483ms cold=0 probes=3 deploys=3
+  [probe_random_order] t= 3 n=    3000 arr=32 cfg=(1024,60) reward=+0.362 succ=1.00 lat=5361ms cold=3 probes=4 deploys=4
+  [probe_random_order] t= 4 n=    3000 arr=40 cfg=(256,300) reward=+0.323 succ=0.72 lat=19178ms cold=16 probes=5 deploys=5
+  [probe_random_order] t= 5 n=    3000 arr=42 cfg=(1024,120) reward=+0.340 succ=1.00 lat=5581ms cold=3 probes=6 deploys=6
+  [probe_random_order] t= 6 n=     751 arr=38 cfg=(1024,120) reward=+0.973 succ=1.00 lat=267ms cold=4 probes=7 deploys=8
+  [probe_random_order] t= 7 n=     751 arr=39 cfg=(128,60) reward=+0.793 succ=1.00 lat=3231ms cold=3 probes=8 deploys=9
+
+===== fb_matmul session 1 =====
+lat_ref=5958ms (relative SLO)
+deploy ow_c_fb_matmul (fb_matmul) kind=python:3.11
+  [provider_default] t= 0 n=    3000 arr=16 cfg=(256,60) reward=+0.278 succ=0.69 lat=24930ms cold=7
+  [provider_default] t= 1 n=    3000 arr=29 cfg=(256,60) reward=+0.248 succ=0.48 lat=29296ms cold=8
+  [provider_default] t= 2 n=    3000 arr=29 cfg=(256,60) reward=+0.181 succ=0.59 lat=40106ms cold=6
+  [provider_default] t= 3 n=    3000 arr=36 cfg=(256,60) reward=+0.201 succ=0.58 lat=36814ms cold=10
+  [provider_default] t= 4 n=    3000 arr=31 cfg=(256,60) reward=+0.319 succ=0.71 lat=19451ms cold=7
+  [provider_default] t= 5 n=    3000 arr=31 cfg=(256,60) reward=+0.314 succ=0.65 lat=19334ms cold=10
+  [provider_default] t= 6 n=     751 arr=27 cfg=(256,60) reward=+0.865 succ=1.00 lat=1957ms cold=0
+  [provider_default] t= 7 n=     751 arr=26 cfg=(256,60) reward=+0.858 succ=1.00 lat=2052ms cold=0
+  [greedy          ] t= 0 n=    3000 arr=16 cfg=(256,120) reward=+0.296 succ=0.62 lat=21745ms cold=8
+  [greedy          ] t= 1 n=    3000 arr=29 cfg=(256,120) reward=+0.268 succ=0.59 lat=25840ms cold=7
+  [greedy          ] t= 2 n=    3000 arr=29 cfg=(256,120) reward=+0.221 succ=0.66 lat=33096ms cold=5
+  [greedy          ] t= 3 n=    3000 arr=36 cfg=(256,120) reward=+0.225 succ=0.58 lat=32951ms cold=8
+  [greedy          ] t= 4 n=    3000 arr=31 cfg=(256,120) reward=+0.281 succ=0.58 lat=23642ms cold=10
+  [greedy          ] t= 5 n=    3000 arr=31 cfg=(256,120) reward=+0.280 succ=0.58 lat=23844ms cold=14
+  [greedy          ] t= 6 n=     751 arr=27 cfg=(1024,60) reward=+0.967 succ=1.00 lat=324ms cold=5
+  [greedy          ] t= 7 n=     751 arr=26 cfg=(1024,60) reward=+0.977 succ=1.00 lat=233ms cold=0
+  [genie_fixed     ] t= 0 n=    3000 arr=16 cfg=(1024,60) reward=+0.300 succ=1.00 lat=6511ms cold=5
+  [genie_fixed     ] t= 1 n=    3000 arr=29 cfg=(1024,60) reward=+0.300 succ=1.00 lat=6409ms cold=0
+  [genie_fixed     ] t= 2 n=    3000 arr=29 cfg=(1024,60) reward=+0.300 succ=1.00 lat=6292ms cold=0
+  [genie_fixed     ] t= 3 n=    3000 arr=36 cfg=(1024,60) reward=+0.300 succ=1.00 lat=6194ms cold=0
+  [genie_fixed     ] t= 4 n=    3000 arr=31 cfg=(1024,60) reward=+0.300 succ=1.00 lat=6432ms cold=0
+  [genie_fixed     ] t= 5 n=    3000 arr=31 cfg=(1024,60) reward=+0.300 succ=1.00 lat=6445ms cold=0
+  [genie_fixed     ] t= 6 n=     751 arr=27 cfg=(1024,60) reward=+0.980 succ=1.00 lat=199ms cold=0
+  [genie_fixed     ] t= 7 n=     751 arr=26 cfg=(1024,60) reward=+0.982 succ=1.00 lat=180ms cold=0
+  [prior_only      ] t= 0 n=    3000 arr=16 cfg=(512,60) reward=+0.300 succ=1.00 lat=16211ms cold=7
+  [prior_only      ] t= 1 n=    3000 arr=29 cfg=(512,60) reward=+0.300 succ=1.00 lat=17370ms cold=0
+  [prior_only      ] t= 2 n=    3000 arr=29 cfg=(512,60) reward=+0.300 succ=1.00 lat=16311ms cold=0
+  [prior_only      ] t= 3 n=    3000 arr=36 cfg=(512,60) reward=+0.300 succ=1.00 lat=16102ms cold=0
+  [prior_only      ] t= 4 n=    3000 arr=31 cfg=(512,60) reward=+0.300 succ=1.00 lat=16464ms cold=0
+  [prior_only      ] t= 5 n=    3000 arr=31 cfg=(512,60) reward=+0.300 succ=1.00 lat=16688ms cold=0
+  [prior_only      ] t= 6 n=     751 arr=27 cfg=(128,60) reward=+0.625 succ=1.00 lat=4307ms cold=10
+  [prior_only      ] t= 7 n=     751 arr=26 cfg=(128,60) reward=+0.770 succ=1.00 lat=3599ms cold=0
+  [history_correct ] t= 0 n=    3000 arr=16 cfg=(1024,900) reward=+0.300 succ=1.00 lat=6161ms cold=5 probes=0 deploys=1
+  [history_correct ] t= 1 n=    3000 arr=29 cfg=(1024,300) reward=+0.300 succ=1.00 lat=6426ms cold=5 probes=0 deploys=2
+  [history_correct ] t= 2 n=    3000 arr=29 cfg=(1024,300) reward=+0.300 succ=1.00 lat=6346ms cold=0 probes=0 deploys=2
+  [history_correct ] t= 3 n=    3000 arr=36 cfg=(1024,300) reward=+0.300 succ=1.00 lat=6136ms cold=0 probes=0 deploys=2
+  [history_correct ] t= 4 n=    3000 arr=31 cfg=(1024,300) reward=+0.300 succ=1.00 lat=6267ms cold=0 probes=0 deploys=2
+  [history_correct ] t= 5 n=    3000 arr=31 cfg=(1024,300) reward=+0.300 succ=1.00 lat=6365ms cold=0 probes=0 deploys=2
+  [history_correct ] t= 6 n=     751 arr=27 cfg=(1024,300) reward=+0.982 succ=1.00 lat=178ms cold=0 probes=0 deploys=2
+  [history_correct ] t= 7 n=     751 arr=26 cfg=(1024,900) reward=+0.967 succ=1.00 lat=329ms cold=5 probes=0 deploys=3
+  [correct_probe   ] t= 0 n=    3000 arr=16 cfg=(1024,900) reward=+0.300 succ=1.00 lat=6109ms cold=5 probes=0 deploys=1
+  [correct_probe   ] t= 1 n=    3000 arr=29 cfg=(1024,300) reward=+0.300 succ=1.00 lat=6546ms cold=5 probes=0 deploys=2
+  [correct_probe   ] t= 2 n=    3000 arr=29 cfg=(1024,300) reward=+0.300 succ=1.00 lat=6471ms cold=0 probes=0 deploys=2
+  [correct_probe   ] t= 3 n=    3000 arr=36 cfg=(1024,300) reward=+0.300 succ=1.00 lat=6743ms cold=0 probes=0 deploys=2
+  [correct_probe   ] t= 4 n=    3000 arr=31 cfg=(1024,300) reward=+0.300 succ=1.00 lat=6209ms cold=0 probes=0 deploys=2
+  [correct_probe   ] t= 5 n=    3000 arr=31 cfg=(1024,300) reward=+0.300 succ=1.00 lat=6424ms cold=0 probes=0 deploys=2
+  [correct_probe   ] t= 6 n=     751 arr=27 cfg=(1024,300) reward=+0.979 succ=1.00 lat=209ms cold=0 probes=0 deploys=2
+  [correct_probe   ] t= 7 n=     751 arr=26 cfg=(1024,900) reward=+0.966 succ=1.00 lat=334ms cold=5 probes=0 deploys=3
+  [bo_online       ] t= 0 n=    3000 arr=16 cfg=(128,120) reward=+0.250 succ=0.00 lat=0ms cold=0 probes=1 deploys=1
+  [bo_online       ] t= 1 n=    3000 arr=29 cfg=(128,300) reward=+0.250 succ=0.00 lat=0ms cold=0 probes=2 deploys=2
+  [bo_online       ] t= 2 n=    3000 arr=29 cfg=(256,120) reward=+0.301 succ=0.62 lat=20921ms cold=13 probes=3 deploys=3
+  [bo_online       ] t= 3 n=    3000 arr=36 cfg=(512,900) reward=+0.300 succ=1.00 lat=11998ms cold=5 probes=4 deploys=4
+  [bo_online       ] t= 4 n=    3000 arr=31 cfg=(128,60) reward=+0.250 succ=0.00 lat=11998ms cold=0 probes=5 deploys=5
+  [bo_online       ] t= 5 n=    3000 arr=31 cfg=(128,120) reward=+0.250 succ=0.00 lat=11998ms cold=0 probes=6 deploys=6
+  [bo_online       ] t= 6 n=     751 arr=27 cfg=(128,300) reward=+0.628 succ=1.00 lat=4248ms cold=5 probes=7 deploys=7
+  [bo_online       ] t= 7 n=     751 arr=26 cfg=(512,300) reward=+0.898 succ=1.00 lat=1285ms cold=5 probes=8 deploys=8
+  [probe_random_order] t= 0 n=    3000 arr=16 cfg=(512,300) reward=+0.300 succ=1.00 lat=16620ms cold=5 probes=1 deploys=1
+  [probe_random_order] t= 1 n=    3000 arr=29 cfg=(128,900) reward=+0.250 succ=0.00 lat=16620ms cold=0 probes=2 deploys=2
+  [probe_random_order] t= 2 n=    3000 arr=29 cfg=(128,120) reward=+0.250 succ=0.00 lat=16620ms cold=0 probes=3 deploys=3
+  [probe_random_order] t= 3 n=    3000 arr=36 cfg=(1024,60) reward=+0.469 succ=1.00 lat=5292ms cold=2 probes=4 deploys=4
+  [probe_random_order] t= 4 n=    3000 arr=31 cfg=(256,300) reward=+0.213 succ=0.71 lat=44132ms cold=6 probes=5 deploys=5
+  [probe_random_order] t= 5 n=    3000 arr=31 cfg=(1024,120) reward=+0.300 succ=1.00 lat=6048ms cold=3 probes=6 deploys=6
+  [probe_random_order] t= 6 n=     751 arr=27 cfg=(1024,120) reward=+0.969 succ=1.00 lat=307ms cold=4 probes=7 deploys=8
+  [probe_random_order] t= 7 n=     751 arr=26 cfg=(128,60) reward=+0.665 succ=1.00 lat=3674ms cold=5 probes=8 deploys=9
+
+===== fb_matmul session 2 =====
+lat_ref=5958ms (relative SLO)
+deploy ow_c_fb_matmul (fb_matmul) kind=python:3.11
+  [provider_default] t= 0 n=    3000 arr=15 cfg=(256,60) reward=+0.252 succ=0.67 lat=28531ms cold=9
+  [provider_default] t= 1 n=    3000 arr=28 cfg=(256,60) reward=+0.300 succ=0.64 lat=21291ms cold=9
+  [provider_default] t= 2 n=    3000 arr=30 cfg=(256,60) reward=+0.251 succ=0.63 lat=28704ms cold=7
+  [provider_default] t= 3 n=    3000 arr=26 cfg=(256,60) reward=+0.304 succ=0.58 lat=19824ms cold=9
+  [provider_default] t= 4 n=    3000 arr=30 cfg=(256,60) reward=+0.291 succ=0.60 lat=22216ms cold=11
+  [provider_default] t= 5 n=    3000 arr=36 cfg=(256,60) reward=+0.314 succ=0.69 lat=19934ms cold=11
+  [provider_default] t= 6 n=     751 arr=33 cfg=(256,60) reward=+0.832 succ=1.00 lat=2433ms cold=0
+  [provider_default] t= 7 n=     751 arr=30 cfg=(256,60) reward=+0.850 succ=1.00 lat=2163ms cold=0
+  [greedy          ] t= 0 n=    3000 arr=15 cfg=(256,120) reward=+0.311 succ=0.67 lat=19959ms cold=8
+  [greedy          ] t= 1 n=    3000 arr=28 cfg=(256,120) reward=+0.284 succ=0.64 lat=23752ms cold=9
+  [greedy          ] t= 2 n=    3000 arr=30 cfg=(256,120) reward=+0.319 succ=0.67 lat=18914ms cold=9
+  [greedy          ] t= 3 n=    3000 arr=26 cfg=(256,120) reward=+0.267 succ=0.50 lat=25523ms cold=10
+  [greedy          ] t= 4 n=    3000 arr=30 cfg=(256,120) reward=+0.274 succ=0.53 lat=24562ms cold=10
+  [greedy          ] t= 5 n=    3000 arr=36 cfg=(256,120) reward=+0.314 succ=0.67 lat=19516ms cold=12
+  [greedy          ] t= 6 n=     751 arr=33 cfg=(1024,60) reward=+0.972 succ=1.00 lat=280ms cold=4
+  [greedy          ] t= 7 n=     751 arr=30 cfg=(1024,60) reward=+0.977 succ=1.00 lat=227ms cold=0
+  [genie_fixed     ] t= 0 n=    3000 arr=15 cfg=(1024,60) reward=+0.300 succ=1.00 lat=6391ms cold=4
+  [genie_fixed     ] t= 1 n=    3000 arr=28 cfg=(1024,60) reward=+0.300 succ=1.00 lat=6314ms cold=0
+  [genie_fixed     ] t= 2 n=    3000 arr=30 cfg=(1024,60) reward=+0.300 succ=1.00 lat=6076ms cold=0
+  [genie_fixed     ] t= 3 n=    3000 arr=26 cfg=(1024,60) reward=+0.305 succ=1.00 lat=5927ms cold=0
+  [genie_fixed     ] t= 4 n=    3000 arr=30 cfg=(1024,60) reward=+0.302 succ=1.00 lat=5958ms cold=0
+  [genie_fixed     ] t= 5 n=    3000 arr=36 cfg=(1024,60) reward=+0.300 succ=1.00 lat=6181ms cold=0
+  [genie_fixed     ] t= 6 n=     751 arr=33 cfg=(1024,60) reward=+0.974 succ=1.00 lat=257ms cold=0
+  [genie_fixed     ] t= 7 n=     751 arr=30 cfg=(1024,60) reward=+0.980 succ=1.00 lat=202ms cold=0
+  [prior_only      ] t= 0 n=    3000 arr=15 cfg=(512,60) reward=+0.300 succ=1.00 lat=16699ms cold=7
+  [prior_only      ] t= 1 n=    3000 arr=28 cfg=(512,60) reward=+0.300 succ=1.00 lat=18256ms cold=0
+  [prior_only      ] t= 2 n=    3000 arr=30 cfg=(512,60) reward=+0.300 succ=1.00 lat=17015ms cold=0
+  [prior_only      ] t= 3 n=    3000 arr=26 cfg=(512,60) reward=+0.300 succ=1.00 lat=16648ms cold=0
+  [prior_only      ] t= 4 n=    3000 arr=30 cfg=(512,60) reward=+0.300 succ=1.00 lat=16862ms cold=0
+  [prior_only      ] t= 5 n=    3000 arr=36 cfg=(512,60) reward=+0.300 succ=1.00 lat=17079ms cold=0
+  [prior_only      ] t= 6 n=     751 arr=33 cfg=(128,60) reward=+0.620 succ=1.00 lat=4383ms cold=8
+  [prior_only      ] t= 7 n=     751 arr=30 cfg=(128,60) reward=+0.666 succ=1.00 lat=3656ms cold=0
+  [history_correct ] t= 0 n=    3000 arr=15 cfg=(1024,900) reward=+0.300 succ=1.00 lat=6422ms cold=5 probes=0 deploys=1
+  [history_correct ] t= 1 n=    3000 arr=28 cfg=(1024,300) reward=+0.300 succ=1.00 lat=6615ms cold=5 probes=0 deploys=2
+  [history_correct ] t= 2 n=    3000 arr=30 cfg=(1024,300) reward=+0.300 succ=1.00 lat=6242ms cold=0 probes=0 deploys=2
+  [history_correct ] t= 3 n=    3000 arr=26 cfg=(1024,300) reward=+0.300 succ=1.00 lat=6645ms cold=0 probes=0 deploys=2
+  [history_correct ] t= 4 n=    3000 arr=30 cfg=(1024,300) reward=+0.300 succ=1.00 lat=6725ms cold=0 probes=0 deploys=2
+  [history_correct ] t= 5 n=    3000 arr=36 cfg=(1024,300) reward=+0.300 succ=1.00 lat=6182ms cold=0 probes=0 deploys=2
+  [history_correct ] t= 6 n=     751 arr=33 cfg=(1024,300) reward=+0.979 succ=1.00 lat=205ms cold=0 probes=0 deploys=2
+  [history_correct ] t= 7 n=     751 arr=30 cfg=(1024,900) reward=+0.974 succ=1.00 lat=257ms cold=5 probes=0 deploys=3
+  [correct_probe   ] t= 0 n=    3000 arr=15 cfg=(1024,900) reward=+0.300 succ=1.00 lat=7132ms cold=5 probes=0 deploys=1
+  [correct_probe   ] t= 1 n=    3000 arr=28 cfg=(1024,300) reward=+0.300 succ=1.00 lat=6308ms cold=5 probes=0 deploys=2
+  [correct_probe   ] t= 2 n=    3000 arr=30 cfg=(1024,300) reward=+0.300 succ=1.00 lat=6110ms cold=0 probes=0 deploys=2
+  [correct_probe   ] t= 3 n=    3000 arr=26 cfg=(1024,300) reward=+0.300 succ=1.00 lat=6279ms cold=0 probes=0 deploys=2
+  [correct_probe   ] t= 4 n=    3000 arr=30 cfg=(1024,300) reward=+0.300 succ=1.00 lat=6191ms cold=0 probes=0 deploys=2
+  [correct_probe   ] t= 5 n=    3000 arr=36 cfg=(1024,300) reward=+0.322 succ=1.00 lat=5755ms cold=0 probes=0 deploys=2
+  [correct_probe   ] t= 6 n=     751 arr=33 cfg=(1024,300) reward=+0.978 succ=1.00 lat=221ms cold=0 probes=0 deploys=2
+  [correct_probe   ] t= 7 n=     751 arr=30 cfg=(1024,900) reward=+0.974 succ=1.00 lat=264ms cold=5 probes=0 deploys=3
+  [bo_online       ] t= 0 n=    3000 arr=15 cfg=(128,120) reward=+0.250 succ=0.00 lat=0ms cold=0 probes=1 deploys=1
+  [bo_online       ] t= 1 n=    3000 arr=28 cfg=(128,300) reward=+0.250 succ=0.00 lat=0ms cold=0 probes=2 deploys=2
+  [bo_online       ] t= 2 n=    3000 arr=30 cfg=(256,120) reward=+0.339 succ=0.80 lat=18101ms cold=12 probes=3 deploys=3
+  [bo_online       ] t= 3 n=    3000 arr=26 cfg=(512,900) reward=+0.300 succ=1.00 lat=15398ms cold=7 probes=4 deploys=4
+  [bo_online       ] t= 4 n=    3000 arr=30 cfg=(128,60) reward=+0.250 succ=0.00 lat=15398ms cold=0 probes=5 deploys=5
+  [bo_online       ] t= 5 n=    3000 arr=36 cfg=(128,120) reward=+0.250 succ=0.00 lat=15398ms cold=0 probes=6 deploys=6
+  [bo_online       ] t= 6 n=     751 arr=33 cfg=(128,300) reward=+0.618 succ=1.00 lat=4416ms cold=9 probes=7 deploys=7
+  [bo_online       ] t= 7 n=     751 arr=30 cfg=(512,300) reward=+0.893 succ=1.00 lat=1343ms cold=7 probes=8 deploys=8
+  [probe_random_order] t= 0 n=    3000 arr=15 cfg=(512,300) reward=+0.300 succ=1.00 lat=17562ms cold=7 probes=1 deploys=1
+  [probe_random_order] t= 1 n=    3000 arr=28 cfg=(128,900) reward=+0.250 succ=0.00 lat=17562ms cold=0 probes=2 deploys=2
+  [probe_random_order] t= 2 n=    3000 arr=30 cfg=(128,120) reward=+0.250 succ=0.00 lat=17562ms cold=0 probes=3 deploys=3
+  [probe_random_order] t= 3 n=    3000 arr=26 cfg=(1024,60) reward=+0.300 succ=1.00 lat=6121ms cold=3 probes=4 deploys=4
+  [probe_random_order] t= 4 n=    3000 arr=30 cfg=(256,300) reward=+0.303 succ=0.67 lat=21175ms cold=12 probes=5 deploys=5
+  [probe_random_order] t= 5 n=    3000 arr=36 cfg=(1024,120) reward=+0.300 succ=1.00 lat=5998ms cold=3 probes=6 deploys=6
+  [probe_random_order] t= 6 n=     751 arr=33 cfg=(1024,120) reward=+0.974 succ=1.00 lat=256ms cold=4 probes=7 deploys=8
+  [probe_random_order] t= 7 n=     751 arr=30 cfg=(128,60) reward=+0.798 succ=1.00 lat=3165ms cold=5 probes=8 deploys=9
+写盘: /home/fan/serverless_exp/results/realtime/ow_c_fb_matmul_sine.json
+
+===== fb_face_detection session 0 =====
+lat_ref=13785ms (relative SLO)
+deploy ow_c_fb_face_detection (fb_face_detection) kind=python:3.11
+  [provider_default] t= 0 n=       4 arr=20 cfg=(256,60) reward=+0.965 succ=1.00 lat=981ms cold=6
+  [provider_default] t= 1 n=       4 arr=11 cfg=(256,60) reward=+0.972 succ=1.00 lat=784ms cold=0
+  [provider_default] t= 2 n=       4 arr=30 cfg=(256,60) reward=+0.972 succ=1.00 lat=794ms cold=0
+  [provider_default] t= 3 n=       4 arr=32 cfg=(256,60) reward=+0.971 succ=1.00 lat=808ms cold=0
+  [provider_default] t= 4 n=       4 arr=40 cfg=(256,60) reward=+0.971 succ=1.00 lat=821ms cold=1
+  [provider_default] t= 5 n=       4 arr=42 cfg=(256,60) reward=+0.971 succ=1.00 lat=821ms cold=0
+  [provider_default] t= 6 n=       2 arr=38 cfg=(256,60) reward=+0.971 succ=1.00 lat=810ms cold=0
+  [provider_default] t= 7 n=       2 arr=39 cfg=(256,60) reward=+0.971 succ=1.00 lat=804ms cold=0
+  [greedy          ] t= 0 n=       4 arr=20 cfg=(256,120) reward=+0.963 succ=1.00 lat=1025ms cold=7
+  [greedy          ] t= 1 n=       4 arr=11 cfg=(256,120) reward=+0.972 succ=1.00 lat=795ms cold=0
+  [greedy          ] t= 2 n=       4 arr=30 cfg=(256,120) reward=+0.971 succ=1.00 lat=806ms cold=0
+  [greedy          ] t= 3 n=       4 arr=32 cfg=(256,120) reward=+0.970 succ=1.00 lat=826ms cold=0
+  [greedy          ] t= 4 n=       4 arr=40 cfg=(256,120) reward=+0.971 succ=1.00 lat=803ms cold=0
+  [greedy          ] t= 5 n=       4 arr=42 cfg=(256,120) reward=+0.971 succ=1.00 lat=810ms cold=0
+  [greedy          ] t= 6 n=       2 arr=38 cfg=(256,120) reward=+0.972 succ=1.00 lat=789ms cold=0
+  [greedy          ] t= 7 n=       2 arr=39 cfg=(256,120) reward=+0.971 succ=1.00 lat=807ms cold=0
+  [genie_fixed     ] t= 0 n=       4 arr=20 cfg=(256,60) reward=+0.963 succ=1.00 lat=1032ms cold=7
+  [genie_fixed     ] t= 1 n=       4 arr=11 cfg=(256,60) reward=+0.972 succ=1.00 lat=774ms cold=0
+  [genie_fixed     ] t= 2 n=       4 arr=30 cfg=(256,60) reward=+0.971 succ=1.00 lat=809ms cold=0
+  [genie_fixed     ] t= 3 n=       4 arr=32 cfg=(256,60) reward=+0.971 succ=1.00 lat=806ms cold=0
+  [genie_fixed     ] t= 4 n=       4 arr=40 cfg=(256,60) reward=+0.971 succ=1.00 lat=806ms cold=0
+  [genie_fixed     ] t= 5 n=       4 arr=42 cfg=(256,60) reward=+0.970 succ=1.00 lat=838ms cold=0
+  [genie_fixed     ] t= 6 n=       2 arr=38 cfg=(256,60) reward=+0.969 succ=1.00 lat=865ms cold=0
+  [genie_fixed     ] t= 7 n=       2 arr=39 cfg=(256,60) reward=+0.969 succ=1.00 lat=855ms cold=0
+  [prior_only      ] t= 0 n=       4 arr=20 cfg=(256,60) reward=+0.962 succ=1.00 lat=1052ms cold=7
+  [prior_only      ] t= 1 n=       4 arr=11 cfg=(256,60) reward=+0.971 succ=1.00 lat=821ms cold=0
+  [prior_only      ] t= 2 n=       4 arr=30 cfg=(256,60) reward=+0.969 succ=1.00 lat=862ms cold=0
+  [prior_only      ] t= 3 n=       4 arr=32 cfg=(256,60) reward=+0.970 succ=1.00 lat=843ms cold=0
+  [prior_only      ] t= 4 n=       4 arr=40 cfg=(256,60) reward=+0.970 succ=1.00 lat=836ms cold=0
+  [prior_only      ] t= 5 n=       4 arr=42 cfg=(256,60) reward=+0.970 succ=1.00 lat=839ms cold=0
+  [prior_only      ] t= 6 n=       2 arr=38 cfg=(256,60) reward=+0.971 succ=1.00 lat=819ms cold=0
+  [prior_only      ] t= 7 n=       2 arr=39 cfg=(256,60) reward=+0.970 succ=1.00 lat=825ms cold=0
+  [history_correct ] t= 0 n=       4 arr=20 cfg=(1024,300) reward=+0.972 succ=1.00 lat=414ms cold=5 probes=0 deploys=1
+  [history_correct ] t= 1 n=       4 arr=11 cfg=(1024,60) reward=+0.966 succ=1.00 lat=513ms cold=5 probes=0 deploys=2
+  [history_correct ] t= 2 n=       4 arr=30 cfg=(1024,60) reward=+0.978 succ=1.00 lat=335ms cold=0 probes=0 deploys=2
+  [history_correct ] t= 3 n=       4 arr=32 cfg=(1024,60) reward=+0.978 succ=1.00 lat=333ms cold=0 probes=0 deploys=2
+  [history_correct ] t= 4 n=       4 arr=40 cfg=(1024,60) reward=+0.975 succ=1.00 lat=379ms cold=0 probes=0 deploys=2
+  [history_correct ] t= 5 n=       4 arr=42 cfg=(1024,60) reward=+0.977 succ=1.00 lat=343ms cold=0 probes=0 deploys=2
+  [history_correct ] t= 6 n=       2 arr=38 cfg=(1024,60) reward=+0.977 succ=1.00 lat=342ms cold=0 probes=0 deploys=2
+  [history_correct ] t= 7 n=       2 arr=39 cfg=(1024,60) reward=+0.977 succ=1.00 lat=346ms cold=0 probes=0 deploys=2
+  [correct_probe   ] t= 0 n=       4 arr=20 cfg=(1024,300) reward=+0.971 succ=1.00 lat=426ms cold=5 probes=0 deploys=1
+  [correct_probe   ] t= 1 n=       4 arr=11 cfg=(1024,60) reward=+0.964 succ=1.00 lat=533ms cold=5 probes=0 deploys=2
+  [correct_probe   ] t= 2 n=       4 arr=30 cfg=(1024,60) reward=+0.977 succ=1.00 lat=340ms cold=0 probes=0 deploys=2
+  [correct_probe   ] t= 3 n=       4 arr=32 cfg=(1024,60) reward=+0.978 succ=1.00 lat=335ms cold=0 probes=0 deploys=2
+  [correct_probe   ] t= 4 n=       4 arr=40 cfg=(1024,60) reward=+0.977 succ=1.00 lat=342ms cold=0 probes=0 deploys=2
+  [correct_probe   ] t= 5 n=       4 arr=42 cfg=(1024,60) reward=+0.978 succ=1.00 lat=335ms cold=0 probes=0 deploys=2
+  [correct_probe   ] t= 6 n=       2 arr=38 cfg=(1024,60) reward=+0.977 succ=1.00 lat=342ms cold=0 probes=0 deploys=2
+  [correct_probe   ] t= 7 n=       2 arr=39 cfg=(1024,60) reward=+0.977 succ=1.00 lat=336ms cold=0 probes=0 deploys=2
+  [bo_online       ] t= 0 n=       4 arr=20 cfg=(128,120) reward=+0.941 succ=1.00 lat=1921ms cold=7 probes=1 deploys=1
+  [bo_online       ] t= 1 n=       4 arr=11 cfg=(128,300) reward=+0.933 succ=1.00 lat=2193ms cold=7 probes=2 deploys=2
+  [bo_online       ] t= 2 n=       4 arr=30 cfg=(256,120) reward=+0.964 succ=1.00 lat=991ms cold=7 probes=3 deploys=3
+  [bo_online       ] t= 3 n=       4 arr=32 cfg=(512,900) reward=+0.973 succ=1.00 lat=585ms cold=7 probes=4 deploys=4
+  [bo_online       ] t= 4 n=       4 arr=40 cfg=(128,60) reward=+0.940 succ=1.00 lat=1971ms cold=11 probes=5 deploys=5
+  [bo_online       ] t= 5 n=       4 arr=42 cfg=(128,120) reward=+0.941 succ=1.00 lat=1930ms cold=11 probes=6 deploys=6
+  [bo_online       ] t= 6 n=       2 arr=38 cfg=(128,300) reward=+0.939 succ=1.00 lat=2005ms cold=11 probes=7 deploys=7
+  [bo_online       ] t= 7 n=       2 arr=39 cfg=(512,300) reward=+0.973 succ=1.00 lat=590ms cold=7 probes=8 deploys=8
+  [probe_random_order] t= 0 n=       4 arr=20 cfg=(512,300) reward=+0.970 succ=1.00 lat=650ms cold=7 probes=1 deploys=1
+  [probe_random_order] t= 1 n=       4 arr=11 cfg=(128,900) reward=+0.913 succ=1.00 lat=2833ms cold=11 probes=2 deploys=2
+  [probe_random_order] t= 2 n=       4 arr=30 cfg=(128,120) reward=+0.934 succ=1.00 lat=2170ms cold=12 probes=3 deploys=3
+  [probe_random_order] t= 3 n=       4 arr=32 cfg=(1024,60) reward=+0.977 succ=1.00 lat=344ms cold=3 probes=4 deploys=4
+  [probe_random_order] t= 4 n=       4 arr=40 cfg=(256,300) reward=+0.969 succ=1.00 lat=874ms cold=5 probes=5 deploys=5
+  [probe_random_order] t= 5 n=       4 arr=42 cfg=(1024,120) reward=+0.978 succ=1.00 lat=333ms cold=3 probes=6 deploys=6
+  [probe_random_order] t= 6 n=       2 arr=38 cfg=(512,60) reward=+0.975 succ=1.00 lat=534ms cold=6 probes=7 deploys=7
+  [probe_random_order] t= 7 n=       2 arr=39 cfg=(128,60) reward=+0.946 succ=1.00 lat=1777ms cold=8 probes=8 deploys=8
+
+===== fb_face_detection session 1 =====
+lat_ref=13785ms (relative SLO)
+deploy ow_c_fb_face_detection (fb_face_detection) kind=python:3.11
+  [provider_default] t= 0 n=       4 arr=16 cfg=(256,60) reward=+0.956 succ=1.00 lat=1230ms cold=9
+  [provider_default] t= 1 n=       4 arr=29 cfg=(256,60) reward=+0.969 succ=1.00 lat=867ms cold=0
+  [provider_default] t= 2 n=       4 arr=29 cfg=(256,60) reward=+0.970 succ=1.00 lat=832ms cold=0
+  [provider_default] t= 3 n=       4 arr=36 cfg=(256,60) reward=+0.969 succ=1.00 lat=856ms cold=0
+  [provider_default] t= 4 n=       4 arr=31 cfg=(256,60) reward=+0.970 succ=1.00 lat=840ms cold=0
+  [provider_default] t= 5 n=       4 arr=31 cfg=(256,60) reward=+0.970 succ=1.00 lat=834ms cold=0
+  [provider_default] t= 6 n=       2 arr=27 cfg=(256,60) reward=+0.970 succ=1.00 lat=833ms cold=0
+  [provider_default] t= 7 n=       2 arr=26 cfg=(256,60) reward=+0.970 succ=1.00 lat=852ms cold=0
+  [greedy          ] t= 0 n=       4 arr=16 cfg=(256,120) reward=+0.944 succ=1.00 lat=1576ms cold=15
+  [greedy          ] t= 1 n=       4 arr=29 cfg=(256,120) reward=+0.964 succ=1.00 lat=999ms cold=0
+  [greedy          ] t= 2 n=       4 arr=29 cfg=(256,120) reward=+0.965 succ=1.00 lat=979ms cold=0
+  [greedy          ] t= 3 n=       4 arr=36 cfg=(256,120) reward=+0.965 succ=1.00 lat=972ms cold=0
+  [greedy          ] t= 4 n=       4 arr=31 cfg=(256,120) reward=+0.965 succ=1.00 lat=986ms cold=0
+  [greedy          ] t= 5 n=       4 arr=31 cfg=(256,120) reward=+0.964 succ=1.00 lat=992ms cold=0
+  [greedy          ] t= 6 n=       2 arr=27 cfg=(256,120) reward=+0.965 succ=1.00 lat=964ms cold=0
+  [greedy          ] t= 7 n=       2 arr=26 cfg=(256,120) reward=+0.966 succ=1.00 lat=959ms cold=0
+  [genie_fixed     ] t= 0 n=       4 arr=16 cfg=(256,60) reward=+0.943 succ=1.00 lat=1600ms cold=15
+  [genie_fixed     ] t= 1 n=       4 arr=29 cfg=(256,60) reward=+0.966 succ=1.00 lat=940ms cold=0
+  [genie_fixed     ] t= 2 n=       4 arr=29 cfg=(256,60) reward=+0.967 succ=1.00 lat=925ms cold=0
+  [genie_fixed     ] t= 3 n=       4 arr=36 cfg=(256,60) reward=+0.966 succ=1.00 lat=942ms cold=0
+  [genie_fixed     ] t= 4 n=       4 arr=31 cfg=(256,60) reward=+0.966 succ=1.00 lat=938ms cold=0
+  [genie_fixed     ] t= 5 n=       4 arr=31 cfg=(256,60) reward=+0.966 succ=1.00 lat=936ms cold=0
+  [genie_fixed     ] t= 6 n=       2 arr=27 cfg=(256,60) reward=+0.966 succ=1.00 lat=950ms cold=0
+  [genie_fixed     ] t= 7 n=       2 arr=26 cfg=(256,60) reward=+0.966 succ=1.00 lat=938ms cold=0
+  [prior_only      ] t= 0 n=       4 arr=16 cfg=(256,60) reward=+0.942 succ=1.00 lat=1627ms cold=15
+  [prior_only      ] t= 1 n=       4 arr=29 cfg=(256,60) reward=+0.962 succ=1.00 lat=1064ms cold=0
+  [prior_only      ] t= 2 n=       4 arr=29 cfg=(256,60) reward=+0.962 succ=1.00 lat=1065ms cold=0
+  [prior_only      ] t= 3 n=       4 arr=36 cfg=(256,60) reward=+0.963 succ=1.00 lat=1036ms cold=0
+  [prior_only      ] t= 4 n=       4 arr=31 cfg=(256,60) reward=+0.962 succ=1.00 lat=1052ms cold=0
+  [prior_only      ] t= 5 n=       4 arr=31 cfg=(256,60) reward=+0.962 succ=1.00 lat=1070ms cold=0
+  [prior_only      ] t= 6 n=       2 arr=27 cfg=(256,60) reward=+0.963 succ=1.00 lat=1028ms cold=0
+  [prior_only      ] t= 7 n=       2 arr=26 cfg=(256,60) reward=+0.964 succ=1.00 lat=1008ms cold=0
+  [history_correct ] t= 0 n=       4 arr=16 cfg=(1024,300) reward=+0.964 succ=1.00 lat=534ms cold=7 probes=0 deploys=1
+  [history_correct ] t= 1 n=       4 arr=29 cfg=(1024,60) reward=+0.969 succ=1.00 lat=459ms cold=7 probes=0 deploys=2
+  [history_correct ] t= 2 n=       4 arr=29 cfg=(1024,60) reward=+0.975 succ=1.00 lat=378ms cold=0 probes=0 deploys=2
+  [history_correct ] t= 3 n=       4 arr=36 cfg=(1024,60) reward=+0.974 succ=1.00 lat=385ms cold=0 probes=0 deploys=2
+  [history_correct ] t= 4 n=       4 arr=31 cfg=(1024,60) reward=+0.974 succ=1.00 lat=389ms cold=0 probes=0 deploys=2
+  [history_correct ] t= 5 n=       4 arr=31 cfg=(1024,60) reward=+0.974 succ=1.00 lat=381ms cold=0 probes=0 deploys=2
+  [history_correct ] t= 6 n=       2 arr=27 cfg=(1024,60) reward=+0.974 succ=1.00 lat=389ms cold=0 probes=0 deploys=2
+  [history_correct ] t= 7 n=       2 arr=26 cfg=(1024,60) reward=+0.974 succ=1.00 lat=388ms cold=0 probes=0 deploys=2
+  [correct_probe   ] t= 0 n=       4 arr=16 cfg=(1024,300) reward=+0.965 succ=1.00 lat=529ms cold=7 probes=0 deploys=1
+  [correct_probe   ] t= 1 n=       4 arr=29 cfg=(1024,60) reward=+0.969 succ=1.00 lat=464ms cold=7 probes=0 deploys=2
+  [correct_probe   ] t= 2 n=       4 arr=29 cfg=(1024,60) reward=+0.974 succ=1.00 lat=385ms cold=0 probes=0 deploys=2
+  [correct_probe   ] t= 3 n=       4 arr=36 cfg=(1024,60) reward=+0.974 succ=1.00 lat=391ms cold=0 probes=0 deploys=2
+  [correct_probe   ] t= 4 n=       4 arr=31 cfg=(1024,60) reward=+0.973 succ=1.00 lat=401ms cold=0 probes=0 deploys=2
+  [correct_probe   ] t= 5 n=       4 arr=31 cfg=(1024,60) reward=+0.972 succ=1.00 lat=410ms cold=0 probes=0 deploys=2
+  [correct_probe   ] t= 6 n=       2 arr=27 cfg=(1024,60) reward=+0.975 succ=1.00 lat=376ms cold=0 probes=0 deploys=2
+  [correct_probe   ] t= 7 n=       2 arr=26 cfg=(1024,60) reward=+0.974 succ=1.00 lat=381ms cold=0 probes=0 deploys=2
+  [bo_online       ] t= 0 n=       4 arr=16 cfg=(128,120) reward=+0.928 succ=1.00 lat=2342ms cold=11 probes=1 deploys=1
+  [bo_online       ] t= 1 n=       4 arr=29 cfg=(128,300) reward=+0.937 succ=1.00 lat=2043ms cold=11 probes=2 deploys=2
+  [bo_online       ] t= 2 n=       4 arr=29 cfg=(256,120) reward=+0.953 succ=1.00 lat=1299ms cold=14 probes=3 deploys=3
+  [bo_online       ] t= 3 n=       4 arr=36 cfg=(512,900) reward=+0.974 succ=1.00 lat=566ms cold=7 probes=4 deploys=4
+  [bo_online       ] t= 4 n=       4 arr=31 cfg=(128,60) reward=+0.937 succ=1.00 lat=2053ms cold=11 probes=5 deploys=5
+  [bo_online       ] t= 5 n=       4 arr=31 cfg=(128,120) reward=+0.937 succ=1.00 lat=2046ms cold=11 probes=6 deploys=6
+  [bo_online       ] t= 6 n=       2 arr=27 cfg=(128,300) reward=+0.937 succ=1.00 lat=2068ms cold=11 probes=7 deploys=7
+  [bo_online       ] t= 7 n=       2 arr=26 cfg=(512,300) reward=+0.973 succ=1.00 lat=574ms cold=7 probes=8 deploys=8
+  [probe_random_order] t= 0 n=       4 arr=16 cfg=(512,300) reward=+0.969 succ=1.00 lat=663ms cold=7 probes=1 deploys=1
+  [probe_random_order] t= 1 n=       4 arr=29 cfg=(128,900) reward=+0.938 succ=1.00 lat=2036ms cold=11 probes=2 deploys=2
+  [probe_random_order] t= 2 n=       4 arr=29 cfg=(128,120) reward=+0.937 succ=1.00 lat=2071ms cold=11 probes=3 deploys=3
+  [probe_random_order] t= 3 n=       4 arr=36 cfg=(1024,60) reward=+0.978 succ=1.00 lat=335ms cold=3 probes=4 deploys=4
+  [probe_random_order] t= 4 n=       4 arr=31 cfg=(256,300) reward=+0.969 succ=1.00 lat=876ms cold=4 probes=5 deploys=5
+  [probe_random_order] t= 5 n=       4 arr=31 cfg=(1024,120) reward=+0.976 succ=1.00 lat=356ms cold=3 probes=6 deploys=6
+  [probe_random_order] t= 6 n=       2 arr=27 cfg=(512,60) reward=+0.974 succ=1.00 lat=554ms cold=6 probes=7 deploys=7
+  [probe_random_order] t= 7 n=       2 arr=26 cfg=(128,60) reward=+0.944 succ=1.00 lat=1845ms cold=8 probes=8 deploys=8
+
+===== fb_face_detection session 2 =====
+lat_ref=13785ms (relative SLO)
+deploy ow_c_fb_face_detection (fb_face_detection) kind=python:3.11
+  [provider_default] t= 0 n=       4 arr=15 cfg=(256,60) reward=+0.956 succ=1.00 lat=1229ms cold=9
+  [provider_default] t= 1 n=       4 arr=28 cfg=(256,60) reward=+0.969 succ=1.00 lat=869ms cold=0
+  [provider_default] t= 2 n=       4 arr=30 cfg=(256,60) reward=+0.970 succ=1.00 lat=851ms cold=0
+  [provider_default] t= 3 n=       4 arr=26 cfg=(256,60) reward=+0.969 succ=1.00 lat=855ms cold=0
+  [provider_default] t= 4 n=       4 arr=30 cfg=(256,60) reward=+0.970 succ=1.00 lat=837ms cold=0
+  [provider_default] t= 5 n=       4 arr=36 cfg=(256,60) reward=+0.970 succ=1.00 lat=843ms cold=0
+  [provider_default] t= 6 n=       2 arr=33 cfg=(256,60) reward=+0.970 succ=1.00 lat=847ms cold=0
+  [provider_default] t= 7 n=       2 arr=30 cfg=(256,60) reward=+0.969 succ=1.00 lat=855ms cold=0
+  [greedy          ] t= 0 n=       4 arr=15 cfg=(256,120) reward=+0.942 succ=1.00 lat=1617ms cold=15
+  [greedy          ] t= 1 n=       4 arr=28 cfg=(256,120) reward=+0.962 succ=1.00 lat=1049ms cold=0
+  [greedy          ] t= 2 n=       4 arr=30 cfg=(256,120) reward=+0.963 succ=1.00 lat=1042ms cold=0
+  [greedy          ] t= 3 n=       4 arr=26 cfg=(256,120) reward=+0.964 succ=1.00 lat=1011ms cold=0
+  [greedy          ] t= 4 n=       4 arr=30 cfg=(256,120) reward=+0.962 succ=1.00 lat=1057ms cold=0
+  [greedy          ] t= 5 n=       4 arr=36 cfg=(256,120) reward=+0.963 succ=1.00 lat=1042ms cold=0
+  [greedy          ] t= 6 n=       2 arr=33 cfg=(256,120) reward=+0.962 succ=1.00 lat=1059ms cold=0
+  [greedy          ] t= 7 n=       2 arr=30 cfg=(256,120) reward=+0.961 succ=1.00 lat=1083ms cold=0
+  [genie_fixed     ] t= 0 n=       4 arr=15 cfg=(256,60) reward=+0.944 succ=1.00 lat=1571ms cold=15
+  [genie_fixed     ] t= 1 n=       4 arr=28 cfg=(256,60) reward=+0.965 succ=1.00 lat=991ms cold=0
+  [genie_fixed     ] t= 2 n=       4 arr=30 cfg=(256,60) reward=+0.966 succ=1.00 lat=958ms cold=0
+  [genie_fixed     ] t= 3 n=       4 arr=26 cfg=(256,60) reward=+0.966 succ=1.00 lat=963ms cold=0
+  [genie_fixed     ] t= 4 n=       4 arr=30 cfg=(256,60) reward=+0.966 succ=1.00 lat=964ms cold=0
+  [genie_fixed     ] t= 5 n=       4 arr=36 cfg=(256,60) reward=+0.965 succ=1.00 lat=966ms cold=0
+  [genie_fixed     ] t= 6 n=       2 arr=33 cfg=(256,60) reward=+0.966 succ=1.00 lat=944ms cold=0
+  [genie_fixed     ] t= 7 n=       2 arr=30 cfg=(256,60) reward=+0.966 succ=1.00 lat=956ms cold=0
+  [prior_only      ] t= 0 n=       4 arr=15 cfg=(256,60) reward=+0.943 succ=1.00 lat=1586ms cold=15
+  [prior_only      ] t= 1 n=       4 arr=28 cfg=(256,60) reward=+0.964 succ=1.00 lat=1003ms cold=0
+  [prior_only      ] t= 2 n=       4 arr=30 cfg=(256,60) reward=+0.964 succ=1.00 lat=1002ms cold=0
+  [prior_only      ] t= 3 n=       4 arr=26 cfg=(256,60) reward=+0.965 succ=1.00 lat=964ms cold=0
+  [prior_only      ] t= 4 n=       4 arr=30 cfg=(256,60) reward=+0.964 succ=1.00 lat=1014ms cold=0
+  [prior_only      ] t= 5 n=       4 arr=36 cfg=(256,60) reward=+0.964 succ=1.00 lat=997ms cold=0
+  [prior_only      ] t= 6 n=       2 arr=33 cfg=(256,60) reward=+0.964 succ=1.00 lat=999ms cold=0
+  [prior_only      ] t= 7 n=       2 arr=30 cfg=(256,60) reward=+0.963 succ=1.00 lat=1021ms cold=0
+  [history_correct ] t= 0 n=       4 arr=15 cfg=(1024,300) reward=+0.965 succ=1.00 lat=521ms cold=7 probes=0 deploys=1
+  [history_correct ] t= 1 n=       4 arr=28 cfg=(1024,60) reward=+0.969 succ=1.00 lat=458ms cold=7 probes=0 deploys=2
+  [history_correct ] t= 2 n=       4 arr=30 cfg=(1024,60) reward=+0.975 succ=1.00 lat=376ms cold=0 probes=0 deploys=2
+  [history_correct ] t= 3 n=       4 arr=26 cfg=(1024,60) reward=+0.975 succ=1.00 lat=378ms cold=0 probes=0 deploys=2
+  [history_correct ] t= 4 n=       4 arr=30 cfg=(1024,60) reward=+0.973 succ=1.00 lat=397ms cold=0 probes=0 deploys=2
+  [history_correct ] t= 5 n=       4 arr=36 cfg=(1024,60) reward=+0.973 succ=1.00 lat=396ms cold=0 probes=0 deploys=2
+  [history_correct ] t= 6 n=       2 arr=33 cfg=(1024,60) reward=+0.974 succ=1.00 lat=391ms cold=0 probes=0 deploys=2
+  [history_correct ] t= 7 n=       2 arr=30 cfg=(1024,60) reward=+0.973 succ=1.00 lat=408ms cold=0 probes=0 deploys=2
+  [correct_probe   ] t= 0 n=       4 arr=15 cfg=(1024,300) reward=+0.963 succ=1.00 lat=549ms cold=7 probes=0 deploys=1
+  [correct_probe   ] t= 1 n=       4 arr=28 cfg=(1024,60) reward=+0.968 succ=1.00 lat=473ms cold=7 probes=0 deploys=2
+  [correct_probe   ] t= 2 n=       4 arr=30 cfg=(1024,60) reward=+0.974 succ=1.00 lat=393ms cold=0 probes=0 deploys=2
+  [correct_probe   ] t= 3 n=       4 arr=26 cfg=(1024,60) reward=+0.974 succ=1.00 lat=382ms cold=0 probes=0 deploys=2
+  [correct_probe   ] t= 4 n=       4 arr=30 cfg=(1024,60) reward=+0.974 succ=1.00 lat=391ms cold=0 probes=0 deploys=2
+  [correct_probe   ] t= 5 n=       4 arr=36 cfg=(1024,60) reward=+0.974 succ=1.00 lat=387ms cold=0 probes=0 deploys=2
+  [correct_probe   ] t= 6 n=       2 arr=33 cfg=(1024,60) reward=+0.975 succ=1.00 lat=380ms cold=0 probes=0 deploys=2
+  [correct_probe   ] t= 7 n=       2 arr=30 cfg=(1024,60) reward=+0.974 succ=1.00 lat=387ms cold=0 probes=0 deploys=2
+  [bo_online       ] t= 0 n=       4 arr=15 cfg=(128,120) reward=+0.927 succ=1.00 lat=2386ms cold=11 probes=1 deploys=1
+  [bo_online       ] t= 1 n=       4 arr=28 cfg=(128,300) reward=+0.935 succ=1.00 lat=2124ms cold=11 probes=2 deploys=2
+  [bo_online       ] t= 2 n=       4 arr=30 cfg=(256,120) reward=+0.953 succ=1.00 lat=1317ms cold=14 probes=3 deploys=3
+  [bo_online       ] t= 3 n=       4 arr=26 cfg=(512,900) reward=+0.972 succ=1.00 lat=599ms cold=7 probes=4 deploys=4
+  [bo_online       ] t= 4 n=       4 arr=30 cfg=(128,60) reward=+0.939 succ=1.00 lat=1996ms cold=11 probes=5 deploys=5
+  [bo_online       ] t= 5 n=       4 arr=36 cfg=(128,120) reward=+0.939 succ=1.00 lat=1988ms cold=11 probes=6 deploys=6
+  [bo_online       ] t= 6 n=       2 arr=33 cfg=(128,300) reward=+0.939 succ=1.00 lat=1995ms cold=11 probes=7 deploys=7
+  [bo_online       ] t= 7 n=       2 arr=30 cfg=(512,300) reward=+0.974 succ=1.00 lat=567ms cold=7 probes=8 deploys=8
+  [probe_random_order] t= 0 n=       4 arr=15 cfg=(512,300) reward=+0.969 succ=1.00 lat=668ms cold=7 probes=1 deploys=1
+  [probe_random_order] t= 1 n=       4 arr=28 cfg=(128,900) reward=+0.938 succ=1.00 lat=2035ms cold=11 probes=2 deploys=2
+  [probe_random_order] t= 2 n=       4 arr=30 cfg=(128,120) reward=+0.937 succ=1.00 lat=2063ms cold=11 probes=3 deploys=3
+  [probe_random_order] t= 3 n=       4 arr=26 cfg=(1024,60) reward=+0.977 succ=1.00 lat=343ms cold=3 probes=4 deploys=4
+  [probe_random_order] t= 4 n=       4 arr=30 cfg=(256,300) reward=+0.966 succ=1.00 lat=963ms cold=6 probes=5 deploys=5
+  [probe_random_order] t= 5 n=       4 arr=36 cfg=(1024,120) reward=+0.976 succ=1.00 lat=353ms cold=3 probes=6 deploys=6
+  [probe_random_order] t= 6 n=       2 arr=33 cfg=(512,60) reward=+0.974 succ=1.00 lat=568ms cold=6 probes=7 deploys=7
+  [probe_random_order] t= 7 n=       2 arr=30 cfg=(128,60) reward=+0.946 succ=1.00 lat=1773ms cold=7 probes=8 deploys=8
+写盘: /home/fan/serverless_exp/results/realtime/ow_c_fb_face_detection_sine.json
+
+===== sebs_110_dynamic_html session 0 =====
+lat_ref=3000ms (relative SLO)
+deploy ow_c_sebs_110_dynamic_html (sebs_110_dynamic_html) kind=python:3.11
+  [provider_default] t= 0 n=  600000 arr=20 cfg=(256,60) reward=+0.894 succ=1.00 lat=835ms cold=8
+  [provider_default] t= 1 n=  600000 arr=11 cfg=(256,60) reward=+0.911 succ=1.00 lat=697ms cold=0
+  [provider_default] t= 2 n=  600000 arr=30 cfg=(256,60) reward=+0.910 succ=1.00 lat=709ms cold=0
+  [provider_default] t= 3 n=  600000 arr=32 cfg=(256,60) reward=+0.912 succ=1.00 lat=690ms cold=0
+  [provider_default] t= 4 n=  600000 arr=40 cfg=(256,60) reward=+0.911 succ=1.00 lat=697ms cold=0
+  [provider_default] t= 5 n=  600000 arr=42 cfg=(256,60) reward=+0.912 succ=1.00 lat=696ms cold=0
+  [provider_default] t= 6 n=  150000 arr=38 cfg=(256,60) reward=+0.977 succ=1.00 lat=179ms cold=0
+  [provider_default] t= 7 n=  150000 arr=39 cfg=(256,60) reward=+0.979 succ=1.00 lat=168ms cold=0
+  [greedy          ] t= 0 n=  600000 arr=20 cfg=(1024,60) reward=+0.926 succ=1.00 lat=468ms cold=9
+  [greedy          ] t= 1 n=  600000 arr=11 cfg=(1024,60) reward=+0.936 succ=1.00 lat=404ms cold=0
+  [greedy          ] t= 2 n=  600000 arr=30 cfg=(256,120) reward=+0.894 succ=1.00 lat=836ms cold=11
+  [greedy          ] t= 3 n=  600000 arr=32 cfg=(256,120) reward=+0.907 succ=1.00 lat=729ms cold=0
+  [greedy          ] t= 4 n=  600000 arr=40 cfg=(256,120) reward=+0.909 succ=1.00 lat=716ms cold=0
+  [greedy          ] t= 5 n=  600000 arr=42 cfg=(256,120) reward=+0.910 succ=1.00 lat=712ms cold=0
+  [greedy          ] t= 6 n=  150000 arr=38 cfg=(1024,60) reward=+0.978 succ=1.00 lat=138ms cold=7
+  [greedy          ] t= 7 n=  150000 arr=39 cfg=(1024,60) reward=+0.983 succ=1.00 lat=107ms cold=0
+  [genie_fixed     ] t= 0 n=  600000 arr=20 cfg=(512,60) reward=+0.941 succ=1.00 lat=429ms cold=7
+  [genie_fixed     ] t= 1 n=  600000 arr=11 cfg=(512,60) reward=+0.948 succ=1.00 lat=377ms cold=0
+  [genie_fixed     ] t= 2 n=  600000 arr=30 cfg=(512,60) reward=+0.947 succ=1.00 lat=388ms cold=0
+  [genie_fixed     ] t= 3 n=  600000 arr=32 cfg=(512,60) reward=+0.947 succ=1.00 lat=388ms cold=0
+  [genie_fixed     ] t= 4 n=  600000 arr=40 cfg=(512,60) reward=+0.945 succ=1.00 lat=399ms cold=0
+  [genie_fixed     ] t= 5 n=  600000 arr=42 cfg=(512,60) reward=+0.946 succ=1.00 lat=395ms cold=0
+  [genie_fixed     ] t= 6 n=  150000 arr=38 cfg=(512,60) reward=+0.984 succ=1.00 lat=117ms cold=0
+  [genie_fixed     ] t= 7 n=  150000 arr=39 cfg=(512,60) reward=+0.985 succ=1.00 lat=110ms cold=0
+  [prior_only      ] t= 0 n=  600000 arr=20 cfg=(128,60) reward=+0.794 succ=1.00 lat=1689ms cold=9
+  [prior_only      ] t= 1 n=  600000 arr=11 cfg=(128,60) reward=+0.832 succ=1.00 lat=1378ms cold=0
+  [prior_only      ] t= 2 n=  600000 arr=30 cfg=(128,60) reward=+0.836 succ=1.00 lat=1342ms cold=0
+  [prior_only      ] t= 3 n=  600000 arr=32 cfg=(128,60) reward=+0.835 succ=1.00 lat=1350ms cold=0
+  [prior_only      ] t= 4 n=  600000 arr=40 cfg=(128,60) reward=+0.838 succ=1.00 lat=1329ms cold=0
+  [prior_only      ] t= 5 n=  600000 arr=42 cfg=(128,60) reward=+0.838 succ=1.00 lat=1328ms cold=0
+  [prior_only      ] t= 6 n=  150000 arr=38 cfg=(128,60) reward=+0.962 succ=1.00 lat=314ms cold=0
+  [prior_only      ] t= 7 n=  150000 arr=39 cfg=(128,60) reward=+0.959 succ=1.00 lat=334ms cold=0
+  [history_correct ] t= 0 n=  600000 arr=20 cfg=(1024,60) reward=+0.934 succ=1.00 lat=416ms cold=6 probes=0 deploys=1
+  [history_correct ] t= 1 n=  600000 arr=11 cfg=(1024,60) reward=+0.940 succ=1.00 lat=378ms cold=0 probes=0 deploys=1
+  [history_correct ] t= 2 n=  600000 arr=30 cfg=(1024,60) reward=+0.942 succ=1.00 lat=365ms cold=0 probes=0 deploys=1
+  [history_correct ] t= 3 n=  600000 arr=32 cfg=(256,300) reward=+0.899 succ=1.00 lat=795ms cold=10 probes=0 deploys=2
+  [history_correct ] t= 4 n=  600000 arr=40 cfg=(256,300) reward=+0.907 succ=1.00 lat=732ms cold=1 probes=0 deploys=2
+  [history_correct ] t= 5 n=  600000 arr=42 cfg=(256,300) reward=+0.908 succ=1.00 lat=727ms cold=0 probes=0 deploys=2
+  [history_correct ] t= 6 n=  150000 arr=38 cfg=(1024,60) reward=+0.978 succ=1.00 lat=140ms cold=8 probes=0 deploys=3
+  [history_correct ] t= 7 n=  150000 arr=39 cfg=(1024,60) reward=+0.982 succ=1.00 lat=115ms cold=0 probes=0 deploys=3
+  [correct_probe   ] t= 0 n=  600000 arr=20 cfg=(1024,60) reward=+0.926 succ=1.00 lat=466ms cold=8 probes=0 deploys=1
+  [correct_probe   ] t= 1 n=  600000 arr=11 cfg=(1024,60) reward=+0.937 succ=1.00 lat=398ms cold=0 probes=0 deploys=1
+  [correct_probe   ] t= 2 n=  600000 arr=30 cfg=(1024,60) reward=+0.934 succ=1.00 lat=418ms cold=0 probes=0 deploys=1
+  [correct_probe   ] t= 3 n=  600000 arr=32 cfg=(256,300) reward=+0.894 succ=1.00 lat=832ms cold=11 probes=0 deploys=2
+  [correct_probe   ] t= 4 n=  600000 arr=40 cfg=(256,300) reward=+0.909 succ=1.00 lat=716ms cold=0 probes=0 deploys=2
+  [correct_probe   ] t= 5 n=  600000 arr=42 cfg=(256,300) reward=+0.908 succ=1.00 lat=720ms cold=0 probes=0 deploys=2
+  [correct_probe   ] t= 6 n=  150000 arr=38 cfg=(1024,60) reward=+0.980 succ=1.00 lat=129ms cold=6 probes=0 deploys=3
+  [correct_probe   ] t= 7 n=  150000 arr=39 cfg=(1024,60) reward=+0.982 succ=1.00 lat=114ms cold=0 probes=0 deploys=3
+  [bo_online       ] t= 0 n=  600000 arr=20 cfg=(128,120) reward=+0.805 succ=1.00 lat=1597ms cold=9 probes=1 deploys=1
+  [bo_online       ] t= 1 n=  600000 arr=11 cfg=(128,300) reward=+0.766 succ=1.00 lat=1924ms cold=9 probes=2 deploys=2
+  [bo_online       ] t= 2 n=  600000 arr=30 cfg=(256,120) reward=+0.881 succ=1.00 lat=935ms cold=14 probes=3 deploys=3
+  [bo_online       ] t= 3 n=  600000 arr=32 cfg=(512,900) reward=+0.942 succ=1.00 lat=420ms cold=7 probes=4 deploys=4
+  [bo_online       ] t= 4 n=  600000 arr=40 cfg=(128,60) reward=+0.808 succ=1.00 lat=1572ms cold=11 probes=5 deploys=5
+  [bo_online       ] t= 5 n=  600000 arr=42 cfg=(128,120) reward=+0.811 succ=1.00 lat=1551ms cold=11 probes=6 deploys=6
+  [bo_online       ] t= 6 n=  150000 arr=38 cfg=(128,300) reward=+0.939 succ=1.00 lat=498ms cold=11 probes=7 deploys=7
+  [bo_online       ] t= 7 n=  150000 arr=39 cfg=(512,300) reward=+0.982 succ=1.00 lat=133ms cold=7 probes=8 deploys=8
+  [probe_random_order] t= 0 n=  600000 arr=20 cfg=(512,300) reward=+0.941 succ=1.00 lat=426ms cold=7 probes=1 deploys=1
+  [probe_random_order] t= 1 n=  600000 arr=11 cfg=(128,900) reward=+0.767 succ=1.00 lat=1915ms cold=11 probes=2 deploys=2
+  [probe_random_order] t= 2 n=  600000 arr=30 cfg=(128,120) reward=+0.789 succ=1.00 lat=1731ms cold=12 probes=3 deploys=3
+  [probe_random_order] t= 3 n=  600000 arr=32 cfg=(1024,60) reward=+0.943 succ=1.00 lat=362ms cold=3 probes=4 deploys=4
+  [probe_random_order] t= 4 n=  600000 arr=40 cfg=(256,300) reward=+0.908 succ=1.00 lat=726ms cold=6 probes=5 deploys=5
+  [probe_random_order] t= 5 n=  600000 arr=42 cfg=(1024,120) reward=+0.943 succ=1.00 lat=362ms cold=3 probes=6 deploys=6
+  [probe_random_order] t= 6 n=  150000 arr=38 cfg=(1024,120) reward=+0.982 succ=1.00 lat=116ms cold=4 probes=7 deploys=8
+  [probe_random_order] t= 7 n=  150000 arr=39 cfg=(128,60) reward=+0.953 succ=1.00 lat=386ms cold=5 probes=8 deploys=9
+
+===== sebs_110_dynamic_html session 1 =====
+lat_ref=3000ms (relative SLO)
+deploy ow_c_sebs_110_dynamic_html (sebs_110_dynamic_html) kind=python:3.11
+  [provider_default] t= 0 n=  600000 arr=16 cfg=(256,60) reward=+0.893 succ=1.00 lat=839ms cold=9
+  [provider_default] t= 1 n=  600000 arr=29 cfg=(256,60) reward=+0.913 succ=1.00 lat=687ms cold=0
+  [provider_default] t= 2 n=  600000 arr=29 cfg=(256,60) reward=+0.915 succ=1.00 lat=669ms cold=0
+  [provider_default] t= 3 n=  600000 arr=36 cfg=(256,60) reward=+0.913 succ=1.00 lat=687ms cold=0
+  [provider_default] t= 4 n=  600000 arr=31 cfg=(256,60) reward=+0.913 succ=1.00 lat=682ms cold=0
+  [provider_default] t= 5 n=  600000 arr=31 cfg=(256,60) reward=+0.915 succ=1.00 lat=671ms cold=0
+  [provider_default] t= 6 n=  150000 arr=27 cfg=(256,60) reward=+0.979 succ=1.00 lat=166ms cold=0
+  [provider_default] t= 7 n=  150000 arr=26 cfg=(256,60) reward=+0.978 succ=1.00 lat=170ms cold=0
+  [greedy          ] t= 0 n=  600000 arr=16 cfg=(1024,60) reward=+0.927 succ=1.00 lat=460ms cold=8
+  [greedy          ] t= 1 n=  600000 arr=29 cfg=(1024,60) reward=+0.936 succ=1.00 lat=402ms cold=0
+  [greedy          ] t= 2 n=  600000 arr=29 cfg=(256,120) reward=+0.879 succ=1.00 lat=952ms cold=13
+  [greedy          ] t= 3 n=  600000 arr=36 cfg=(256,120) reward=+0.904 succ=1.00 lat=754ms cold=0
+  [greedy          ] t= 4 n=  600000 arr=31 cfg=(256,120) reward=+0.909 succ=1.00 lat=718ms cold=0
+  [greedy          ] t= 5 n=  600000 arr=31 cfg=(256,120) reward=+0.908 succ=1.00 lat=725ms cold=0
+  [greedy          ] t= 6 n=  150000 arr=27 cfg=(1024,60) reward=+0.976 succ=1.00 lat=148ms cold=7
+  [greedy          ] t= 7 n=  150000 arr=26 cfg=(1024,60) reward=+0.984 succ=1.00 lat=100ms cold=0
+  [genie_fixed     ] t= 0 n=  600000 arr=16 cfg=(512,60) reward=+0.940 succ=1.00 lat=440ms cold=7
+  [genie_fixed     ] t= 1 n=  600000 arr=29 cfg=(512,60) reward=+0.948 succ=1.00 lat=375ms cold=0
+  [genie_fixed     ] t= 2 n=  600000 arr=29 cfg=(512,60) reward=+0.949 succ=1.00 lat=374ms cold=0
+  [genie_fixed     ] t= 3 n=  600000 arr=36 cfg=(512,60) reward=+0.948 succ=1.00 lat=379ms cold=0
+  [genie_fixed     ] t= 4 n=  600000 arr=31 cfg=(512,60) reward=+0.946 succ=1.00 lat=391ms cold=0
+  [genie_fixed     ] t= 5 n=  600000 arr=31 cfg=(512,60) reward=+0.948 succ=1.00 lat=377ms cold=0
+  [genie_fixed     ] t= 6 n=  150000 arr=27 cfg=(512,60) reward=+0.985 succ=1.00 lat=112ms cold=0
+  [genie_fixed     ] t= 7 n=  150000 arr=26 cfg=(512,60) reward=+0.984 succ=1.00 lat=114ms cold=0
+  [prior_only      ] t= 0 n=  600000 arr=16 cfg=(128,60) reward=+0.815 succ=1.00 lat=1518ms cold=6
+  [prior_only      ] t= 1 n=  600000 arr=29 cfg=(128,60) reward=+0.840 succ=1.00 lat=1313ms cold=0
+  [prior_only      ] t= 2 n=  600000 arr=29 cfg=(128,60) reward=+0.838 succ=1.00 lat=1326ms cold=0
+  [prior_only      ] t= 3 n=  600000 arr=36 cfg=(128,60) reward=+0.836 succ=1.00 lat=1349ms cold=0
+  [prior_only      ] t= 4 n=  600000 arr=31 cfg=(128,60) reward=+0.837 succ=1.00 lat=1341ms cold=0
+  [prior_only      ] t= 5 n=  600000 arr=31 cfg=(128,60) reward=+0.838 succ=1.00 lat=1331ms cold=0
+  [prior_only      ] t= 6 n=  150000 arr=27 cfg=(128,60) reward=+0.959 succ=1.00 lat=340ms cold=0
+  [prior_only      ] t= 7 n=  150000 arr=26 cfg=(128,60) reward=+0.962 succ=1.00 lat=310ms cold=0
+  [history_correct ] t= 0 n=  600000 arr=16 cfg=(1024,60) reward=+0.933 succ=1.00 lat=426ms cold=6 probes=0 deploys=1
+  [history_correct ] t= 1 n=  600000 arr=29 cfg=(1024,60) reward=+0.942 succ=1.00 lat=368ms cold=0 probes=0 deploys=1
+  [history_correct ] t= 2 n=  600000 arr=29 cfg=(1024,60) reward=+0.935 succ=1.00 lat=410ms cold=0 probes=0 deploys=1
+  [history_correct ] t= 3 n=  600000 arr=36 cfg=(256,300) reward=+0.896 succ=1.00 lat=820ms cold=11 probes=0 deploys=2
+  [history_correct ] t= 4 n=  600000 arr=31 cfg=(256,300) reward=+0.907 succ=1.00 lat=733ms cold=0 probes=0 deploys=2
+  [history_correct ] t= 5 n=  600000 arr=31 cfg=(256,300) reward=+0.909 succ=1.00 lat=716ms cold=0 probes=0 deploys=2
+  [history_correct ] t= 6 n=  150000 arr=27 cfg=(1024,60) reward=+0.978 succ=1.00 lat=139ms cold=6 probes=0 deploys=3
+  [history_correct ] t= 7 n=  150000 arr=26 cfg=(1024,60) reward=+0.982 succ=1.00 lat=114ms cold=0 probes=0 deploys=3
+  [correct_probe   ] t= 0 n=  600000 arr=16 cfg=(1024,60) reward=+0.932 succ=1.00 lat=431ms cold=6 probes=0 deploys=1
+  [correct_probe   ] t= 1 n=  600000 arr=29 cfg=(1024,60) reward=+0.940 succ=1.00 lat=378ms cold=0 probes=0 deploys=1
+  [correct_probe   ] t= 2 n=  600000 arr=29 cfg=(1024,60) reward=+0.940 succ=1.00 lat=376ms cold=0 probes=0 deploys=1
+  [correct_probe   ] t= 3 n=  600000 arr=36 cfg=(256,300) reward=+0.899 succ=1.00 lat=798ms cold=11 probes=0 deploys=2
+  [correct_probe   ] t= 4 n=  600000 arr=31 cfg=(256,300) reward=+0.911 succ=1.00 lat=698ms cold=0 probes=0 deploys=2
+  [correct_probe   ] t= 5 n=  600000 arr=31 cfg=(256,300) reward=+0.912 succ=1.00 lat=692ms cold=0 probes=0 deploys=2
+  [correct_probe   ] t= 6 n=  150000 arr=27 cfg=(1024,60) reward=+0.977 succ=1.00 lat=147ms cold=7 probes=0 deploys=3
+  [correct_probe   ] t= 7 n=  150000 arr=26 cfg=(1024,60) reward=+0.982 succ=1.00 lat=116ms cold=0 probes=0 deploys=3
+  [bo_online       ] t= 0 n=  600000 arr=16 cfg=(128,120) reward=+0.786 succ=1.00 lat=1758ms cold=11 probes=1 deploys=1
+  [bo_online       ] t= 1 n=  600000 arr=29 cfg=(128,300) reward=+0.802 succ=1.00 lat=1626ms cold=11 probes=2 deploys=2
+  [bo_online       ] t= 2 n=  600000 arr=29 cfg=(256,120) reward=+0.882 succ=1.00 lat=929ms cold=14 probes=3 deploys=3
+  [bo_online       ] t= 3 n=  600000 arr=36 cfg=(512,900) reward=+0.944 succ=1.00 lat=408ms cold=7 probes=4 deploys=4
+  [bo_online       ] t= 4 n=  600000 arr=31 cfg=(128,60) reward=+0.804 succ=1.00 lat=1609ms cold=12 probes=5 deploys=5
+  [bo_online       ] t= 5 n=  600000 arr=31 cfg=(128,120) reward=+0.801 succ=1.00 lat=1635ms cold=12 probes=6 deploys=6
+  [bo_online       ] t= 6 n=  150000 arr=27 cfg=(128,300) reward=+0.924 succ=1.00 lat=621ms cold=12 probes=7 deploys=7
+  [bo_online       ] t= 7 n=  150000 arr=26 cfg=(512,300) reward=+0.980 succ=1.00 lat=144ms cold=7 probes=8 deploys=8
+  [probe_random_order] t= 0 n=  600000 arr=16 cfg=(512,300) reward=+0.935 succ=1.00 lat=470ms cold=7 probes=1 deploys=1
+  [probe_random_order] t= 1 n=  600000 arr=29 cfg=(128,900) reward=+0.805 succ=1.00 lat=1600ms cold=11 probes=2 deploys=2
+  [probe_random_order] t= 2 n=  600000 arr=29 cfg=(128,120) reward=+0.803 succ=1.00 lat=1620ms cold=11 probes=3 deploys=3
+  [probe_random_order] t= 3 n=  600000 arr=36 cfg=(1024,60) reward=+0.943 succ=1.00 lat=361ms cold=3 probes=4 deploys=4
+  [probe_random_order] t= 4 n=  600000 arr=31 cfg=(256,300) reward=+0.915 succ=1.00 lat=666ms cold=4 probes=5 deploys=5
+  [probe_random_order] t= 5 n=  600000 arr=31 cfg=(1024,120) reward=+0.943 succ=1.00 lat=361ms cold=3 probes=6 deploys=6
+  [probe_random_order] t= 6 n=  150000 arr=27 cfg=(1024,120) reward=+0.980 succ=1.00 lat=125ms cold=4 probes=7 deploys=8
+  [probe_random_order] t= 7 n=  150000 arr=26 cfg=(128,60) reward=+0.948 succ=1.00 lat=425ms cold=5 probes=8 deploys=9
+
+===== sebs_110_dynamic_html session 2 =====
+lat_ref=3000ms (relative SLO)
+deploy ow_c_sebs_110_dynamic_html (sebs_110_dynamic_html) kind=python:3.11
+  [provider_default] t= 0 n=  600000 arr=15 cfg=(256,60) reward=+0.892 succ=1.00 lat=853ms cold=9
+  [provider_default] t= 1 n=  600000 arr=28 cfg=(256,60) reward=+0.912 succ=1.00 lat=694ms cold=0
+  [provider_default] t= 2 n=  600000 arr=30 cfg=(256,60) reward=+0.909 succ=1.00 lat=715ms cold=0
+  [provider_default] t= 3 n=  600000 arr=26 cfg=(256,60) reward=+0.914 succ=1.00 lat=676ms cold=0
+  [provider_default] t= 4 n=  600000 arr=30 cfg=(256,60) reward=+0.912 succ=1.00 lat=696ms cold=0
+  [provider_default] t= 5 n=  600000 arr=36 cfg=(256,60) reward=+0.911 succ=1.00 lat=704ms cold=0
+  [provider_default] t= 6 n=  150000 arr=33 cfg=(256,60) reward=+0.977 succ=1.00 lat=185ms cold=0
+  [provider_default] t= 7 n=  150000 arr=30 cfg=(256,60) reward=+0.981 succ=1.00 lat=151ms cold=0
+  [greedy          ] t= 0 n=  600000 arr=15 cfg=(1024,60) reward=+0.930 succ=1.00 lat=439ms cold=6
+  [greedy          ] t= 1 n=  600000 arr=28 cfg=(1024,60) reward=+0.940 succ=1.00 lat=377ms cold=0
+  [greedy          ] t= 2 n=  600000 arr=30 cfg=(256,120) reward=+0.902 succ=1.00 lat=770ms cold=9
+  [greedy          ] t= 3 n=  600000 arr=26 cfg=(256,120) reward=+0.910 succ=1.00 lat=706ms cold=0
+  [greedy          ] t= 4 n=  600000 arr=30 cfg=(256,120) reward=+0.913 succ=1.00 lat=681ms cold=0
+  [greedy          ] t= 5 n=  600000 arr=36 cfg=(256,120) reward=+0.909 succ=1.00 lat=715ms cold=0
+  [greedy          ] t= 6 n=  150000 arr=33 cfg=(1024,60) reward=+0.978 succ=1.00 lat=139ms cold=6
+  [greedy          ] t= 7 n=  150000 arr=30 cfg=(1024,60) reward=+0.982 succ=1.00 lat=114ms cold=0
+  [genie_fixed     ] t= 0 n=  600000 arr=15 cfg=(512,60) reward=+0.939 succ=1.00 lat=446ms cold=7
+  [genie_fixed     ] t= 1 n=  600000 arr=28 cfg=(512,60) reward=+0.948 succ=1.00 lat=378ms cold=0
+  [genie_fixed     ] t= 2 n=  600000 arr=30 cfg=(512,60) reward=+0.946 succ=1.00 lat=392ms cold=0
+  [genie_fixed     ] t= 3 n=  600000 arr=26 cfg=(512,60) reward=+0.945 succ=1.00 lat=398ms cold=0
+  [genie_fixed     ] t= 4 n=  600000 arr=30 cfg=(512,60) reward=+0.945 succ=1.00 lat=397ms cold=0
+  [genie_fixed     ] t= 5 n=  600000 arr=36 cfg=(512,60) reward=+0.948 succ=1.00 lat=377ms cold=0
+  [genie_fixed     ] t= 6 n=  150000 arr=33 cfg=(512,60) reward=+0.983 succ=1.00 lat=126ms cold=0
+  [genie_fixed     ] t= 7 n=  150000 arr=30 cfg=(512,60) reward=+0.984 succ=1.00 lat=116ms cold=0
+  [prior_only      ] t= 0 n=  600000 arr=15 cfg=(128,60) reward=+0.795 succ=1.00 lat=1679ms cold=9
+  [prior_only      ] t= 1 n=  600000 arr=28 cfg=(128,60) reward=+0.835 succ=1.00 lat=1353ms cold=0
+  [prior_only      ] t= 2 n=  600000 arr=30 cfg=(128,60) reward=+0.839 succ=1.00 lat=1318ms cold=0
+  [prior_only      ] t= 3 n=  600000 arr=26 cfg=(128,60) reward=+0.840 succ=1.00 lat=1314ms cold=0
+  [prior_only      ] t= 4 n=  600000 arr=30 cfg=(128,60) reward=+0.838 succ=1.00 lat=1326ms cold=0
+  [prior_only      ] t= 5 n=  600000 arr=36 cfg=(128,60) reward=+0.837 succ=1.00 lat=1336ms cold=1
+  [prior_only      ] t= 6 n=  150000 arr=33 cfg=(128,60) reward=+0.958 succ=1.00 lat=343ms cold=0
+  [prior_only      ] t= 7 n=  150000 arr=30 cfg=(128,60) reward=+0.960 succ=1.00 lat=330ms cold=0
+  [history_correct ] t= 0 n=  600000 arr=15 cfg=(1024,60) reward=+0.926 succ=1.00 lat=467ms cold=7 probes=0 deploys=1
+  [history_correct ] t= 1 n=  600000 arr=28 cfg=(1024,60) reward=+0.937 succ=1.00 lat=395ms cold=0 probes=0 deploys=1
+  [history_correct ] t= 2 n=  600000 arr=30 cfg=(1024,60) reward=+0.940 succ=1.00 lat=379ms cold=0 probes=0 deploys=1
+  [history_correct ] t= 3 n=  600000 arr=26 cfg=(256,300) reward=+0.884 succ=1.00 lat=911ms cold=13 probes=0 deploys=2
+  [history_correct ] t= 4 n=  600000 arr=30 cfg=(256,300) reward=+0.901 succ=1.00 lat=779ms cold=0 probes=0 deploys=2
+  [history_correct ] t= 5 n=  600000 arr=36 cfg=(256,300) reward=+0.904 succ=1.00 lat=756ms cold=0 probes=0 deploys=2
+  [history_correct ] t= 6 n=  150000 arr=33 cfg=(1024,60) reward=+0.976 succ=1.00 lat=151ms cold=9 probes=0 deploys=3
+  [history_correct ] t= 7 n=  150000 arr=30 cfg=(1024,120) reward=+0.975 succ=1.00 lat=155ms cold=9 probes=0 deploys=4
+  [correct_probe   ] t= 0 n=  600000 arr=15 cfg=(1024,60) reward=+0.920 succ=1.00 lat=506ms cold=9 probes=0 deploys=1
+  [correct_probe   ] t= 1 n=  600000 arr=28 cfg=(1024,60) reward=+0.933 succ=1.00 lat=423ms cold=0 probes=0 deploys=1
+  [correct_probe   ] t= 2 n=  600000 arr=30 cfg=(1024,60) reward=+0.932 succ=1.00 lat=427ms cold=0 probes=0 deploys=1
+  [correct_probe   ] t= 3 n=  600000 arr=26 cfg=(256,300) reward=+0.887 succ=1.00 lat=888ms cold=13 probes=0 deploys=2
+  [correct_probe   ] t= 4 n=  600000 arr=30 cfg=(256,300) reward=+0.907 succ=1.00 lat=728ms cold=0 probes=0 deploys=2
+  [correct_probe   ] t= 5 n=  600000 arr=36 cfg=(256,300) reward=+0.909 succ=1.00 lat=716ms cold=0 probes=0 deploys=2
+  [correct_probe   ] t= 6 n=  150000 arr=33 cfg=(1024,60) reward=+0.977 succ=1.00 lat=147ms cold=9 probes=0 deploys=3
+  [correct_probe   ] t= 7 n=  150000 arr=30 cfg=(1024,120) reward=+0.976 succ=1.00 lat=153ms cold=9 probes=0 deploys=4
+  [bo_online       ] t= 0 n=  600000 arr=15 cfg=(128,120) reward=+0.760 succ=1.00 lat=1966ms cold=15 probes=1 deploys=1
+  [bo_online       ] t= 1 n=  600000 arr=28 cfg=(128,300) reward=+0.771 succ=1.00 lat=1878ms cold=18 probes=2 deploys=2
+  [bo_online       ] t= 2 n=  600000 arr=30 cfg=(256,120) reward=+0.882 succ=1.00 lat=928ms cold=14 probes=3 deploys=3
+  [bo_online       ] t= 3 n=  600000 arr=26 cfg=(512,900) reward=+0.942 succ=1.00 lat=424ms cold=7 probes=4 deploys=4
+  [bo_online       ] t= 4 n=  600000 arr=30 cfg=(128,60) reward=+0.805 succ=1.00 lat=1598ms cold=11 probes=5 deploys=5
+  [bo_online       ] t= 5 n=  600000 arr=36 cfg=(128,120) reward=+0.805 succ=1.00 lat=1596ms cold=11 probes=6 deploys=6
+  [bo_online       ] t= 6 n=  150000 arr=33 cfg=(128,300) reward=+0.937 succ=1.00 lat=513ms cold=11 probes=7 deploys=7
+  [bo_online       ] t= 7 n=  150000 arr=30 cfg=(512,300) reward=+0.981 succ=1.00 lat=139ms cold=7 probes=8 deploys=8
+  [probe_random_order] t= 0 n=  600000 arr=15 cfg=(512,300) reward=+0.937 succ=1.00 lat=456ms cold=7 probes=1 deploys=1
+  [probe_random_order] t= 1 n=  600000 arr=28 cfg=(128,900) reward=+0.795 succ=1.00 lat=1679ms cold=12 probes=2 deploys=2
+  [probe_random_order] t= 2 n=  600000 arr=30 cfg=(128,120) reward=+0.797 succ=1.00 lat=1664ms cold=12 probes=3 deploys=3
+  [probe_random_order] t= 3 n=  600000 arr=26 cfg=(1024,60) reward=+0.941 succ=1.00 lat=371ms cold=3 probes=4 deploys=4
+  [probe_random_order] t= 4 n=  600000 arr=30 cfg=(256,300) reward=+0.909 succ=1.00 lat=717ms cold=6 probes=5 deploys=5
+  [probe_random_order] t= 5 n=  600000 arr=36 cfg=(1024,120) reward=+0.943 succ=1.00 lat=359ms cold=3 probes=6 deploys=6
+  [probe_random_order] t= 6 n=  150000 arr=33 cfg=(1024,120) reward=+0.980 succ=1.00 lat=127ms cold=4 probes=7 deploys=8
+  [probe_random_order] t= 7 n=  150000 arr=30 cfg=(128,60) reward=+0.952 succ=1.00 lat=395ms cold=3 probes=8 deploys=9
+写盘: /home/fan/serverless_exp/results/realtime/ow_c_sebs_110_dynamic_html_sine.json
+
+===== xfb_text_encrypt session 0 =====
+lat_ref=11533ms (relative SLO)
+deploy ow_c_xfb_text_encrypt (xfb_text_encrypt) kind=python:3.11
+  [provider_default] t= 0 n=     512 arr=20 cfg=(256,60) reward=+0.626 succ=1.00 lat=9176ms cold=4
+  [provider_default] t= 1 n=     512 arr=11 cfg=(256,60) reward=+0.630 succ=1.00 lat=9074ms cold=0
+  [provider_default] t= 2 n=     512 arr=30 cfg=(256,60) reward=+0.629 succ=1.00 lat=9109ms cold=0
+  [provider_default] t= 3 n=     512 arr=32 cfg=(256,60) reward=+0.634 succ=1.00 lat=8977ms cold=0
+  [provider_default] t= 4 n=     512 arr=40 cfg=(256,60) reward=+0.637 succ=1.00 lat=8910ms cold=0
+  [provider_default] t= 5 n=     512 arr=42 cfg=(256,60) reward=+0.637 succ=1.00 lat=8906ms cold=1
+  [provider_default] t= 6 n=     181 arr=38 cfg=(256,60) reward=+0.908 succ=1.00 lat=2254ms cold=0
+  [provider_default] t= 7 n=     181 arr=39 cfg=(256,60) reward=+0.907 succ=1.00 lat=2274ms cold=0
+  [greedy          ] t= 0 n=     512 arr=20 cfg=(128,120) reward=+0.446 succ=1.00 lat=19912ms cold=5
+  [greedy          ] t= 1 n=     512 arr=11 cfg=(128,120) reward=+0.456 succ=1.00 lat=18021ms cold=0
+  [greedy          ] t= 2 n=     512 arr=30 cfg=(128,120) reward=+0.436 succ=1.00 lat=21872ms cold=0
+  [greedy          ] t= 3 n=     512 arr=32 cfg=(128,120) reward=+0.424 succ=1.00 lat=24238ms cold=0
+  [greedy          ] t= 4 n=     512 arr=40 cfg=(128,120) reward=+0.419 succ=1.00 lat=25058ms cold=0
+  [greedy          ] t= 5 n=     512 arr=42 cfg=(128,120) reward=+0.453 succ=1.00 lat=18701ms cold=0
+  [greedy          ] t= 6 n=     181 arr=38 cfg=(128,120) reward=+0.845 succ=1.00 lat=4361ms cold=0
+  [greedy          ] t= 7 n=     181 arr=39 cfg=(128,120) reward=+0.845 succ=1.00 lat=4350ms cold=0
+  [genie_fixed     ] t= 0 n=     512 arr=20 cfg=(128,60) reward=+0.457 succ=1.00 lat=17907ms cold=6
+  [genie_fixed     ] t= 1 n=     512 arr=11 cfg=(128,60) reward=+0.458 succ=1.00 lat=17596ms cold=0
+  [genie_fixed     ] t= 2 n=     512 arr=30 cfg=(128,60) reward=+0.458 succ=1.00 lat=17642ms cold=0
+  [genie_fixed     ] t= 3 n=     512 arr=32 cfg=(128,60) reward=+0.457 succ=1.00 lat=17799ms cold=0
+  [genie_fixed     ] t= 4 n=     512 arr=40 cfg=(128,60) reward=+0.458 succ=1.00 lat=17612ms cold=0
+  [genie_fixed     ] t= 5 n=     512 arr=42 cfg=(128,60) reward=+0.453 succ=0.98 lat=17592ms cold=1
+Traceback (most recent call last):
+  File "/home/fan/serverless_exp/code/realtime/ow_policy_eval.py", line 639, in <module>
+    main()
+  File "/home/fan/serverless_exp/code/realtime/ow_policy_eval.py", line 620, in main
+    all_rows += run_real(fn, a.policies, a.pattern, a.windows,
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/fan/serverless_exp/code/realtime/ow_policy_eval.py", line 532, in run_real
+    deploy(act_name, spec, mem, to)
+  File "/home/fan/serverless_exp/code/realtime/ow_policy_eval.py", line 164, in deploy
+    raise RuntimeError(f"deploy {name}@{mem}/{timeout_s}s 失败: {err or out}")
+RuntimeError: deploy ow_c_xfb_text_encrypt@512/60s 失败: error: Invalid argument(s). Unable to get action 'ow_c_xfb_text_encrypt': Get "http://172.17.0.1:3233/api/v1/namespaces/_/actions/ow_c_xfb_text_encrypt?code=false": dial tcp 172.17.0.1:3233: connect: connection refused
+Run 'wsk --help' for usage.

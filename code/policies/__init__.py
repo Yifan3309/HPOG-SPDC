@@ -67,9 +67,10 @@ class GreedyPolicy:
         lat_score = 1.0 - min(billed / 3000.0, 1.0)
         cost_score = 1.0 - min(cost / 1e-4, 1.0)
         sla = 1.0 if (billed < 500.0 and ok) else 0.0
+        avail = 1.0 if ok else 0.0
         from faasenv.env import REWARD_WEIGHTS, SWITCH_PENALTY
         s = (REWARD_WEIGHTS["latency"] * lat_score + REWARD_WEIGHTS["cost"] * cost_score
-             + REWARD_WEIGHTS["sla"] * sla)
+             + REWARD_WEIGHTS["sla"] * sla + REWARD_WEIGHTS["availability"] * avail)
         if self.env._last_action is not None and self.env.space.get_configuration(
                 self.env._last_action).as_tuple() != cfg.as_tuple():
             s -= SWITCH_PENALTY
@@ -87,12 +88,10 @@ class OraclePolicy:
         self.env = env
 
     def act(self, obs, info=None) -> int:
-        snap = self.env.snapshot()
+        # 经 env.probe 枚举（与 BO 同口径：探测计数并计成本）。
         best, best_r = 0, -1e18
         for a in range(self.env.space.n_actions):
-            self.env.restore(snap)
-            _, r, term, trunc, _ = self.env.step(a)
+            r = self.env.probe(a)
             if r > best_r:
                 best, best_r = a, r
-        self.env.restore(snap)
         return best

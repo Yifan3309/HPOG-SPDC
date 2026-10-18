@@ -14,3 +14,6 @@ dataset/reports/
 
 # 本地归档：历史测试物（不入库）
 archive/
+
+# gate 用 venv（torch+numpy<2）
+.venv-gate/

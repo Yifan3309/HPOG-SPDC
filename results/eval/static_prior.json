@@ -1,0 +1,17 @@
+{
+ "class": {
+  "n_rows": 179,
+  "n_funcs": 179,
+  "mae_log": {
+   "log_multi": 0.1667,
+   "log_rss": 0.3781
+  },
+  "core_acc": 0.8324,
+  "mem_acc": 0.8156
+ },
+ "time": {
+  "n_rows": 117,
+  "n_funcs": 14,
+  "mae_log_t1": 1.6995
+ }
+}

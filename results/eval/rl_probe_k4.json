@@ -1,0 +1,81 @@
+{
+ "functions": [
+  "fb_matmul",
+  "xfb_multimedia_resnet",
+  "fb_face_detection",
+  "xfb_text_encrypt",
+  "sebs_110_dynamic_html"
+ ],
+ "patterns": [
+  "sine",
+  "spike",
+  "decay",
+  "random"
+ ],
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "train_seeds": [
+  0,
+  1
+ ],
+ "timesteps": 100000,
+ "k_max": 4,
+ "noise": "median",
+ "variant": "static_n+prior6",
+ "agg": {
+  "reward_per_step": 0.51443,
+  "reward_per_step_std": 0.00331,
+  "latency": 11561.97405,
+  "latency_std": 791.68013,
+  "success": 0.92729,
+  "success_std": 0.00651,
+  "cold": 0.01203,
+  "cold_std": 0.00075,
+  "cost": 0.18171,
+  "cost_std": 0.00965,
+  "probes": 189.58334,
+  "probes_std": 0.41666
+ },
+ "per_train_seed": [
+  {
+   "reward_per_step": 0.51774,
+   "latency": 10770.29392,
+   "success": 0.93381,
+   "cold": 0.01278,
+   "cost": 0.17206,
+   "probes": 189.16667,
+   "terminated_rate": 0.0,
+   "n_episodes": 60
+  },
+  {
+   "reward_per_step": 0.51113,
+   "latency": 12353.65418,
+   "success": 0.92078,
+   "cold": 0.01127,
+   "cost": 0.19136,
+   "probes": 190.0,
+   "terminated_rate": 0.0,
+   "n_episodes": 60
+  }
+ ],
+ "context": {
+  "baselines": {
+   "random": 0.52256,
+   "provider_default": 0.28604,
+   "greedy": 0.39749,
+   "greedy_full": 0.1333,
+   "bo_online": 0.51129,
+   "prior_only": 0.21417,
+   "rule_probe": 0.53509
+  },
+  "variants": {
+   "load_only": 0.55853,
+   "static_only": 0.57322,
+   "n_only": 0.57895,
+   "static_n": 0.54673
+  }
+ }
+}

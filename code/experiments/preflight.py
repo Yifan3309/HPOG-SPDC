@@ -102,8 +102,8 @@ def _run_trace(fn, pattern, seed, actions):
 def check_env(items):
     profiles = load_profiles()
     fns = [FunctionProfile(p) for p in profiles]
-    if CONFIG.n_actions != 48 or OBS_DIM != 26:
-        return items.append(("D. 环境自检", "FAIL", f"n_actions={CONFIG.n_actions} obs_dim={OBS_DIM}"))
+    if CONFIG.n_actions != 48:
+        return items.append(("D. 环境自检", "FAIL", f"n_actions={CONFIG.n_actions}"))
     # 维度
     fn = fns[0]
     sm = ServiceModel({fn.name: fn})

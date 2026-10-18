@@ -1,0 +1,98 @@
+{
+ "functions": [
+  "fb_matmul",
+  "xfb_multimedia_resnet",
+  "fb_face_detection",
+  "xfb_text_encrypt",
+  "sebs_110_dynamic_html"
+ ],
+ "patterns": [
+  "sine",
+  "spike",
+  "decay",
+  "random"
+ ],
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "budget": 4,
+ "regimes": {
+  "R4": {
+   "cfg": {
+    "n_steps": 64,
+    "noise": "median",
+    "cfg_noise_scale": 1.0,
+    "mem_cap_at_step": 32,
+    "mem_cap_mb": 512,
+    "max_consec_fail": 3
+   },
+   "policies": {
+    "random": {
+     "reward_per_step": 0.52256,
+     "latency": 16436.90537,
+     "success": 0.86964,
+     "cost": 0.2034,
+     "probes": 0.0
+    },
+    "provider_default": {
+     "reward_per_step": 0.4082,
+     "latency": 29091.75518,
+     "success": 0.60575,
+     "cost": 0.09525,
+     "probes": 0.0
+    },
+    "greedy": {
+     "reward_per_step": 0.45836,
+     "latency": 50017.01237,
+     "success": 0.81002,
+     "cost": 0.21028,
+     "probes": 0.0
+    },
+    "prior_only": {
+     "reward_per_step": 0.28178,
+     "latency": 38865.86835,
+     "success": 0.43851,
+     "cost": 0.07418,
+     "probes": 0.0
+    },
+    "history_correct": {
+     "reward_per_step": 0.50254,
+     "latency": 55705.97162,
+     "success": 0.89216,
+     "cost": 0.47659,
+     "probes": 0.0
+    },
+    "correct_probe": {
+     "reward_per_step": 0.47582,
+     "latency": 55013.32757,
+     "success": 0.89924,
+     "cost": 0.54322,
+     "probes": 124.81667
+    },
+    "prior_order": {
+     "reward_per_step": 0.5083,
+     "latency": 11963.27258,
+     "success": 0.91939,
+     "cost": 0.17494,
+     "probes": 256.0
+    },
+    "random_order": {
+     "reward_per_step": 0.47413,
+     "latency": 59437.59745,
+     "success": 0.93574,
+     "cost": 0.47883,
+     "probes": 234.46667
+    },
+    "n_order": {
+     "reward_per_step": 0.50011,
+     "latency": 18018.72372,
+     "success": 0.90619,
+     "cost": 0.28615,
+     "probes": 256.0
+    }
+   }
+  }
+ }
+}

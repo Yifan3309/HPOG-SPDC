@@ -1,0 +1,310 @@
+{
+ "functions": [
+  "fb_matmul",
+  "xfb_multimedia_resnet",
+  "fb_face_detection",
+  "xfb_text_encrypt",
+  "sebs_110_dynamic_html"
+ ],
+ "patterns": [
+  "sine",
+  "spike",
+  "decay",
+  "random"
+ ],
+ "seeds": [
+  0,
+  1
+ ],
+ "budget": 4,
+ "regimes": {
+  "R0": {
+   "cfg": {
+    "n_steps": 64,
+    "noise": "median",
+    "cfg_noise_scale": 1.0
+   },
+   "policies": {
+    "random": {
+     "reward_per_step": 0.52358,
+     "latency": 16409.48995,
+     "success": 0.87084,
+     "cost": 0.20232,
+     "probes": 0.0
+    },
+    "provider_default": {
+     "reward_per_step": 0.28482,
+     "latency": 37042.18177,
+     "success": 0.46623,
+     "cost": 0.08141,
+     "probes": 0.0
+    },
+    "greedy": {
+     "reward_per_step": 0.397,
+     "latency": 59784.63328,
+     "success": 0.72393,
+     "cost": 0.20727,
+     "probes": 0.0
+    },
+    "prior_only": {
+     "reward_per_step": 0.21145,
+     "latency": 44462.8499,
+     "success": 0.32702,
+     "cost": 0.06511,
+     "probes": 0.0
+    },
+    "history_correct": {
+     "reward_per_step": 0.57508,
+     "latency": 37583.06748,
+     "success": 0.96869,
+     "cost": 0.42903,
+     "probes": 0.0
+    },
+    "correct_probe": {
+     "reward_per_step": 0.56248,
+     "latency": 26247.7681,
+     "success": 0.9916,
+     "cost": 0.46712,
+     "probes": 185.1
+    },
+    "prior_order": {
+     "reward_per_step": 0.53413,
+     "latency": 8725.00958,
+     "success": 0.94456,
+     "cost": 0.1629,
+     "probes": 256.0
+    },
+    "random_order": {
+     "reward_per_step": 0.46371,
+     "latency": 120474.2782,
+     "success": 0.88576,
+     "cost": 0.39885,
+     "probes": 206.4
+    },
+    "n_order": {
+     "reward_per_step": 0.51055,
+     "latency": 16566.0307,
+     "success": 0.91592,
+     "cost": 0.31434,
+     "probes": 256.0
+    }
+   }
+  },
+  "R1": {
+   "cfg": {
+    "n_steps": 16,
+    "noise": "median",
+    "cfg_noise_scale": 1.0
+   },
+   "policies": {
+    "random": {
+     "reward_per_step": 0.44959,
+     "latency": 22625.40325,
+     "success": 0.78753,
+     "cost": 0.08266,
+     "probes": 0.0
+    },
+    "provider_default": {
+     "reward_per_step": 0.2404,
+     "latency": 40565.2986,
+     "success": 0.40486,
+     "cost": 0.03307,
+     "probes": 0.0
+    },
+    "greedy": {
+     "reward_per_step": 0.34068,
+     "latency": 74017.17777,
+     "success": 0.66661,
+     "cost": 0.08566,
+     "probes": 0.0
+    },
+    "prior_only": {
+     "reward_per_step": 0.18237,
+     "latency": 46845.2924,
+     "success": 0.28715,
+     "cost": 0.0273,
+     "probes": 0.0
+    },
+    "history_correct": {
+     "reward_per_step": 0.50782,
+     "latency": 56282.99468,
+     "success": 0.94724,
+     "cost": 0.15351,
+     "probes": 0.0
+    },
+    "correct_probe": {
+     "reward_per_step": 0.49112,
+     "latency": 40123.82003,
+     "success": 0.97792,
+     "cost": 0.19945,
+     "probes": 45.7
+    },
+    "prior_order": {
+     "reward_per_step": 0.46641,
+     "latency": 12177.06153,
+     "success": 0.91759,
+     "cost": 0.06889,
+     "probes": 64.0
+    },
+    "random_order": {
+     "reward_per_step": 0.41635,
+     "latency": 139835.81407,
+     "success": 0.88165,
+     "cost": 0.20206,
+     "probes": 52.8
+    },
+    "n_order": {
+     "reward_per_step": 0.44852,
+     "latency": 21894.0205,
+     "success": 0.86352,
+     "cost": 0.123,
+     "probes": 64.0
+    }
+   }
+  },
+  "R2": {
+   "cfg": {
+    "n_steps": 64,
+    "noise": "worst",
+    "cfg_noise_scale": 1.0
+   },
+   "policies": {
+    "random": {
+     "reward_per_step": 0.52111,
+     "latency": 16721.3844,
+     "success": 0.86512,
+     "cost": 0.20556,
+     "probes": 0.0
+    },
+    "provider_default": {
+     "reward_per_step": 0.22973,
+     "latency": 42895.47992,
+     "success": 0.34288,
+     "cost": 0.04962,
+     "probes": 0.0
+    },
+    "greedy": {
+     "reward_per_step": 0.39495,
+     "latency": 60476.6968,
+     "success": 0.72189,
+     "cost": 0.21273,
+     "probes": 0.0
+    },
+    "prior_only": {
+     "reward_per_step": 0.20912,
+     "latency": 44651.34045,
+     "success": 0.32465,
+     "cost": 0.06695,
+     "probes": 0.0
+    },
+    "history_correct": {
+     "reward_per_step": 0.55148,
+     "latency": 57028.7419,
+     "success": 0.93034,
+     "cost": 0.37193,
+     "probes": 0.0
+    },
+    "correct_probe": {
+     "reward_per_step": 0.55611,
+     "latency": 26759.87703,
+     "success": 0.99123,
+     "cost": 0.51737,
+     "probes": 186.125
+    },
+    "prior_order": {
+     "reward_per_step": 0.52794,
+     "latency": 9071.84073,
+     "success": 0.94005,
+     "cost": 0.1538,
+     "probes": 250.8
+    },
+    "random_order": {
+     "reward_per_step": 0.46083,
+     "latency": 122601.50743,
+     "success": 0.88463,
+     "cost": 0.41726,
+     "probes": 206.4
+    },
+    "n_order": {
+     "reward_per_step": 0.50858,
+     "latency": 17129.11348,
+     "success": 0.91382,
+     "cost": 0.3211,
+     "probes": 256.0
+    }
+   }
+  },
+  "R3": {
+   "cfg": {
+    "n_steps": 64,
+    "noise": "median",
+    "cfg_noise_scale": 2.0
+   },
+   "policies": {
+    "random": {
+     "reward_per_step": 0.52459,
+     "latency": 16329.89183,
+     "success": 0.87242,
+     "cost": 0.20157,
+     "probes": 0.0
+    },
+    "provider_default": {
+     "reward_per_step": 0.28792,
+     "latency": 36738.65843,
+     "success": 0.46935,
+     "cost": 0.08028,
+     "probes": 0.0
+    },
+    "greedy": {
+     "reward_per_step": 0.39872,
+     "latency": 59354.50317,
+     "success": 0.72605,
+     "cost": 0.20538,
+     "probes": 0.0
+    },
+    "prior_only": {
+     "reward_per_step": 0.21218,
+     "latency": 44281.29485,
+     "success": 0.32974,
+     "cost": 0.06456,
+     "probes": 0.0
+    },
+    "history_correct": {
+     "reward_per_step": 0.56353,
+     "latency": 49151.49558,
+     "success": 0.94722,
+     "cost": 0.40113,
+     "probes": 0.0
+    },
+    "correct_probe": {
+     "reward_per_step": 0.56366,
+     "latency": 26412.2853,
+     "success": 0.99167,
+     "cost": 0.47066,
+     "probes": 183.875
+    },
+    "prior_order": {
+     "reward_per_step": 0.54423,
+     "latency": 8974.4523,
+     "success": 0.94534,
+     "cost": 0.14633,
+     "probes": 256.0
+    },
+    "random_order": {
+     "reward_per_step": 0.46496,
+     "latency": 120763.94823,
+     "success": 0.88583,
+     "cost": 0.40194,
+     "probes": 206.4
+    },
+    "n_order": {
+     "reward_per_step": 0.52137,
+     "latency": 16076.19778,
+     "success": 0.92086,
+     "cost": 0.28339,
+     "probes": 256.0
+    }
+   }
+  }
+ }
+}
