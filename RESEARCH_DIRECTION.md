@@ -274,6 +274,15 @@ state = [static_hotpath, dynamic_dataflow, operating_point_n, load, history]
       判定：**PASS**。产物 `results/ext/rl_residual_pilot.json`；
       代码 `code/faasenv/residual_adapter.py`、`code/experiments/run_rl_residual.py`。
       说明：仅仿真；真机残差评估作为后续可选工作。
+- [x] **主体真机结果：修正统计**（2026-10-18）：
+      `code/realtime/ow_paired_analysis.py` → `results/paper/real_main_paired.json`。
+      按 (function, session, window) 配对 bootstrap（2000 次），并给 session-cluster 敏感性 CI。
+      修正 probe/deploy 计数：row 内是**累计值**，按 episode 取末值
+      （旧 `ow_scale_summary.json` 的 probes/deploys 是累计行求和，偏大；以新产物为准）。
+      关键结果：history ≈ genie（−0.0004，CI [−0.0028, 0.0017]）；
+      encrypt 上 probe_random **+0.107**（session CI [0.100, 0.111]）、provider +0.057；
+      resnet 上 provider −0.601、BO −0.510；matmul 上 history 最佳；
+      correct_probe 仍为 **0 探测**（trigger inert）。
 - [ ] 确认课程是否严格要求 placement/fusion。
 - [ ] 决定标题是否保留 “Data-Flow / Static–Dynamic”。
 

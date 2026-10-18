@@ -138,6 +138,10 @@ summary:
 rl-residual:
 	$(GATE_PY) code/experiments/run_rl_residual.py
 
+# 主体真机结果：配对 bootstrap + 修正 probe/deploy 计数（不覆盖冻结产物）
+paired:
+	$(GATE_PY) code/realtime/ow_paired_analysis.py
+
 all: check fetch image retest dataset validate
 
 clean:
