@@ -134,6 +134,10 @@ real-scale:
 summary:
 	$(GATE_PY) code/realtime/ow_scale_summary.py
 
+# 拓展（纯仿真）：残差 PPO pilot（std / held-out bias / R4）
+rl-residual:
+	$(GATE_PY) code/experiments/run_rl_residual.py
+
 all: check fetch image retest dataset validate
 
 clean:

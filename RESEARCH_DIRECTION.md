@@ -259,6 +259,21 @@ state = [static_hotpath, dynamic_dataflow, operating_point_n, load, history]
       correct_probe / bo_online / probe_random_order）。
       产物：`results/realtime/ow_c_<fn>_sine.json`；日志 `results/realtime/scale_run.log`；
       汇总脚本 `code/realtime/ow_scale_summary.py`。
+- [x] **主体结果冻结**（2026-10-18）：commit `ce9fe73`，tag `paper-main-2026-10-18`。
+      真机 5 函数 × 8 策略 × 8 窗 × 3 会话（960 policy-windows）；
+      SPDC-History 均值 0.756 ≈ oracle 0.761，比 provider +19.1%、prior +25.1%。
+- [x] **拓展（workshop, 纯仿真 Pilot）：残差 PPO**（2026-10-18）：
+      基座 SPDC-History；4 个残差动作 `{accept, probe_up, probe_down, probe_prior}`；
+      训练时对 prior 注入偏差（LogNormal σ=0.4，20% 强偏差 ×0.5/×2，25% R4）。
+      结果（5 函数 × 4 pattern × 3 eval seed，50k steps × 2 train seeds）：
+      - `std`: residual 0.583 > history 0.573（配对 +0.010，CI [0.003, 0.019]）
+      - `bias`（held-out 先验低估 t1×0.5, rss×0.5）: 0.550 > history 0.475
+        （**+0.075**，CI [0.035, 0.123]），也 > correct_probe 0.537
+      - `R4`（quota drop）: 0.530 > history 0.503（+0.028，CI [0.012, 0.045]）
+      - 探测率：std ≈0.11/窗、bias ≈0.44/窗、R4 ≈0.05/窗 → **学会按需探测**
+      判定：**PASS**。产物 `results/ext/rl_residual_pilot.json`；
+      代码 `code/faasenv/residual_adapter.py`、`code/experiments/run_rl_residual.py`。
+      说明：仅仿真；真机残差评估作为后续可选工作。
 - [ ] 确认课程是否严格要求 placement/fusion。
 - [ ] 决定标题是否保留 “Data-Flow / Static–Dynamic”。
 
