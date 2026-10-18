@@ -1,6 +1,7 @@
 # serverless_exp —— 一条命令复现整条流水线
 IMAGE ?= sc-probe:base
 REPS  ?= 3
+RS ?= 2
 SESSIONS ?= 3
 # 国内机器建议：make image PIP_INDEX=https://mirrors.aliyun.com/pypi/simple/
 PIP_INDEX ?= https://pypi.org/simple
@@ -141,6 +142,16 @@ rl-residual:
 # 主体真机结果：配对 bootstrap + 修正 probe/deploy 计数（不覆盖冻结产物）
 paired:
 	$(GATE_PY) code/realtime/ow_paired_analysis.py
+
+# 拓展：训练 + 真机残差 PPO（只写 results/ext，不覆盖主结果）
+train-residual:
+	$(GATE_PY) code/experiments/train_rl_residual_models.py --seeds 0 		--timesteps 50000 --save-dir results/ext/models --parity
+
+real-residual:
+	$(GATE_PY) -u code/realtime/run_real_residual.py --functions $(FNS) 		--windows $(W) --sessions $(RS) 		--policies history_correct probe_random_order spdc_residual
+
+real-residual-smoke:
+	$(GATE_PY) -u code/realtime/run_real_residual.py 		--functions fb_matmul xfb_text_encrypt --windows 3 --sessions 1 		--policies history_correct probe_random_order spdc_residual 		--outdir results/ext/realtime --tag residual_smoke --no-resume
 
 all: check fetch image retest dataset validate
 

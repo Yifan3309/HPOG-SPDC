@@ -42,7 +42,9 @@ from faasenv.profiles import load_profiles                     # noqa: E402
 from faasenv.service_model import FunctionProfile, ServiceModel  # noqa: E402
 from faasenv.static_prior import StaticPrior                    # noqa: E402
 from faasenv.workloads import PATTERNS                          # noqa: E402
-from faasenv.env import REWARD_WEIGHTS, N_STEPS, WINDOW_S       # noqa: E402
+from faasenv.env import (REWARD_WEIGHTS, N_STEPS, WINDOW_S,      # noqa: E402
+                         ServerlessProvisioningEnv)
+from faasenv.action_space import CONFIG                           # noqa: E402
 
 OUTDIR = os.path.join(ROOT, "results", "realtime")
 REAL_MEMS = [128, 256, 512, 1024]
@@ -320,7 +322,14 @@ class RealSPDC:
                 + REWARD_WEIGHTS["availability"] * (1.0 if ok else 0.0))
 
     def _absorb(self, obs_lat, succ):
-        if self.last is None or obs_lat is None or obs_lat <= 0:
+        if self.last is None:
+            return
+        # 真机整窗失败（OOM/超时）时没有成功延迟；仍要更新 rss/失败信号，
+        # 否则策略会卡在低 mem。partial failure 走下面的正常路径。
+        if obs_lat is None or obs_lat <= 0:
+            if succ is not None and succ < 0.5:
+                self.rho_rss = min(1.5, self.rho_rss + 0.3)
+                self.last_succ = float(succ)
             return
         (mem, to), n, lam, base = self.last
         resid = math.log(max(obs_lat, 1e-3) / max(base, 1e-3))
@@ -373,6 +382,259 @@ class RealSPDC:
         mem, to = actions[chosen]
         self.last = ((mem, to), n, lam, self._base_lat(mem, to, n, lam, p))
         return mem, to
+
+
+
+class RealResidualPolicy:
+    """把 sim 训练的残差 PPO 放到真机 16 档空间执行。
+
+    与 RealSPDC 的关系：a0（不探测）与 history_correct 同一 `_score` / `_absorb`；
+    PPO 只决定是否 probe_up / probe_down / probe_prior。探测判定用 3000ms 口径
+    （训练口径），窗级评估仍用函数相对 lat_ref。
+    """
+
+    def __init__(self, fp, sm, prior, model_path, lat_ref=3000.0,
+                 probe_reps=1, n_steps=64):
+        import torch
+        from stable_baselines3 import PPO
+        torch.set_num_threads(1)
+        self.model = PPO.load(model_path, device="cpu")
+        self.fp, self.sm, self.prior = fp, sm, prior
+        self.lat_ref = float(lat_ref)
+        self.probe_reps = int(probe_reps)
+        self.n_steps = int(n_steps)
+        self.builder = ServerlessProvisioningEnv(fp, sm, CONFIG, n_steps=self.n_steps)
+        self.builder._lam_hist = [0.0, 0.0]
+        self.builder._hist = {"lat": 0.0, "cost": 0.0, "succ": 1.0,
+                              "cold": 0.0, "var": 0.0}
+        self.builder._last_action = None
+        self.rho_env = 0.0
+        self.rho_rss = 0.0
+        self.rho_cfg = {}
+        self.n_obs = {}
+        self.n_env = 0
+        self.last = None
+        self.last_succ = 1.0
+        self.last_lat = None
+        self.last_base = None
+        self.window_idx = 0
+        self.probe_invocations = 0
+        self.probe_wall_s = 0.0
+        self.deploy_count = 0
+        self._prev_n = None
+        self._prev_lam = None
+        self._prev_p = None
+        self._last_chosen = None
+        self._last_chosen_sim = None
+        self._lam_hist = [0.0, 0.0]
+        self.last_action_taken = None
+        self.last_a0 = None
+        self.last_probe = None
+        self.probe_seen = set()
+        self.probe_cache = {}
+
+    # ---------- 与 RealSPDC 对齐的预测/修正 ----------
+    def _base_lat(self, mem, to, n, lam, p):
+        ce = eff_cores(mem)
+        svc = self.sm.service_ms(self.fp, type("C", (), {"core": 4, "mem_mb": mem,
+                                                         "timeout_s": to})(), n)
+        rho = lam * (svc / 1000.0) / max(ce, 0.25)
+        wait = svc * rho / max(1 - min(rho, 0.95), 0.05) if rho < 1 else 1e5
+        return svc + wait
+
+    def _score(self, mem, to, n, lam, p):
+        lat = (self._base_lat(mem, to, n, lam, p)
+               * math.exp(self.rho_env + self.rho_cfg.get((mem, to), 0.0)))
+        rss = p.rss_mb * math.exp(self.rho_rss) * math.exp(2.0 * p.std.get("log_rss", 0.5))
+        if rss > mem:
+            return -1e3 - (rss - mem) / max(mem, 1)
+        lat_ucb = lat * math.exp(1.5 * p.std.get("log_t1", 0.5))
+        ok = lat_ucb <= to * 1000.0
+        billed = min(lat, to * 1000.0)
+        cost = self.sm.cost_usd(type("C", (), {"mem_mb": mem, "timeout_s": to})(), billed)
+        return (REWARD_WEIGHTS["latency"] * (1 - min(billed / 3000.0, 1))
+                + REWARD_WEIGHTS["cost"] * (1 - min(cost / 1e-4, 1))
+                + REWARD_WEIGHTS["sla"] * (1.0 if (lat < 500 and ok) else 0.0)
+                + REWARD_WEIGHTS["availability"] * (1.0 if ok else 0.0))
+
+    def _absorb(self, obs_lat, succ):
+        if self.last is None or obs_lat is None or obs_lat <= 0:
+            return
+        (mem, to), n, lam, base = self.last
+        resid = math.log(max(obs_lat, 1e-3) / max(base, 1e-3))
+        self.n_env += 1
+        self.rho_env = max(-1.5, min(1.5, self.rho_env + (resid - self.rho_env) / self.n_env))
+        key = (mem, to)
+        self.rho_cfg[key] = max(-1.5, min(1.5, 0.7 * self.rho_cfg.get(key, 0.0)
+                                          + 0.3 * (resid - self.rho_env)))
+        self.n_obs[key] = self.n_obs.get(key, 0) + 1
+        if succ is not None and succ < 0.5:
+            self.rho_rss = min(1.5, self.rho_rss + 0.3)
+        # 与真机 RealSPDC 一致：成功不衰减 rho_rss
+        self.last_succ = 1.0 if succ is None else float(succ)
+        self.last_lat = float(obs_lat)
+        self.last_base = float(base)
+
+    def _prior_feat(self, p):
+        return np.array([
+            np.log1p(p.multi), np.log1p(p.rss_mb), np.log1p(max(p.t1_ms, 0.0)),
+            p.std.get("log_multi", 0.0), p.std.get("log_rss", 0.0),
+            p.std.get("log_t1", 0.0),
+        ], dtype=np.float32)
+
+    def _resid(self, a, n, lam, p):
+        mem, to = a
+        pred_lat = self._base_lat(mem, to, n, lam, p)
+        lat_ref = max(3000.0, 2.5 * p.t1_ms)
+        last_ratio = 0.0
+        if self.last_lat is not None and self.last_base and self.last_base > 1e-6:
+            last_ratio = math.log(max(self.last_lat, 1e-3) / self.last_base)
+        return np.array([
+            math.log(max(mem, 1) / 1024.0),
+            math.log(max(to, 1) / 900.0),
+            np.clip(math.log(max(pred_lat, 1.0) / lat_ref), -5.0, 5.0),
+            np.clip(math.log(max(p.rss_mb, 1.0) / max(mem, 1)), -5.0, 5.0),
+            self.rho_env,
+            self.rho_cfg.get(a, 0.0),
+            float(self.last_succ),
+            np.clip(last_ratio, -5.0, 5.0),
+            min(self.n_obs.get(a, 0), 10) / 10.0,
+            self.window_idx / max(self.n_steps or 64, 1),
+        ], dtype=np.float32)
+
+    def _build_obs(self, n, lam, hist, a0):
+        # base 48 用当前 n/lam；prior/residual 用上一次决策的 n/lam/p（复现 sim 口径）
+        self.builder._hist = {
+            "lat": float(hist.get("lat") or 0.0),
+            "cost": float(hist.get("cost") or 0.0),
+            "succ": float(hist.get("succ", 1.0)),
+            "cold": float(hist.get("cold") or 0.0),
+            "var": float(hist.get("var") or 0.0),
+        }
+        self.builder._lam_hist = list(self._lam_hist)
+        self.builder._last_action = self._last_chosen_sim
+        obs48 = self.builder._obs(n, lam)
+        a_feat = self._last_chosen if self._last_chosen is not None else a0
+        n_feat = self._prev_n if self._prev_n is not None else n
+        lam_feat = self._prev_lam if self._prev_lam is not None else lam
+        p_feat = self._prev_p if self._prev_p is not None else self.prior.predict(
+            self.fp.name, n_feat)
+        return np.concatenate([np.asarray(obs48, dtype=np.float32),
+                               self._prior_feat(p_feat),
+                               self._resid(a_feat, n_feat, lam_feat, p_feat)]).astype(np.float32)
+
+    def _probe_reward(self, mem, to, lat, succ, lam):
+        """把单请求 probe 外推成**当前负载**下的窗口延迟，再算 reward。
+
+        真机 probe 只能发 1 个请求；sim 的 env.probe 是在当前 arrivals 下整窗评估。
+        直接用单请求 reward 会系统性高估（尤其 matmul），这里用测得的 service
+        时间 + 当前 lam 做排队外推，尽量对齐 sim 的 probe 语义。
+        """
+        if lat is None:
+            return -1e6
+        ce = eff_cores(mem)
+        svc = float(lat)
+        rho = lam * (svc / 1000.0) / max(ce, 0.25)
+        if rho >= 2.0:
+            # 明显过载：单请求 probe 看不到排队，直接按失败处理
+            lat_full, succ_eff = 1e5, 0.0
+        else:
+            wait = svc * rho / max(1 - min(rho, 0.8), 0.2)
+            lat_full = svc + wait
+            succ_eff = 0.0 if lat_full > to * 1000.0 else (succ or 0.0)
+        cfg = type("C", (), {"mem_mb": mem, "timeout_s": to})()
+        cost = self.sm.cost_usd(cfg, min(lat_full, to * 1000.0)) * self.probe_reps
+        fail = int(round((1 - succ_eff) * self.probe_reps))
+        return reward_of([lat_full] * self.probe_reps, cost, self.probe_reps,
+                         fail, 0, lat_ref=3000.0)
+
+    def _prior_order(self, n, lam, p, actions):
+        """真机 16 档上的 prior 顺序（对齐 sim 的 mem→timeout 语义）。
+
+        sim 的 prior_candidates 顺序是：prior 配置 → mem 上调 → mem 下调 →
+        core → timeout；真机没有 core 轴，这里保留 mem/timeout，最后按 score
+        补上剩余档位。a0 会在 choose 里被排除，避免 probe 当前配置。
+        """
+        _, mem0, to0 = p.config()
+        mem0, to0 = _bucket_mem(mem0), _bucket_to(to0)
+        raw = [(mem0, to0)]
+        raw += [(m, to0) for m in (256, 512, 1024, 128, 256, 512)]
+        raw += [(mem0, t) for t in (120, 300, 900)]
+        order, seen = [], set()
+        for a in raw:
+            if a in actions and a not in seen:
+                order.append(a)
+                seen.add(a)
+        rest = sorted([a for a in actions if a not in seen],
+                      key=lambda a: self._score(*a, n, lam, p), reverse=True)
+        return order + rest
+
+    def choose(self, n, lam, hist, probe_fn=None, mem_cap=None):
+        hist = hist or {}
+        lat = hist.get("lat") if hist.get("valid", True) else None
+        succ = hist.get("succ")
+        self._absorb(lat, succ)
+
+        p = self.prior.predict(self.fp.name, n)
+        actions = [a for a in REAL_ACTIONS if mem_cap is None or a[0] <= mem_cap]
+        a0 = max(actions, key=lambda a: self._score(*a, n, lam, p))
+        obs = self._build_obs(n, lam, hist, a0)
+        act = int(self.model.predict(obs, deterministic=True)[0])
+
+        chosen = a0
+        self.last_probe = None
+        cand = None
+        if act == 1:
+            ups = [a for a in actions if a[1] == a0[1] and a[0] > a0[0]]
+            cand = min(ups, key=lambda a: a[0]) if ups else None
+        elif act == 2:
+            dns = [a for a in actions if a[1] == a0[1] and a[0] < a0[0]]
+            cand = max(dns, key=lambda a: a[0]) if dns else None
+        elif act == 3:
+            _, mem0, to0 = p.config()
+            prior_cfg = (_bucket_mem(mem0), _bucket_to(to0))
+            order = [a for a in self._prior_order(n, lam, p, actions)
+                     if a != a0 and a != prior_cfg]
+            cand = next((a for a in order if a not in self.probe_seen), None)
+
+        if act in (1, 2, 3) and cand is not None and probe_fn is not None:
+            mem_p, to_p = cand
+            cached = (mem_p, to_p) in self.probe_cache
+            if cached:
+                lat_p, succ_p = self.probe_cache[(mem_p, to_p)]
+                wall = 0.0
+            else:
+                lat_p, succ_p, wall = probe_fn(mem_p, to_p, n)
+                self.probe_invocations += self.probe_reps
+                self.probe_wall_s += wall
+                self.probe_cache[(mem_p, to_p)] = (lat_p, succ_p)
+            self.probe_seen.add((mem_p, to_p))
+            r_p = self._probe_reward(mem_p, to_p, lat_p, succ_p, lam)
+            pred_lat_a0 = (self._base_lat(*a0, n, lam, p)
+                           * math.exp(self.rho_env + self.rho_cfg.get(a0, 0.0)))
+            # _base_lat 在 rho>=1 时返回 1e5 哨兵；用函数 SLO / 上窗实测做上界，
+            # 避免“哨兵很大 → 任何 probe 都显得更好”的伪切换。
+            baseline_lat = min(pred_lat_a0, self.lat_ref)
+            if self._last_chosen == a0 and self.last_lat is not None:
+                baseline_lat = min(baseline_lat, float(self.last_lat))
+            better = (lat_p is not None and succ_p is not None
+                      and succ_p >= 0.5 and lat_p <= to_p * 1000.0
+                      and lat_p < baseline_lat * 0.85)
+            self.last_probe = {"mem": mem_p, "timeout": to_p, "lat": lat_p,
+                               "succ": succ_p, "reward": r_p, "cached": cached,
+                               "pred_lat_a0": pred_lat_a0, "better": bool(better)}
+            if better:
+                chosen = cand
+
+        self.last = (chosen, n, lam, self._base_lat(*chosen, n, lam, p))
+        self.last_action_taken = act
+        self.last_a0 = a0
+        self._prev_n, self._prev_lam, self._prev_p = n, lam, p
+        self._last_chosen = chosen
+        self._last_chosen_sim = CONFIG.get_action_id(4, chosen[0], chosen[1])
+        self._lam_hist = [self._lam_hist[-1], lam]
+        self.window_idx += 1
+        return chosen
 
 
 class RealBO:
@@ -460,7 +722,8 @@ def reward_of(lat_ms, cost_usd, n_req, n_fail, n_cold, lat_ref=3000.0):
 
 def run_real(fn_name, policies, pattern, windows, seed, act_name,
              probe_budget=2, probe_reps=1, overload_window=-1, overload_factor=2.0,
-             force_probe_every=0, quota_drop_window=-1, quota_drop_max_mem=512):
+             force_probe_every=0, quota_drop_window=-1, quota_drop_max_mem=512,
+             residual_model=None):
     prof = {p["name"]: FunctionProfile(p) for p in load_profiles()}
     if fn_name not in prof:
         raise SystemExit(f"{fn_name} 不在 profiles.json；真机 C 需要同函数在 sim 契约中存在")
@@ -485,6 +748,7 @@ def run_real(fn_name, policies, pattern, windows, seed, act_name,
     SPDC = {"history_correct", "correct_probe", "probe_random_order",
             "prior_order", "random_order"}
     BO = {"bo_online"}
+    RESIDUAL = {"spdc_residual"}
     rows = []
     for pname in policies:
         hist = {"lat": 0.0, "cost": 0.0, "succ": 1.0, "cold": 0.0}
@@ -492,6 +756,7 @@ def run_real(fn_name, policies, pattern, windows, seed, act_name,
         lastbox = {"cfg": None}
         spdc = None
         rbo = None
+        rr = None
         if pname in BO:
             rbo = RealBO(fp, sm, prior, act_name, spec, budget=probe_budget,
                          probe_reps=probe_reps, lat_ref=lat_ref)
@@ -502,8 +767,13 @@ def run_real(fn_name, policies, pattern, windows, seed, act_name,
             spdc = RealSPDC(fp, sm, prior, act_name, spec, budget=budget,
                             probe_reps=probe_reps, order=order, lat_ref=lat_ref,
                             force_probe_every=force)
+        elif pname in RESIDUAL:
+            if not residual_model:
+                raise SystemExit("spdc_residual 需要 --residual-model")
+            rr = RealResidualPolicy(fp, sm, prior, residual_model,
+                                    lat_ref=lat_ref, probe_reps=probe_reps)
 
-        owner = rbo if rbo is not None else spdc
+        owner = rbo if rbo is not None else (spdc if spdc is not None else rr)
 
         def probe_fn(mem, to, nn, _o=owner):
             deploy(act_name, spec, mem, to)
@@ -530,14 +800,16 @@ def run_real(fn_name, policies, pattern, windows, seed, act_name,
                 mem, to = rbo.choose(n, lam, hist, probe_fn, mem_cap=cap)
             elif spdc is not None:
                 mem, to = spdc.choose(n, lam, hist, probe_fn, mem_cap=cap)
+            elif rr is not None:
+                mem, to = rr.choose(n, lam, hist, probe_fn, mem_cap=cap)
             else:
                 mem, to = getattr(pol, pname)(n, lam, hist)
                 if cap is not None and mem > cap:
                     mem = cap
             if (mem, to) != lastbox["cfg"]:
                 deploy(act_name, spec, mem, to)
-                if spdc is not None:
-                    spdc.deploy_count += 1
+                if owner is not None:
+                    owner.deploy_count += 1
                 lastbox["cfg"] = (mem, to)
             ev = spec["event"](n)
             if arrivals > 0:
@@ -553,24 +825,53 @@ def run_real(fn_name, policies, pattern, windows, seed, act_name,
                        * 1.66667e-5 for r in res if r[3])
             r = reward_of(lats, cost, n_req, n_fail, n_cold, lat_ref=lat_ref)
             succ = ((n_req - n_fail) / n_req) if n_req else 1.0
-            if lats:
-                hist = {"lat": sum(lats) / len(lats), "cost": cost / max(n_req, 1),
-                        "succ": succ, "cold": n_cold / max(n_req, 1)}
+            hist = {
+                "lat": (sum(lats) / len(lats)) if lats else None,
+                "cost": (cost / max(n_req, 1)) if n_req else 0.0,
+                "succ": succ,
+                "cold": (n_cold / max(n_req, 1)) if n_req else 0.0,
+                "var": float(np.var(lats)) if len(lats) > 1 else 0.0,
+                "valid": bool(lats),
+            }
             row = {"policy": pname, "t": t, "lam": lam, "n": n, "arrivals": arrivals,
                    "mem": mem, "timeout": to, "reward": round(r, 4), "success": round(succ, 3),
-                   "cold": n_cold, "mean_lat_ms": round(hist["lat"], 1)}
+                   "cold": n_cold,
+                   "mean_lat_ms": round(hist["lat"], 1) if hist["lat"] is not None else None}
             if spdc is not None:
                 row.update({"probe_invocations": spdc.probe_invocations,
                             "probe_wall_s": round(spdc.probe_wall_s / 1000.0, 3),
                             "deploy_count": spdc.deploy_count})
+            elif rr is not None:
+                pr = rr.last_probe or {}
+                row.update({"probe_invocations": rr.probe_invocations,
+                            "probe_wall_s": round(rr.probe_wall_s / 1000.0, 3),
+                            "deploy_count": rr.deploy_count,
+                            "residual_action": rr.last_action_taken,
+                            "a0_mem": rr.last_a0[0], "a0_timeout": rr.last_a0[1],
+                            "probe_mem": pr.get("mem"), "probe_timeout": pr.get("timeout"),
+                            "probe_lat_ms": pr.get("lat"), "probe_succ": pr.get("succ"),
+                            "probe_reward": (round(pr["reward"], 4)
+                                             if pr.get("reward") is not None else None),
+                            "probe_cached": pr.get("cached"),
+                            "probe_pred_lat_a0": (round(pr["pred_lat_a0"], 1)
+                                                  if pr.get("pred_lat_a0") is not None
+                                                  else None),
+                            "probe_better": pr.get("better"),
+                            "rho_env": round(rr.rho_env, 4),
+                            "rho_rss": round(rr.rho_rss, 4)})
             rows.append(row)
             extra = ""
             if spdc is not None:
                 extra = f" probes={spdc.probe_invocations} deploys={spdc.deploy_count}"
+            elif rr is not None:
+                extra = (f" act={rr.last_action_taken} "
+                         f"a0=({rr.last_a0[0]},{rr.last_a0[1]}) "
+                         f"probes={rr.probe_invocations} deploys={rr.deploy_count}")
             elif rbo is not None:
                 extra = f" probes={rbo.probe_invocations} deploys={rbo.deploy_count}"
+            lat_s = f"{hist['lat']:.0f}" if hist["lat"] is not None else "NA"
             print(f"  [{pname:16}] t={t:2} n={n:8.0f} arr={arrivals:2} cfg=({mem},{to}) "
-                  f"reward={r:+.3f} succ={succ:.2f} lat={hist['lat']:.0f}ms cold={n_cold}{extra}")
+                  f"reward={r:+.3f} succ={succ:.2f} lat={lat_s}ms cold={n_cold}{extra}")
     return rows
 
 

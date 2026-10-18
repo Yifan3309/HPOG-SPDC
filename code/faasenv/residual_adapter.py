@@ -58,11 +58,12 @@ class ResidualProbeEnv(gym.Env):
 
     def __init__(self, profile, prior, variant="static_n", n_levels=3, seed=None,
                  fixed_pattern=None, episode_seed=None, noise="median",
-                 n_steps=None, cfg_noise_scale=1.0, r4=False):
+                 n_steps=None, cfg_noise_scale=1.0, r4=False, rss_decay=True):
         self.fp = profile if isinstance(profile, FunctionProfile) else FunctionProfile(profile)
         self.prior = prior
         self.n_steps = n_steps
         self._r4 = bool(r4)
+        self._rss_decay = 0.98 if rss_decay else 1.0
         self._inner = MaskedEnv(
             self.fp, variant=variant, n_levels=n_levels, seed=seed,
             fixed_pattern=fixed_pattern, episode_seed=episode_seed, noise=noise,
@@ -142,7 +143,7 @@ class ResidualProbeEnv(gym.Env):
         if succ < 0.5:
             self.rho_rss = float(np.clip(self.rho_rss + 0.3, 0.0, _RHO_CLAMP))
         elif succ > 0.95:
-            self.rho_rss = float(np.clip(self.rho_rss * 0.98, 0.0, _RHO_CLAMP))
+            self.rho_rss = float(np.clip(self.rho_rss * self._rss_decay, 0.0, _RHO_CLAMP))
         self.last_succ = succ
         self.last_lat = float(obs_lat)
         self.last_base = float(base)
@@ -258,12 +259,15 @@ class ResidualProbeMultiEnv(gym.Env):
     metadata = {"render_modes": []}
 
     def __init__(self, profiles=None, prior: Optional[StaticPrior] = None,
+                 priors: Optional[dict] = None,
                  variant="static_n", n_levels=3, seed=None, noise="median",
                  sigma_t1=0.4, sigma_multi=0.2, sigma_rss=0.4,
-                 strong_prob=0.2, r4_frac=0.25):
+                 strong_prob=0.2, r4_frac=0.25, rss_decay=True):
         self.profiles = [FunctionProfile(p) if isinstance(p, dict) else p
                          for p in (profiles or load_profiles())]
         self.prior = prior
+        self.priors = priors
+        self.rss_decay = bool(rss_decay)
         self.variant = variant
         self.n_levels = n_levels
         self.noise = noise
@@ -296,10 +300,12 @@ class ResidualProbeMultiEnv(gym.Env):
             else:
                 b_rss *= factor
         r4 = bool(self.rng.random() < self.r4_frac)
-        biased = BiasedPrior(self.prior, b_t1, b_multi, b_rss)
+        base_prior = self.priors[fp.name] if self.priors is not None else self.prior
+        biased = BiasedPrior(base_prior, b_t1, b_multi, b_rss)
         self._inner = ResidualProbeEnv(
             fp, biased, variant=self.variant, n_levels=self.n_levels,
-            seed=ep_seed, noise=self.noise, r4=r4)
+            seed=ep_seed, noise=self.noise, r4=r4,
+            rss_decay=self.rss_decay)
         obs, info = self._inner.reset()
         info.update({"function": fp.name, "r4": r4,
                      "bias": {"t1": b_t1, "multi": b_multi, "rss": b_rss}})
