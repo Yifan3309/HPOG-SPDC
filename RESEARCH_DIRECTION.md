@@ -273,7 +273,27 @@ state = [static_hotpath, dynamic_dataflow, operating_point_n, load, history]
       - 探测率：std ≈0.11/窗、bias ≈0.44/窗、R4 ≈0.05/窗 → **学会按需探测**
       判定：**PASS**。产物 `results/ext/rl_residual_pilot.json`；
       代码 `code/faasenv/residual_adapter.py`、`code/experiments/run_rl_residual.py`。
-      说明：仅仿真；真机残差评估作为后续可选工作。
+      说明：以上为**纯仿真** Pilot；真机迁移结果见下条。
+- [x] **拓展（workshop, 真机）：残差 PPO 迁移**（2026-10-18）：
+      模型用 per-function prior（与真机 history 同口径）、`rss_decay=off`、50k steps × seed0；
+      真机 5 函数 × 8 窗 × 2 会话 × 3 策略（history / probe_random / residual）= 240 policy-windows。
+      结果（配对 vs history，window CI；session-cluster 见 JSON）：
+      - `xfb_text_encrypt`: **+0.150** [0.103, 0.200]（session [0.108, 0.192]）；
+        与 probe_random (+0.149) 持平，但 probe_random 在 matmul/resnet 上更差
+      - `fb_matmul`: **+0.016** [0.0003, 0.032]（session [0.007, 0.026]）
+      - `xfb_multimedia_resnet`: +0.010 [−0.005, 0.024]；probe_random −0.405
+      - `sebs_110_dynamic_html`: −0.007 [−0.025, 0.007]
+      - `fb_face_detection`: −0.014 [−0.022, −0.007]（显著小负）
+      - 5 函数均值：**+0.031**，CI [−0.007, 0.091]；probe_random −0.074。
+      行为：4/5 函数几乎每窗选 `probe_prior`（真机 action 接近退化），resnet 主要 accept；
+      探测率 1.0/窗（resnet 0.875）；切换率 matmul 0 / face 1.0 / sebs 0.25 /
+      encrypt 0.75 / resnet 0.071。**收益来自“探哪里 + 是否切换”，不是“是否探”。**
+      产物：`results/ext/realtime/ow_residual_<fn>_sine.json`、
+      `results/ext/rl_residual_real_summary.json`、`results/ext/models/ppo_residual_s0.zip`；
+      代码：`code/experiments/train_rl_residual_models.py`、`code/realtime/run_real_residual.py`、
+      `code/realtime/ow_residual_real_summary.py`（`RealResidualPolicy` 在 `ow_policy_eval.py`）。
+      边界：手写 probe/switch 适配（latency baseline 0.85、`lat_ref` 上界、rho≥2 判失败、probe cache）；
+      probe/deploy 开销高，reward 不含 probe penalty；仅 sine、2 会话、单机；未跑 R4 真机残差。
 - [x] **主体真机结果：修正统计**（2026-10-18）：
       `code/realtime/ow_paired_analysis.py` → `results/paper/real_main_paired.json`。
       按 (function, session, window) 配对 bootstrap（2000 次），并给 session-cluster 敏感性 CI。
