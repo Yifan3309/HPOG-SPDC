@@ -30,3 +30,10 @@ RESEARCH_DIRECTION.md
 AGENTS.md
 motivation_analysis/PLAN.md
 motivation_analysis/notes/
+
+# 实验结果 / 图 / 日志等数据产物（本地保留，不入库）
+results/
+motivation_analysis/results/
+motivation_analysis/figures/
+motivation_analysis/logs/
+motivation_analysis/paper_drafts/
