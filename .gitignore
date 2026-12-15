@@ -23,3 +23,10 @@ paper_workspace/
 
 # 文献检索工作区：key、脚本与外部版权 PDF 全部只保留在本地
 web_search/
+
+# 本地研究笔记 / 方向性文档（正文与过程记录，本地保留，不入库）
+TOPIC.md
+RESEARCH_DIRECTION.md
+AGENTS.md
+motivation_analysis/PLAN.md
+motivation_analysis/notes/
