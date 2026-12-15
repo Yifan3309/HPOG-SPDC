@@ -1,11 +1,14 @@
-# serverless_exp
+# HPOG-SPDC · serverless_exp
 
-> **当前论文与实验的单一工作文件夹。**
-> 方向、标题、gate、重构边界和课程约束见
-> [`RESEARCH_DIRECTION.md`](RESEARCH_DIRECTION.md)；题目与主题提炼见 [`TOPIC.md`](TOPIC.md)。
+> 校准静态先验 + 条件性在线探测，用于细粒度 Serverless 函数资源配置。
+> 对应论文 *When Does Probing Pay? Calibrated Static Priors for Fine-Grained Serverless Provisioning*。
 
-Serverless 函数的**资源画像数据集与测量工具链**：用源码静态特征预测函数的资源需求形态，
-并给出可复现的测量协议、数据集与验证套件。
+本仓库包含两类内容：
+
+1. **资源画像数据集与测量工具链**：用源码静态特征预测函数的资源需求形态，
+   并给出可复现的测量协议、数据集与验证套件。
+2. **论文方法与实验代码（HPOG-SPDC）**：31 维热路径算子图（HPOG）静态特征、
+   随机森林静态先验、历史残差校正、条件性在线探测，以及仿真与真机 OpenWhisk 实验。
 
 > 本仓库**自依赖**：全部代码、协议、数据集、验证都在仓库内，不依赖任何外部项目。
 > 第三方语料由 `scripts/fetch_corpora.sh` 按版本锁定拉取（**不随仓库分发**，见 `CORPORA.lock`）。
@@ -42,6 +45,31 @@ python3 code/measure/run_all.py --list     # 同上，含工作点
 python3 code/measure/run_all.py --dry-run  # 只打印 docker 命令，不执行、不落盘
 ```
 
+## 论文方法与实验入口
+
+| 部分 | 入口 |
+| :--- | :--- |
+| HPOG 31 维静态特征 | `code/hpog/`、`code/features.py` |
+| 策略 / 仿真环境 | `code/policies/`、`code/sim/`、`code/faasenv/` |
+| 仿真实验（gate / RL-probe / 残差 PPO / 探测矩阵） | `code/experiments/`（`run_gate.py`、`run_rl_probe.py`、`run_rl_residual.py`、`run_sim_probe_matrix.py` 等） |
+| 真机 OpenWhisk 评测与适配 | `code/realtime/`（策略评测、配对分析、残差适配） |
+| 论文级分析脚本（消融/标定归因/预算与计费/盈亏平衡/威胁实验/replay） | `code/eval/` |
+| 动机分析（为什么先校准、再稀疏 probe） | `motivation_analysis/README.md` |
+| 协议与规范 | `docs/PROTOCOL.md`、`docs/SELECTION.md`、`docs/ENV_SPEC.md` |
+
+论文相关 `make` 目标（详见 `make help`）：
+
+```bash
+make preflight        # PPO 仿真前预备检查（标定/环境/依赖/gate）
+make gate             # Phase-2 Gate：PPO 消融 + 基线（QUICK=1 冒烟）
+make prior            # 静态先验基线
+make rl-probe         # 仿真 RL probing
+make rl-residual      # 仿真残差 PPO
+make train-residual   # 训练迁移用残差 PPO
+make paired           # 真机配对分析
+make real-residual    # 真机残差策略评测
+```
+
 ## 为什么需要这个数据集
 
 同一函数的资源标签会随**测量口径**改变：`--cpus`（CFS 配额）让表观核加速虚高
@@ -57,22 +85,35 @@ python3 code/measure/run_all.py --dry-run  # 只打印 docker 命令，不执行
 code/
   paths.py            路径约定（所有脚本统一引用）
   targets.py          基准目标清单 —— 单一真相源（四类语料）
-  hpog/               热路径算子图（HPOG）静态特征抽取（纯标准库）
   features.py         源码 → 特征向量
+  hpog/               热路径算子图（HPOG）31 维静态特征抽取（纯标准库）
+  gnn/                静态特征/图相关基线
   drivers/            容器内测量驱动（通用 / XFBench / SeBS / 对象存储桩）
   measure/run_all.py  统一测量入口（含 test-retest）
-  eval/               基线评估（词袋等）
+  eval/               论文级分析脚本（消融、标定归因、探测预算/计费、盈亏平衡、
+                      性能表、威胁实验、replay、profile 基线等）
+  experiments/        仿真实验入口（preflight / gate / RL-probe / 残差 PPO / 探测矩阵）
+  realtime/           OpenWhisk 真机评测与适配器
+  policies/           策略实现
+  sim/                仿真环境
+  faasenv/            FaaS 环境抽象
 probes/               自造合成微探针（辅助层）
 corpora/              第三方语料（fetch，不入库）
-results/raw/          原始测量（逐条追加，可断点续跑）
-dataset/
-  build.py            构建制品：MANIFEST.json / functions.csv / labels.json
-  validate.py         三层验证 → reports/validation.md
+results/              实验产物（本地为主，部分冻结结果入库）
+  raw/                原始测量（逐条追加，可断点续跑；不入库）
+dataset/              数据集构建与验证（build.py / validate.py）
 docs/
   PROTOCOL.md         测量协议
   SELECTION.md        语料入选/排除及理由
+  ENV_SPEC.md         仿真环境规范
+motivation_analysis/  动机分析（脚本与 README 入库；notes/results/figures 本地保留）
+scripts/              辅助脚本（语料拉取、环境检查、OpenWhisk 启动等）
 docker/Dockerfile     测量镜像（依赖全部钉版本）
 ```
+
+以下路径**仅本地保留、不入库**（见 `.gitignore`）：`corpora/`、`results/raw/`、
+`paper_workspace/`（论文正文与投稿材料）、`motivation_analysis/{notes,results,figures,logs,paper_drafts}/`、
+`TOPIC.md`、`RESEARCH_DIRECTION.md`、`AGENTS.md`、`web_search/`、`archive/`。
 
 ## 数据集
 
