@@ -33,8 +33,9 @@ def boot_ci(xs, n=BOOT, seed=0):
     return float(means[int(0.025 * n)]), float(means[int(0.975 * n)])
 
 
-def load(fn):
-    d = json.load(open(os.path.join(REAL, f"ow_c_{fn}_sine.json")))
+def load(fn, tag=""):
+    name = f"ow_c_{tag + '_' if tag else ''}{fn}_sine.json"
+    d = json.load(open(os.path.join(REAL, name)))
     rows = d["rows"]
     pols = []
     for r in rows:
@@ -71,8 +72,8 @@ def mean(xs):
     return float(np.mean(xs)) if xs else float("nan")
 
 
-def analyse(fn, bo):
-    d, rows, pols = load(fn)
+def analyse(fn, bo, tag=""):
+    d, rows, pols = load(fn, tag)
     windows = d["windows"]
     by = {}
     for r in rows:
@@ -96,7 +97,7 @@ def analyse(fn, bo):
         t, r = max(cand, key=lambda x: x[0])
         if pol == "bo_online" and "_bo_probes" in r:
             ep[(s, pol)] = (r["_bo_probes"], r["_bo_deploys"])
-        elif pol in ("history_correct", "correct_probe", "probe_random_order"):
+        elif pol in ("history_correct", "correct_probe", "probe_random_order", "bo_online"):
             ep[(s, pol)] = (int(r.get("probe_invocations", 0)),
                             int(r.get("deploy_count", 0)))
         else:
@@ -147,13 +148,26 @@ def analyse(fn, bo):
 
 
 def main():
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--tag", default="", help="读取 ow_c_<tag>_<fn>_sine.json")
+    ap.add_argument("--out", default=None)
+    ap.add_argument("--logs", nargs="*", default=None)
+    a = ap.parse_args()
+    global OUT, LOGS
+    if a.logs:
+        LOGS = a.logs
+    if a.out:
+        OUT = a.out
+    elif a.tag:
+        OUT = os.path.join(ROOT, "results", "paper", f"real_main_paired_{a.tag}.json")
     bo = parse_bo_logs()
     result = {"meta": {
         "base": BASE, "bootstrap": BOOT,
         "note": "paired within (function, session, window); session-cluster CI is a "
                 "coarse sensitivity check (3 sessions). probes/deploys are per-episode "
                 "totals (last window), not sums of cumulative rows; BO recovered from logs.",
-        "source": "results/realtime/ow_c_*_sine.json (frozen, not modified)",
+        "source": f"results/realtime/ow_c_*{a.tag}_sine.json",
     }, "functions": {}}
 
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
@@ -161,7 +175,15 @@ def main():
     print(f"{'function':24} {'policy':20} {'R':>7} {'succ':>6} {'lat':>7} "
           f"{'pr/ep':>6} {'dp/ep':>6} {'dR':>7} {'CI':>18}")
     for fn in FUNCS:
-        r = analyse(fn, bo)
+        path = os.path.join(REAL, f"ow_c_{a.tag + '_' if a.tag else ''}{fn}_sine.json")
+        if not os.path.exists(path):
+            print(f"{fn:24} (missing)")
+            continue
+        try:
+            r = analyse(fn, bo, a.tag)
+        except Exception as e:
+            print(f"{fn:24} (skip: {e})")
+            continue
         result["functions"][fn] = r
         for pol in r["policies"]:
             p = r["policies"][pol]

@@ -52,6 +52,30 @@ REAL_TIMEOUTS = [60, 120, 300, 900]
 REAL_ACTIONS = [(m, t) for m in REAL_MEMS for t in REAL_TIMEOUTS]   # 16 档
 KIND = "python:3.11"
 
+# policy name -> (latency_source, trigger_mode, budget_override)
+# budget_override None means use --probe-budget; 0 means zero-probe.
+SPDC_SPECS = {
+    "history_correct": ("calibrated", "failure", 0),
+    "calibrated_history": ("calibrated", "failure", 0),
+    "history_shadow": ("calibrated", "failure", None),
+    "correct_probe": ("calibrated", "failure", None),
+    "calibrated_correct_probe": ("calibrated", "failure", None),
+    "probe_random_order": ("calibrated", "failure", None),
+    "prior_order": ("calibrated", "failure", None),
+    "random_order": ("calibrated", "failure", None),
+    "prior_history": ("prior", "failure", 0),
+    "prior_correct_probe": ("prior", "failure", None),
+    "prior_trigger_T1": ("prior", "prior_z", None),
+    "prior_trigger_T2": ("prior", "cusum", None),
+    "prior_trigger_T3": ("prior", "rss_risk", None),
+    "prior_trigger_T5": ("prior", "uncertainty", None),
+    "prior_trigger_T135": ("prior", "combined", None),
+    "calibrated_trigger_T1": ("calibrated", "prior_z", None),
+    "calibrated_trigger_T3": ("calibrated", "rss_risk", None),
+    "calibrated_trigger_T5": ("calibrated", "uncertainty", None),
+    "calibrated_trigger_T135": ("calibrated", "combined", None),
+}
+
 # 函数注册表（name -> deploy 规格）
 import ow_actions  # noqa: E402
 
@@ -202,8 +226,10 @@ def eff_cores(mem):
 
 
 class Policies:
-    def __init__(self, fp, sm, prior=None):
+    def __init__(self, fp, sm, prior=None, lat_ref=3000.0, score_fix=False):
         self.fp, self.sm, self.prior = fp, sm, prior
+        self.lat_ref = float(lat_ref)
+        self.score_fix = bool(score_fix)
 
     def provider_default(self, n, lam, hist):
         return (256, 60)
@@ -219,24 +245,28 @@ class Policies:
     def greedy(self, n, lam, hist):
         best, bs = None, -1e18
         for (mem, to) in REAL_ACTIONS:
-            ce = eff_cores(mem)
-            cfg_core = 4
-            svc = self.sm.service_ms(self.fp, type("C", (), {"core": cfg_core, "mem_mb": mem,
-                                                             "timeout_s": to})(), n)
-            rho = lam * (svc / 1000.0) / max(ce, 0.25)
-            wait = svc * rho / max(1 - min(rho, 0.95), 0.05) if rho < 1 else 1e5
-            lat = svc + wait
-            rss = self.sm.rss_mb(self.fp, n)
-            if rss > mem and rss > 0:
-                reward = REWARD_WEIGHTS["availability"] * 0.0
+            if self.score_fix:
+                reward = score_action(self.fp, self.sm, mem, to, n, self.lat_ref,
+                                      rss=self.sm.rss_mb(self.fp, n))
             else:
-                ok = lat <= to * 1000.0
-                billed = min(lat, to * 1000.0)
-                cost = self.sm.cost_usd(type("C", (), {"mem_mb": mem, "timeout_s": to})(), billed)
-                lsc = 1 - min(billed / 3000, 1)
-                csc = 1 - min(cost / 1e-4, 1)
-                reward = (REWARD_WEIGHTS["latency"] * lsc + REWARD_WEIGHTS["cost"] * csc
-                          + REWARD_WEIGHTS["availability"] * (1.0 if ok else 0.0))
+                ce = eff_cores(mem)
+                cfg_core = 4
+                svc = self.sm.service_ms(self.fp, type("C", (), {"core": cfg_core, "mem_mb": mem,
+                                                                 "timeout_s": to})(), n)
+                rho = lam * (svc / 1000.0) / max(ce, 0.25)
+                wait = svc * rho / max(1 - min(rho, 0.95), 0.05) if rho < 1 else 1e5
+                lat = svc + wait
+                rss = self.sm.rss_mb(self.fp, n)
+                if rss > mem and rss > 0:
+                    reward = REWARD_WEIGHTS["availability"] * 0.0
+                else:
+                    ok = lat <= to * 1000.0
+                    billed = min(lat, to * 1000.0)
+                    cost = self.sm.cost_usd(type("C", (), {"mem_mb": mem, "timeout_s": to})(), billed)
+                    lsc = 1 - min(billed / 3000, 1)
+                    csc = 1 - min(cost / 1e-4, 1)
+                    reward = (REWARD_WEIGHTS["latency"] * lsc + REWARD_WEIGHTS["cost"] * csc
+                              + REWARD_WEIGHTS["availability"] * (1.0 if ok else 0.0))
             if reward > bs:
                 best, bs = (mem, to), reward
         return best
@@ -249,20 +279,48 @@ class Policies:
         if key not in self._genie:
             best, bs = None, -1e18
             for (mem, to) in REAL_ACTIONS:
-                ce = eff_cores(mem)
-                svc = self.sm.service_ms(self.fp, type("C", (), {"core": 4, "mem_mb": mem,
-                                                                 "timeout_s": to})(), n)
-                rss = self.sm.rss_mb(self.fp, n)
-                ok = (rss <= mem or rss <= 0)
-                billed = min(svc, to * 1000.0)
-                cost = self.sm.cost_usd(type("C", (), {"mem_mb": mem, "timeout_s": to})(), billed)
-                sc = (REWARD_WEIGHTS["latency"] * (1 - min(billed / 3000, 1))
-                      + REWARD_WEIGHTS["cost"] * (1 - min(cost / 1e-4, 1))
-                      + REWARD_WEIGHTS["availability"] * (1.0 if ok else 0.0))
+                if self.score_fix:
+                    sc = score_action(self.fp, self.sm, mem, to, n, self.lat_ref,
+                                      rss=self.sm.rss_mb(self.fp, n))
+                else:
+                    svc = self.sm.service_ms(self.fp, type("C", (), {"core": 4, "mem_mb": mem,
+                                                                     "timeout_s": to})(), n)
+                    rss = self.sm.rss_mb(self.fp, n)
+                    ok = (rss <= mem or rss <= 0)
+                    billed = min(svc, to * 1000.0)
+                    cost = self.sm.cost_usd(type("C", (), {"mem_mb": mem, "timeout_s": to})(), billed)
+                    sc = (REWARD_WEIGHTS["latency"] * (1 - min(billed / 3000, 1))
+                          + REWARD_WEIGHTS["cost"] * (1 - min(cost / 1e-4, 1))
+                          + REWARD_WEIGHTS["availability"] * (1.0 if ok else 0.0))
                 if sc > bs:
                     best, bs = (mem, to), sc
             self._genie[key] = best
         return self._genie[key]
+
+
+def _pred_cfg(mem, to):
+    return type("C", (), {"core": 4, "mem_mb": mem, "timeout_s": to})()
+
+
+def score_action(fp, sm, mem, to, n, lat_ref, lat=None, rss=None, ok=None):
+    """决策打分 = 预测 reward（与 ``reward_of`` 同口径）。
+
+    延迟/SLA 用**函数相对** ``lat_ref``（论文 Eq. 1），cost 用同一 1e-4 参考；
+    不含解析排队项（目标变量是 activation duration）。``lat`` 可由调用方传入
+    已含残差修正的预测值；``rss``/``ok`` 同理。
+    """
+    if lat is None:
+        lat = sm.service_ms(fp, _pred_cfg(mem, to), n)
+    if rss is not None and rss > mem and rss > 0:
+        return -1e3 - (rss - mem) / max(mem, 1)
+    if ok is None:
+        ok = lat <= to * 1000.0
+    billed = min(lat, to * 1000.0)
+    cost = sm.cost_usd(_pred_cfg(mem, to), billed)
+    return (REWARD_WEIGHTS["latency"] * (1 - min(billed / max(lat_ref, 1.0), 1))
+            + REWARD_WEIGHTS["cost"] * (1 - min(cost / 1e-4, 1))
+            + REWARD_WEIGHTS["sla"] * (1.0 if (lat < lat_ref and ok) else 0.0)
+            + REWARD_WEIGHTS["availability"] * (1.0 if ok else 0.0))
 
 
 def _bucket_mem(x):
@@ -281,11 +339,30 @@ class RealSPDC:
     """
 
     def __init__(self, fp, sm, prior, act_name, spec, budget=2, probe_reps=1, order="prior",
-                 lat_ref=3000.0, force_probe_every=0):
+                 lat_ref=3000.0, force_probe_every=0, shadow=False, score_fix=False,
+                 latency_source="calibrated", trigger_mode="failure",
+                 trigger_k=2.0, cusum_h=4.0, cusum_slack=0.5,
+                 rss_margin=0.9, probe_cooldown=0):
         self.fp, self.sm, self.prior = fp, sm, prior
         self.act_name, self.spec = act_name, spec
         self.budget, self.probe_reps, self.order = int(budget), int(probe_reps), order
+        # shadow：照常 deploy+invoke 探测（计入价格），但**不采纳**探测结果，
+        # 执行配置仍取 history 修正后的预测最优（= budget=0 的决策路径）。
+        self.shadow = bool(shadow)
         self.lat_ref = float(lat_ref)
+        # score_fix：(a) 延迟项/SLA 用函数相对 lat_ref（不是硬编码 3000/500 ms）；
+        # (b) 去掉 M/M/1 排队项——真机并发执行，实测延迟≈service_ms
+        # （encrypt n=512：128MB 实测 18.1s vs 模型 18.5s；256MB 11.2 vs 9.2）。
+        # legacy 的 rho=lam*svc/ce 会让重函数所有候选饱和、分数并列。
+        self.score_fix = bool(score_fix)
+        # latency_source：prior = HPOG RF prior；calibrated = 标定画像（旧真机实现）。
+        self.latency_source = latency_source
+        self.trigger_mode = trigger_mode
+        self.trigger_k = float(trigger_k)
+        self.cusum_h = float(cusum_h)
+        self.cusum_slack = float(cusum_slack)
+        self.rss_margin = float(rss_margin)
+        self.probe_cooldown = int(probe_cooldown)
         self.force_probe_every = int(force_probe_every)
         self.window_idx = 0
         self.rho_env = 0.0
@@ -294,15 +371,33 @@ class RealSPDC:
         self.n_obs = {}
         self.n_env = 0
         self.last = None
+        self.last_z = 0.0
+        self.cusum = 0.0
+        self.last_succ = 1.0
+        self.last_probe_window = -10**9
         self.probe_invocations = 0
         self.probe_wall_s = 0.0
         self.deploy_count = 0
         self._rng = random.Random(0)
 
+    def _prior_lat(self, mem, to, n, p):
+        """HPOG RF prior service time on the real (mem, timeout) surface."""
+        ce = eff_cores(mem)
+        core_eff = min(ce, 4.0)
+        spd = 1.0 + max(0.0, p.multi - 1.0) * (core_eff - 1.0) / 3.0
+        svc = p.t1_ms / max(spd, 1e-3)
+        if ce < 1.0:
+            svc /= ce
+        return svc
+
     def _base_lat(self, mem, to, n, lam, p):
+        if self.latency_source == "prior":
+            return self._prior_lat(mem, to, n, p)
         ce = eff_cores(mem)
         svc = self.sm.service_ms(self.fp, type("C", (), {"core": 4, "mem_mb": mem,
                                                          "timeout_s": to})(), n)
+        if self.score_fix:
+            return svc
         rho = lam * (svc / 1000.0) / max(ce, 0.25)
         wait = svc * rho / max(1 - min(rho, 0.95), 0.05) if rho < 1 else 1e5
         return svc + wait
@@ -316,12 +411,15 @@ class RealSPDC:
         ok = lat_ucb <= to * 1000.0
         billed = min(lat, to * 1000.0)
         cost = self.sm.cost_usd(type("C", (), {"mem_mb": mem, "timeout_s": to})(), billed)
-        return (REWARD_WEIGHTS["latency"] * (1 - min(billed / 3000.0, 1))
+        scale = self.lat_ref if self.score_fix else 3000.0
+        sla_hit = (lat < self.lat_ref) if self.score_fix else (lat < 500)
+        return (REWARD_WEIGHTS["latency"] * (1 - min(billed / scale, 1))
                 + REWARD_WEIGHTS["cost"] * (1 - min(cost / 1e-4, 1))
-                + REWARD_WEIGHTS["sla"] * (1.0 if (lat < 500 and ok) else 0.0)
+                + REWARD_WEIGHTS["sla"] * (1.0 if (sla_hit and ok) else 0.0)
                 + REWARD_WEIGHTS["availability"] * (1.0 if ok else 0.0))
 
     def _absorb(self, obs_lat, succ):
+        self.last_succ = 1.0 if succ is None else float(succ)
         if self.last is None:
             return
         # 真机整窗失败（OOM/超时）时没有成功延迟；仍要更新 rss/失败信号，
@@ -329,7 +427,7 @@ class RealSPDC:
         if obs_lat is None or obs_lat <= 0:
             if succ is not None and succ < 0.5:
                 self.rho_rss = min(1.5, self.rho_rss + 0.3)
-                self.last_succ = float(succ)
+            self.last_z = 0.0
             return
         (mem, to), n, lam, base = self.last
         resid = math.log(max(obs_lat, 1e-3) / max(base, 1e-3))
@@ -341,9 +439,41 @@ class RealSPDC:
         self.n_obs[key] = self.n_obs.get(key, 0) + 1
         if succ is not None and succ < 0.5:
             self.rho_rss = min(1.5, self.rho_rss + 0.3)
+        # 漂移/失配信号：残差相对先验不确定度；prior 模式才真正对应"先验错了"。
+        p = self.prior.predict(self.fp.name, n)
+        sig = max(p.std.get("log_t1", 0.5), 0.2)
+        self.last_z = abs(resid) / sig
+        self.cusum = max(0.0, self.cusum + max(0.0, self.last_z - self.cusum_slack))
 
-    def _triggered(self, succ):
-        return succ is not None and succ < 0.5
+    def _rss_ucb(self, mem, p):
+        return p.rss_mb * math.exp(self.rho_rss) * math.exp(2.0 * p.std.get("log_rss", 0.5))
+
+    def _triggered(self, succ, p, chosen_mem, scores, order):
+        mode = self.trigger_mode
+        # T0: the legacy failure-only trigger (kept for reproduction).
+        if succ is not None and succ < 0.5:
+            return True
+        if mode == "failure":
+            return False
+        if mode in ("prior_z", "combined") and self.last_z > self.trigger_k:
+            return True
+        if mode in ("cusum", "combined") and self.cusum >= self.cusum_h:
+            self.cusum = 0.0
+            return True
+        if mode in ("rss_risk", "combined"):
+            if self._rss_ucb(chosen_mem, p) > self.rss_margin * chosen_mem:
+                return True
+        if mode in ("uncertainty", "combined"):
+            std_t1 = p.std.get("log_t1", 0.5)
+            std_rss = p.std.get("log_rss", 0.5)
+            top = sorted(scores, reverse=True)
+            gap = (top[0] - top[1]) if len(top) > 1 else 0.0
+            if (std_t1 > 2.0 or std_rss > 0.8) and gap < 0.02:
+                return True
+        if mode in ("first_visit", "combined"):
+            # first_visit is handled by the caller (needs the action tuple).
+            pass
+        return False
 
     def choose(self, n, lam, hist, probe_fn=None, mem_cap=None):
         succ = hist.get("succ") if hist else None
@@ -357,12 +487,25 @@ class RealSPDC:
         else:
             order.sort(key=lambda i: scores[i], reverse=True)
         chosen = order[0]
-        trigger = (self._triggered(succ) or (self.order == "random")
+        trigger = (self._triggered(succ, p, actions[chosen][0], scores, order)
+                   or (self.order == "random")
                    or (self.force_probe_every > 0 and self.window_idx % self.force_probe_every == 0))
+        if self.shadow:
+            trigger = True
+        cur_window = self.window_idx
         self.window_idx += 1
+        if (self.budget > 0 and not trigger
+                and self.trigger_mode in ("first_visit", "combined")
+                and self.n_obs.get(actions[chosen], 0) == 0):
+            trigger = True
+        if self.probe_cooldown > 0 and cur_window - self.last_probe_window < self.probe_cooldown:
+            trigger = False
         if self.budget > 0 and probe_fn is not None and trigger:
-            unmeasured = [i for i in order if self.n_obs.get(actions[i], 0) == 0]
-            cand = (unmeasured or order)[:self.budget]
+            # Safety gate: never probe a configuration the prior predicts will OOM.
+            legal = [i for i in order if self._rss_ucb(actions[i][0], p) <= actions[i][0]]
+            pool = legal or order
+            unmeasured = [i for i in pool if self.n_obs.get(actions[i], 0) == 0]
+            cand = (unmeasured or pool)[:self.budget]
             best, best_r = cand[0], -1e18
             for i in cand:
                 mem, to = actions[i]
@@ -377,7 +520,8 @@ class RealSPDC:
                                   lat_ref=self.lat_ref)
                 if r > best_r:
                     best, best_r = i, r
-            if best_r > scores[chosen] + 0.02:
+            self.last_probe_window = cur_window
+            if (not self.shadow) and best_r > scores[chosen] + 0.02:
                 chosen = best
         mem, to = actions[chosen]
         self.last = ((mem, to), n, lam, self._base_lat(mem, to, n, lam, p))
@@ -394,7 +538,7 @@ class RealResidualPolicy:
     """
 
     def __init__(self, fp, sm, prior, model_path, lat_ref=3000.0,
-                 probe_reps=1, n_steps=64):
+                 probe_reps=1, n_steps=64, score_fix=False):
         import torch
         from stable_baselines3 import PPO
         torch.set_num_threads(1)
@@ -402,6 +546,7 @@ class RealResidualPolicy:
         self.fp, self.sm, self.prior = fp, sm, prior
         self.lat_ref = float(lat_ref)
         self.probe_reps = int(probe_reps)
+        self.score_fix = bool(score_fix)
         self.n_steps = int(n_steps)
         self.builder = ServerlessProvisioningEnv(fp, sm, CONFIG, n_steps=self.n_steps)
         self.builder._lam_hist = [0.0, 0.0]
@@ -435,9 +580,11 @@ class RealResidualPolicy:
 
     # ---------- 与 RealSPDC 对齐的预测/修正 ----------
     def _base_lat(self, mem, to, n, lam, p):
-        ce = eff_cores(mem)
         svc = self.sm.service_ms(self.fp, type("C", (), {"core": 4, "mem_mb": mem,
                                                          "timeout_s": to})(), n)
+        if self.score_fix:
+            return svc
+        ce = eff_cores(mem)
         rho = lam * (svc / 1000.0) / max(ce, 0.25)
         wait = svc * rho / max(1 - min(rho, 0.95), 0.05) if rho < 1 else 1e5
         return svc + wait
@@ -450,6 +597,9 @@ class RealResidualPolicy:
             return -1e3 - (rss - mem) / max(mem, 1)
         lat_ucb = lat * math.exp(1.5 * p.std.get("log_t1", 0.5))
         ok = lat_ucb <= to * 1000.0
+        if self.score_fix:
+            return score_action(self.fp, self.sm, mem, to, n, self.lat_ref,
+                                lat=lat, ok=ok)
         billed = min(lat, to * 1000.0)
         cost = self.sm.cost_usd(type("C", (), {"mem_mb": mem, "timeout_s": to})(), billed)
         return (REWARD_WEIGHTS["latency"] * (1 - min(billed / 3000.0, 1))
@@ -723,7 +873,7 @@ def reward_of(lat_ms, cost_usd, n_req, n_fail, n_cold, lat_ref=3000.0):
 def run_real(fn_name, policies, pattern, windows, seed, act_name,
              probe_budget=2, probe_reps=1, overload_window=-1, overload_factor=2.0,
              force_probe_every=0, quota_drop_window=-1, quota_drop_max_mem=512,
-             residual_model=None):
+             residual_model=None, score_fix=False):
     prof = {p["name"]: FunctionProfile(p) for p in load_profiles()}
     if fn_name not in prof:
         raise SystemExit(f"{fn_name} 不在 profiles.json；真机 C 需要同函数在 sim 契约中存在")
@@ -737,7 +887,7 @@ def run_real(fn_name, policies, pattern, windows, seed, act_name,
     n_hi = int(spec.get("n_hi", fp.n_hi))
     ref_cfg = type("C", (), {"core": 4, "mem_mb": 512, "timeout_s": 900})()
     lat_ref = max(3000.0, 2.5 * sm.service_ms(fp, ref_cfg, n_hi))
-    pol = Policies(fp, sm, prior)
+    pol = Policies(fp, sm, prior, lat_ref=lat_ref, score_fix=score_fix)
     print(f"lat_ref={lat_ref:.0f}ms (relative SLO)")
     wl = RealWorkload(pattern, n_lo, n_hi, seed=seed)
 
@@ -745,9 +895,11 @@ def run_real(fn_name, policies, pattern, windows, seed, act_name,
     deploy(act_name, spec, 256, 60)
     invoke(act_name, spec["event"](n_lo))    # warmup
 
-    SPDC = {"history_correct", "correct_probe", "probe_random_order",
-            "prior_order", "random_order"}
-    BO = {"bo_online"}
+    # policy name -> (latency_source, trigger_mode, budget_override)
+    # budget_override None means use --probe-budget; 0 means zero-probe.
+    SPDC = SPDC_SPECS
+    BO = {"bo_online", "bo_online4"}
+    BO_BUDGET = {"bo_online": None, "bo_online4": 4}   # None → 用 --probe-budget
     RESIDUAL = {"spdc_residual"}
     rows = []
     for pname in policies:
@@ -758,20 +910,27 @@ def run_real(fn_name, policies, pattern, windows, seed, act_name,
         rbo = None
         rr = None
         if pname in BO:
-            rbo = RealBO(fp, sm, prior, act_name, spec, budget=probe_budget,
+            bb = BO_BUDGET.get(pname)
+            rbo = RealBO(fp, sm, prior, act_name, spec,
+                         budget=probe_budget if bb is None else bb,
                          probe_reps=probe_reps, lat_ref=lat_ref)
         if pname in SPDC:
-            budget = 0 if pname == "history_correct" else probe_budget
+            ls, tm, bo = SPDC[pname]
+            budget = probe_budget if bo is None else bo
             order = "random" if pname in ("probe_random_order", "random_order") else "prior"
             force = 1 if pname in ("prior_order", "random_order") else force_probe_every
             spdc = RealSPDC(fp, sm, prior, act_name, spec, budget=budget,
                             probe_reps=probe_reps, order=order, lat_ref=lat_ref,
-                            force_probe_every=force)
+                            force_probe_every=force,
+                            shadow=(pname == "history_shadow"),
+                            score_fix=score_fix,
+                            latency_source=ls, trigger_mode=tm)
         elif pname in RESIDUAL:
             if not residual_model:
                 raise SystemExit("spdc_residual 需要 --residual-model")
             rr = RealResidualPolicy(fp, sm, prior, residual_model,
-                                    lat_ref=lat_ref, probe_reps=probe_reps)
+                                    lat_ref=lat_ref, probe_reps=probe_reps,
+                                    score_fix=score_fix)
 
         owner = rbo if rbo is not None else (spdc if spdc is not None else rr)
 
@@ -833,14 +992,28 @@ def run_real(fn_name, policies, pattern, windows, seed, act_name,
                 "var": float(np.var(lats)) if len(lats) > 1 else 0.0,
                 "valid": bool(lats),
             }
+            def _q(xs, q):
+                if not xs:
+                    return None
+                ys = sorted(xs)
+                i = max(0, min(len(ys) - 1, int(round(q * (len(ys) - 1)))))
+                return round(ys[i], 1)
+
             row = {"policy": pname, "t": t, "lam": lam, "n": n, "arrivals": arrivals,
                    "mem": mem, "timeout": to, "reward": round(r, 4), "success": round(succ, 3),
                    "cold": n_cold,
-                   "mean_lat_ms": round(hist["lat"], 1) if hist["lat"] is not None else None}
+                   "mean_lat_ms": round(hist["lat"], 1) if hist["lat"] is not None else None,
+                   "p50_lat_ms": _q(lats, 0.50), "p95_lat_ms": _q(lats, 0.95),
+                   "p99_lat_ms": _q(lats, 0.99), "n_lat": len(lats),
+                   "lat_min_ms": _q(lats, 0.0), "lat_max_ms": max(lats) if lats else None}
             if spdc is not None:
                 row.update({"probe_invocations": spdc.probe_invocations,
                             "probe_wall_s": round(spdc.probe_wall_s / 1000.0, 3),
                             "deploy_count": spdc.deploy_count})
+            elif rbo is not None:
+                row.update({"probe_invocations": rbo.probe_invocations,
+                            "probe_wall_s": round(rbo.probe_wall_s / 1000.0, 3),
+                            "deploy_count": rbo.deploy_count})
             elif rr is not None:
                 pr = rr.last_probe or {}
                 row.update({"probe_invocations": rr.probe_invocations,
@@ -913,52 +1086,103 @@ def main():
     ap.add_argument("--force-probe-every", type=int, default=0)
     ap.add_argument("--quota-drop-window", type=int, default=-1)
     ap.add_argument("--quota-drop-max-mem", type=int, default=512)
+    ap.add_argument("--score-fix", action="store_true",
+                    help="决策打分用函数相对 lat_ref 并去掉 M/M/1 排队项"
+                         "（诊断/修复口径；reward 定义不变）")
+    ap.add_argument("--residual-model", default="",
+                    help="spdc_residual 用的 PPO 模型路径（其它策略忽略）")
     ap.add_argument("--no-resume", action="store_true",
                     help="不读已有 JSON，全部重跑（默认从已完成 session 断点续跑）")
+    ap.add_argument("--outdir", default=OUTDIR,
+                    help="输出目录（默认 results/realtime；扩展实验请改到独立目录）")
+    ap.add_argument("--tag", default="",
+                    help="文件名标签：ow_c_<tag>_<fn>_<pattern>.json（默认空）")
     a = ap.parse_args()
     if a.selftest:
         return selftest()
+    if "spdc_residual" in a.policies and not a.residual_model:
+        raise SystemExit("spdc_residual 需要 --residual-model <path>")
     random.seed(a.seed)
-    os.makedirs(OUTDIR, exist_ok=True)
+    os.makedirs(a.outdir, exist_ok=True)
     functions = a.functions or [a.function]
     resume = not a.no_resume
-    for fn in functions:
+    for fn_idx, fn in enumerate(functions):
         act = "ow_c_" + fn
-        fp = os.path.join(OUTDIR, f"ow_c_{fn}_{a.pattern}.json")
-        prev = {}
+        fname = (f"ow_c_{a.tag}_{fn}_{a.pattern}.json" if a.tag
+                 else f"ow_c_{fn}_{a.pattern}.json")
+        fp = os.path.join(a.outdir, fname)
+        prev_rows = []
         if resume and os.path.exists(fp):
             d0 = json.load(open(fp))
-            if (d0.get("pattern") == a.pattern and d0.get("windows") == a.windows
-                    and d0.get("probe_budget") == a.probe_budget):
-                for r in d0.get("rows", []):
-                    if "session" in r:
-                        prev.setdefault(r["session"], []).append(r)
-        all_rows = []
-        for s in range(a.sessions):
-            have = prev.get(s, [])
-            if resume and len(have) == a.windows * len(a.policies):
-                print(f"\n===== {fn} session {s} (skip: done) =====")
-                all_rows += have
-                continue
-            print(f"\n===== {fn} session {s} =====")
-            new_rows = run_real(fn, a.policies, a.pattern, a.windows,
-                                a.seed + s, act, probe_budget=a.probe_budget,
-                                probe_reps=a.probe_reps, overload_window=a.overload_window,
-                                overload_factor=a.overload_factor,
-                                force_probe_every=a.force_probe_every,
-                                quota_drop_window=a.quota_drop_window,
-                                quota_drop_max_mem=a.quota_drop_max_mem)
-            for r in new_rows:
-                r["session"] = s
-            all_rows = [r for r in all_rows if r.get("session") != s] + new_rows
+            hard_ok = (d0.get("pattern") == a.pattern
+                       and d0.get("windows") == a.windows
+                       and d0.get("probe_budget") == a.probe_budget
+                       and bool(d0.get("score_fix")) == bool(a.score_fix)
+                       and (d0.get("residual_model") or "") == (a.residual_model or ""))
+            if hard_ok:
+                prev_rows = [r for r in d0.get("rows", []) if "session" in r]
+                old_pols = set(d0.get("policies") or [])
+                new_pols = set(a.policies)
+                if old_pols != new_pols:
+                    print(f"[resume] 策略集合变化：保留已有 "
+                          f"{sorted(old_pols & new_pols)}，新增 {sorted(new_pols - old_pols)}")
+            else:
+                print(f"[resume] {fname} 的元数据不匹配，忽略旧行")
+        all_rows = list(prev_rows)
+        order_log = {}
+
+        def session_order(s):
+            k = (fn_idx + s) % max(len(a.policies), 1)
+            return list(a.policies[k:]) + list(a.policies[:k])
+
+        def dump():
             json.dump({"function": fn, "pattern": a.pattern, "windows": a.windows,
                        "seed": a.seed, "sessions": a.sessions,
+                       "policies": a.policies, "tag": a.tag,
+                       "policy_order": order_log,
                        "probe_budget": a.probe_budget, "probe_reps": a.probe_reps,
                        "overload_window": a.overload_window,
                        "overload_factor": a.overload_factor,
                        "quota_drop_window": a.quota_drop_window,
-                       "quota_drop_max_mem": a.quota_drop_max_mem, "rows": all_rows},
+                       "quota_drop_max_mem": a.quota_drop_max_mem,
+                       "score_fix": bool(a.score_fix),
+                       "residual_model": a.residual_model, "rows": all_rows},
                       open(fp, "w"), indent=1, ensure_ascii=False)
+
+        n_done = 0
+        for s in range(a.sessions):
+            # 断点粒度 = 单个 (session, policy)：策略间不共享状态，可独立重跑
+            done = {p for p in a.policies
+                    if sum(1 for r in all_rows
+                           if r.get("session") == s and r.get("policy") == p) >= a.windows}
+            order = session_order(s)
+            order_log[str(s)] = order
+            missing = [p for p in order if p not in done]
+            n_done += len(done)
+            if not missing:
+                print(f"\n===== {fn} session {s} (skip: {len(done)} policies done) =====")
+                continue
+            print(f"[order] session {s}: {' -> '.join(order)}")
+            for pname in missing:
+                print(f"\n===== {fn} session {s} policy {pname} =====")
+                new_rows = run_real(fn, [pname], a.pattern, a.windows,
+                                    a.seed + s, act, probe_budget=a.probe_budget,
+                                    probe_reps=a.probe_reps, overload_window=a.overload_window,
+                                    overload_factor=a.overload_factor,
+                                    force_probe_every=a.force_probe_every,
+                                    quota_drop_window=a.quota_drop_window,
+                                    quota_drop_max_mem=a.quota_drop_max_mem,
+                                    score_fix=a.score_fix,
+                                    residual_model=a.residual_model)
+                for r in new_rows:
+                    r["session"] = s
+                all_rows = [r for r in all_rows
+                            if not (r.get("session") == s and r.get("policy") == pname)] + new_rows
+                dump()
+                print(f"[checkpoint] {fname}: session {s}, policy {pname} done "
+                      f"({len(all_rows)} rows, {n_done + len(done) + 1}/"
+                      f"{a.sessions * len(a.policies)} units)")
+        n_done = 0
         print("写盘:", fp)
 
 

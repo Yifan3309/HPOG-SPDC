@@ -41,6 +41,21 @@
 8. **不把 `code semantic` / `hot-path structure` 当作默认 hero。**
    只有消融实验证明 HPOG 或 joint feature 有独立增益，才把它升级为主贡献。
 
+### 工作区约定（2026-10-18）
+
+- **论文撰写内容**（正文、图表草稿、表格、投稿材料、rebuttal）统一放在 `paper_workspace/`。
+- 该目录已加入 `.gitignore`（`paper_workspace/`），**不进入 git**；实验代码与结果仍留在
+  `code/`、`results/` 并正常提交。
+- 当前大纲：`paper_workspace/PAPER_OUTLINE.md`（本地，不提交）。
+- **术语（2026-10-19）**：论文中的 `genie-fixed` 指**离线模型驱动固定配置参考**
+  （每个 function / log-n 桶用解析模型选一个固定 mem/timeout），**不是 per-window oracle**，
+  也不保证是严格上界。历史记录中未特别说明的 “oracle” 均指该参考；真正的逐窗穷举 oracle 尚未实现。
+- **图表决策（2026-10-19）**：主 Fig. 5 采用 Table 6a 的 policy-level cost–latency
+  （`fig5_policy_pareto`）；per-function Pareto 为 Appendix A1
+  （`figA1_pareto_per_function`），旧 latency/availability 为 Appendix A2
+  （`figA2_latency`）。N2–N6 仍为候选；正文保持 9 图。
+- 旧 `~/serverless_paper_workspace/` 仅作历史参考，不再作为主写作区。
+
 ## 3. 研究问题
 
 > 在 serverless 函数的资源标签随 operating point 与执行路径变化时，
@@ -109,7 +124,7 @@ state = [static_hotpath, dynamic_dataflow, operating_point_n, load, history]
 - Online Bayesian Optimization（已实现：`code/policies/bo_policy.py`，GP-EI，输入仅 (n,lam)，
   每步探测预算 B，探测成本计入 reward；`env.probe()`）
 - HPOG one-line operator rule
-- Oracle（小动作空间穷举）
+- Oracle（若实现：逐窗穷举；当前实验用 `genie-fixed` 模型参考代替，不是真 oracle）
 
 必须补的消融：
 
@@ -261,7 +276,7 @@ state = [static_hotpath, dynamic_dataflow, operating_point_n, load, history]
       汇总脚本 `code/realtime/ow_scale_summary.py`。
 - [x] **主体结果冻结**（2026-10-18）：commit `ce9fe73`，tag `paper-main-2026-10-18`。
       真机 5 函数 × 8 策略 × 8 窗 × 3 会话（960 policy-windows）；
-      SPDC-History 均值 0.756 ≈ oracle 0.761，比 provider +19.1%、prior +25.1%。
+      SPDC-History 均值 0.756 ≈ `genie-fixed` 0.761（Δ +0.0056，CI 含 0），比 provider +18.9%、prior +25.0%。
 - [x] **拓展（workshop, 纯仿真 Pilot）：残差 PPO**（2026-10-18）：
       基座 SPDC-History；4 个残差动作 `{accept, probe_up, probe_down, probe_prior}`；
       训练时对 prior 注入偏差（LogNormal σ=0.4，20% 强偏差 ×0.5/×2，25% R4）。
@@ -274,26 +289,39 @@ state = [static_hotpath, dynamic_dataflow, operating_point_n, load, history]
       判定：**PASS**。产物 `results/ext/rl_residual_pilot.json`；
       代码 `code/faasenv/residual_adapter.py`、`code/experiments/run_rl_residual.py`。
       说明：以上为**纯仿真** Pilot；真机迁移结果见下条。
-- [x] **拓展（workshop, 真机）：残差 PPO 迁移**（2026-10-18）：
-      模型用 per-function prior（与真机 history 同口径）、`rss_decay=off`、50k steps × seed0；
-      真机 5 函数 × 8 窗 × 2 会话 × 3 策略（history / probe_random / residual）= 240 policy-windows。
+- [x] **拓展（workshop, 真机）：残差 PPO 迁移（best-checkpoint）**（2026-10-19）：
+      模型用 500k-budget best checkpoint（seed1，sim validation 选中 @307.2k），
+      per-function prior、`rss_decay=off`；真机 5 函数 × 8 窗 × 2 会话 × 3 策略
+      （history / probe_random / residual）= 240 policy-windows。
       结果（配对 vs history，window CI；session-cluster 见 JSON）：
-      - `xfb_text_encrypt`: **+0.150** [0.103, 0.200]（session [0.108, 0.192]）；
-        与 probe_random (+0.149) 持平，但 probe_random 在 matmul/resnet 上更差
-      - `fb_matmul`: **+0.016** [0.0003, 0.032]（session [0.007, 0.026]）
-      - `xfb_multimedia_resnet`: +0.010 [−0.005, 0.024]；probe_random −0.405
-      - `sebs_110_dynamic_html`: −0.007 [−0.025, 0.007]
-      - `fb_face_detection`: −0.014 [−0.022, −0.007]（显著小负）
-      - 5 函数均值：**+0.031**，CI [−0.007, 0.091]；probe_random −0.074。
-      行为：4/5 函数几乎每窗选 `probe_prior`（真机 action 接近退化），resnet 主要 accept；
-      探测率 1.0/窗（resnet 0.875）；切换率 matmul 0 / face 1.0 / sebs 0.25 /
-      encrypt 0.75 / resnet 0.071。**收益来自“探哪里 + 是否切换”，不是“是否探”。**
-      产物：`results/ext/realtime/ow_residual_<fn>_sine.json`、
-      `results/ext/rl_residual_real_summary.json`、`results/ext/models/ppo_residual_s0.zip`；
+      - `xfb_text_encrypt`: **+0.0710 [+0.0328,+0.1138]**（session CI 跨 0）；
+        random probing +0.1108，residual 更保守
+      - `fb_matmul`: +0.0065 [−0.0122,+0.0258]
+      - `sebs_110_dynamic_html`: **+0.0087 [−0.0002,+0.0182]**（session [+0.0056,+0.0118]）
+      - `xfb_multimedia_resnet`: +0.0102 [−0.0054,+0.0251]；random probing −0.3901
+      - `fb_face_detection`: −0.0019 [−0.0041,0.0000]（session CI 含 0）
+      - 5 函数均值：**+0.0189 [+0.0026,+0.0456]**；probe_random −0.0811（CI 含 0）。
+      行为：probe rate matmul/face/resnet = 0，sebs/encrypt = 0.25；
+      deploys/ep = 3/2/5.5/2.5/1（history 3/2/3/1/1）。
+      **只有 encrypt 单函数显著；residual 在 encrypt 上仍弱于 random probing。**
+      口径：canonical `results/ext/rl_residual_real_summary.json` = best all5；
+      旧 50k final 归档 `results/ext/archive/rl_residual_real_summary_50k_final.json`，**不写入论文**。
+      产物：`results/ext/realtime/ow_residual_best500k_s1_<fn>_sine.json`、
+      `results/ext/rl_residual_best500k_s1_all5.json`、模型
+      `results/ext/models/sweep_500000_s1/ppo_residual_s1_best.zip`；
       代码：`code/experiments/train_rl_residual_models.py`、`code/realtime/run_real_residual.py`、
       `code/realtime/ow_residual_real_summary.py`（`RealResidualPolicy` 在 `ow_policy_eval.py`）。
       边界：手写 probe/switch 适配（latency baseline 0.85、`lat_ref` 上界、rho≥2 判失败、probe cache）；
-      probe/deploy 开销高，reward 不含 probe penalty；仅 sine、2 会话、单机；未跑 R4 真机残差。
+      reward 不含 probe penalty；仅 sine、2 会话、单机；未跑 R4 真机残差。
+- [x] **拓展（workshop, 训练预算 / checkpoint 选择）**（2026-10-19）：
+      50k/150k/300k/500k × 3 seeds；每 25k 在 sim `std/bias/R4` 评估，按 `std/bias`
+      验证 reward 选 best checkpoint。best score = +0.0039/+0.0045/+0.0054/+0.0056；
+      best bias Δ ≤ +0.0026；best checkpoint 常出现在 25k–307k，final 有时更差。
+      训练更久不再明显改善，因此真机使用 sim best checkpoint，而不是 final；
+      该对照作为 Fig. S1 / Table S1，不把它写成 residual 失败结论。
+      产物：`results/ext/models/sweep_summary.csv`、`sweep_summary.json`、
+      `sweep_*_s*/metadata.json`；脚本 `code/experiments/train_rl_residual_models.py`
+      （`--eval-every`）、`code/experiments/summarize_rl_residual_sweep.py`。
 - [x] **主体真机结果：修正统计**（2026-10-18）：
       `code/realtime/ow_paired_analysis.py` → `results/paper/real_main_paired.json`。
       按 (function, session, window) 配对 bootstrap（2000 次），并给 session-cluster 敏感性 CI。
@@ -315,5 +343,6 @@ state = [static_hotpath, dynamic_dataflow, operating_point_n, load, history]
 - 仿真环境 / 冒烟 / PPO 预备检查：`code/faasenv/`、`make smoke`、`make preflight`
 - 静态先验（学习式画像）：`code/faasenv/static_prior.py`、`make prior`
 - 未来真机验证栈（microk8s+OpenFaaS cpuset 口径）：见 `dataset/calib/RECALIB_PLAN.md` “未来扩展”
-- 旧论文工作区（历史稿，不是主工作区）：`~/serverless_paper_workspace/`
+- 论文撰写工作区（本地、gitignored）：`paper_workspace/`；大纲 `paper_workspace/PAPER_OUTLINE.md`
+- 旧论文工作区（历史稿，仅参考）：`~/serverless_paper_workspace/`
 - CALO 参考实现（只参考，不再打补丁）：`~/serverless/corpora/calo/`

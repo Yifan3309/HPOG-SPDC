@@ -11,17 +11,18 @@
 FROM openwhisk/action-python-v3.11:nightly
 USER root
 ARG PIP_INDEX=https://mirrors.aliyun.com/pypi/simple/
+# 版本钉死 = requirements-container.txt（与冻结主结果同一套已知可用版本）
 RUN pip install --no-cache-dir --timeout 120 --retries 5 \
         -i "${PIP_INDEX}" \
-        "numpy<2" \
-        "opencv-python-headless" \
-        "boto3" \
-        "jinja2" \
-        "pyaes" \
-        "onnxruntime" \
-        "pillow" \
+        "numpy==1.26.4" \
+        "opencv-python-headless==4.10.0.84" \
+        "boto3==1.35.36" \
+        "Jinja2==3.1.4" \
+        "pyaes==1.6.1" \
+        "onnxruntime==1.19.2" \
+        "pillow==10.4.0" \
         "psutil" \
-        "py-cpuinfo" \
+        "py-cpuinfo==9.0.0" \
     && python3 -c "import numpy, cv2, boto3, jinja2, pyaes, onnxruntime, PIL, psutil, cpuinfo; print('deps ok', numpy.__version__, cv2.__version__, onnxruntime.__version__)"
 
 COPY corpora/xfbench/functions/multimedia/resnet/dependencies/model/resnet50v2.onnx /opt/ow_assets/resnet50v2.onnx

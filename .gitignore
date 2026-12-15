@@ -17,3 +17,9 @@ archive/
 
 # gate 用 venv（torch+numpy<2）
 .venv-gate/
+
+# 论文撰写工作区（正文/图表/投稿材料，本地保留，不入库）
+paper_workspace/
+
+# 文献检索工作区：key、脚本与外部版权 PDF 全部只保留在本地
+web_search/
